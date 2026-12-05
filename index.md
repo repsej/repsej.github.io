@@ -17,7 +17,7 @@ actions:
 proof:
   - "**Credits on hit games:** WHAT THE GOLF? (IGN Mobile Game of the Year 2019), Minion Masters (Steam), GoldDigger (3.5M monthly users)."
   - "**Worked at Unity:** Editor developer. C#, C++, huge codebase."
-  - "**Game AI:** MSc thesis in evolutionary robotics, and my own [force-field steering method](/projects/project-steering-ai/)."
+  - "**AI:** Generative AI, my own [force-field steering method](/projects/project-steering-ai/), and an MSc thesis in evolutionary robotics."
   - "**Js13kGames:** Two top-5 finishes (2024, 2025)."
   - "**Remote:** Working remotely since 2012, every role remote since 2019."
 credits:

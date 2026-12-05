@@ -5,8 +5,8 @@ Everything comes from the rest of the site:
   - experience: _experience/*.md
   - skills: expertise.md
   - education, languages, awards: about.md
-The deploy workflow prints this page to assets/jesper-rasmussen-cv.pdf
-(see scripts/build-cv.sh). CSS is inline so the page works from a file.
+_plugins/cv_pdf.rb prints this page to assets/jesper-rasmussen-cv.pdf after
+every build (see scripts/build-cv.sh). CSS is inline so the page works from a file.
 {%- endcomment -%}
 {%- assign home = site.pages | where: "url", "/" | first -%}
 {%- assign about = site.pages | where: "url", "/about/" | first -%}

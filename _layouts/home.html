@@ -14,7 +14,9 @@ layout: default
 {% if page.proof %}
 <ul class="proof">
 {%- for point in page.proof %}
-<li>{% include value.html value=point %}</li>
+<li>{% if point.label %}<strong>{{ point.label }}</strong>
+<ul>{% for item in point.items %}<li>{% include value.html value=item %}</li>{% endfor %}</ul>
+{%- else %}{% include value.html value=point %}{% endif %}</li>
 {%- endfor %}
 </ul>
 {% endif %}

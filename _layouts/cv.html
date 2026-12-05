@@ -54,8 +54,13 @@ The deploy workflow prints this page to assets/jesper-rasmussen-cv.pdf
 <h2>Highlights</h2>
 <ul>
 {%- for point in home.proof %}
+{%- if point.label %}
+<li><strong>{{ point.label }}</strong>
+<ul>{% for item in point.items %}<li>{{ item | markdownify | remove: "<p>" | remove: "</p>" | strip | replace: 'href="/', root_href }}</li>{% endfor %}</ul></li>
+{%- else %}
 {%- if point contains home.remote %}{% continue %}{% endif %}
 <li>{{ point | markdownify | remove: "<p>" | remove: "</p>" | strip | replace: 'href="/', root_href }}</li>
+{%- endif %}
 {%- endfor %}
 </ul>
 

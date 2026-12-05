@@ -15,9 +15,18 @@ actions:
   - label: LinkedIn
     url: https://www.linkedin.com/in/repsej/
 proof:
-  - "**Credits on hit games:** WHAT THE GOLF? (IGN Mobile Game of the Year 2019), Minion Masters (Steam), GoldDigger (3.5M monthly users)."
+  # A highlight is either one line of text, or a label with a list of items.
+  - label: "Credits on hit games:"
+    items:
+      - WHAT THE GOLF? (IGN Mobile Game of the Year 2019)
+      - Minion Masters (Steam)
+      - GoldDigger (3.5M monthly users)
   - "**Worked at Unity:** Editor developer. C#, C++, huge codebase."
-  - "**AI:** Generative AI, my own [force-field steering method](/projects/project-steering-ai/), and an MSc thesis in evolutionary robotics."
+  - label: "AI:"
+    items:
+      - Generative AI
+      - "My own [force-field steering method](/projects/project-steering-ai/)"
+      - MSc thesis in evolutionary robotics
   - "**Js13kGames:** Two top-5 finishes (2024, 2025)."
   - "**Remote:** Working remotely since 2012, every role remote since 2019."
 credits:

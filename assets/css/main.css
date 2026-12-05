@@ -270,6 +270,9 @@ mark {
   line-height: 1.5;
 }
 .proof strong { display: block; color: var(--accent); font-weight: 500; }
+.proof ul { margin: 0; padding-left: 1.1em; list-style: disc; }
+.proof li li { margin-bottom: 0.15rem; }
+.proof li li::marker { color: var(--muted); }
 
 /* ==========================================================================
    Facts (label and value pairs)

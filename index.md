@@ -69,22 +69,25 @@ remote: Working remotely since 2012, every role remote since 2019.
 outside_code: painting, guitar, electronic music, table tennis.
 ---
 
-## Game AI
+## AI
 
-My steering AI is a complete alternative to state machines and behavior trees. Every behavior is always active and can only output force fields, which are blended together. Internal "body hormones" (hunger, health, fright...) give the agent its context and state.
+### Generative AI
 
-That's why the movement looks natural instead of switching between robotic states.
+Fully on board. I use generative AI for prototypes, my next Js13kGames entry and this portfolio. Decades of game development, now with modern AI tools.
+
+### Force-field steering AI
+
+My own method, and a complete alternative to state machines and behavior trees. Every behavior is always active and can only output force fields, which are blended together. Internal "body hormones" (hunger, health, fright...) give the agent its context and state. The result is natural movement instead of robotic switching between states.
 
 {% include video.html id="p1xg_6snZZw" title="Dead Again: the AI plays a 2D zombie shooter." %}
 
 {% include clips.html clips=page.ai_clips %}
 
-- [Play Dead Again](https://www.crazygames.com/game/dead-again-dtq) (CrazyGames)
-- [Unity crowd demo](https://onelifeleft.itch.io/ffcai) (itch.io)
+[How it works](/projects/project-steering-ai/) / [Play Dead Again](https://www.crazygames.com/game/dead-again-dtq) / [Unity crowd demo](https://onelifeleft.itch.io/ffcai)
 
-I also use AI-assisted development for prototyping.
+### Master's thesis
 
-[How force-field steering works](/projects/project-steering-ai/)
+My MSc thesis was in evolutionary robotics (applied AI).
 
 ## Selected credits
 

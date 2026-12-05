@@ -5,4 +5,4 @@ period: "2023 to 2024 (contract)"
 job_title: "Unity Game Developer (remote)"
 ---
 
-Helped finish the reimplementation of the Steam hit Minion Masters. Worked across the game, from GUI and game logic to server side, databases, low-level debugging and optimization.
+Helped finish the rebuild of the Steam hit Minion Masters, a very large Unity project. Worked across the game: UI, optimization of core systems, game logic, some backend, and low-level debugging.

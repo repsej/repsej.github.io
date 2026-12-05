@@ -7,3 +7,7 @@ _site/
 vendor/
 
 .DS_Store
+
+# Private notes, never commit
+todo.txt
+PLAN.md

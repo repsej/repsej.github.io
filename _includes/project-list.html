@@ -5,7 +5,7 @@
 <article class="project-row">
 <div class="project-row-head">
 <h3><a href="{{ project.url | relative_url }}">{% include value.html value=project.title %}</a></h3>
-<p class="project-row-meta">{% include value.html value=project.studio %} / {% include value.html value=project.year %}</p>
+<p class="project-row-meta">{% include value.html value=project.studio %}{% if project.year %} / {% include value.html value=project.year %}{% endif %}</p>
 </div>
 <p class="project-row-desc">{% include value.html value=project.description %}</p>
 </article>

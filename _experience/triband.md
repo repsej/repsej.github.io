@@ -5,4 +5,4 @@ period: "2019 (contract)"
 job_title: "Unity Game Developer (remote)"
 ---
 
-Worked on the Unity indie hit WHAT THE GOLF? (IGN mobile game of the year).
+Worked on the release push for the Unity indie hit WHAT THE GOLF? (IGN Mobile Game of the Year 2019): optimization, load times, physics, leaderboards and bug fixing.

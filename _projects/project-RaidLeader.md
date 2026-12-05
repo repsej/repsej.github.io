@@ -1,7 +1,7 @@
 ---
 title: "Raid Leader"
 description: "A casual take on World Of Warcraft boss raiding."
-order: 2
+order: 3
 featured: true
 role: "Programmer"
 studio: "Red Zebra Games"
@@ -35,7 +35,7 @@ Mostly learning Unity and C#.
 
 ## Results
 
-We shipped a great game that got very positive reviews from some of the biggest mobile games sites at the time, and an App Store rating of 4.5 / 5.
+We shipped a great game that got very positive reviews from some of the biggest mobile games sites at the time: a Pocket Gamer Silver Award, a feature on TouchArcade, and an App Store rating of 4.5 / 5.
 
 ### Videos
 

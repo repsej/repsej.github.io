@@ -1,0 +1,12 @@
+{%- comment -%}
+Quotes from LinkedIn recommendations. Each has a quote, name and role.
+Quote them exactly.
+{%- endcomment -%}
+<div class="testimonials">
+{%- for t in include.testimonials %}
+<figure class="testimonial">
+<blockquote><p>&ldquo;{{ t.quote }}&rdquo;</p></blockquote>
+<figcaption>{{ t.name }}<span>{{ t.role }}</span></figcaption>
+</figure>
+{%- endfor %}
+</div>

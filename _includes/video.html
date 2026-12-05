@@ -1,0 +1,11 @@
+{%- comment -%}
+A YouTube video. Shows only the thumbnail until it's clicked, so YouTube's
+player doesn't slow down the page. Without JavaScript it's a plain link.
+Usage: {% include video.html id="p1xg_6snZZw" title="What the video shows" %}
+{%- endcomment -%}
+<figure class="video">
+<a class="video-link" href="https://www.youtube.com/watch?v={{ include.id }}" data-video="{{ include.id }}" aria-label="Play video: {{ include.title | escape }}">
+<img src="https://i.ytimg.com/vi/{{ include.id }}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
+</a>
+<figcaption>{{ include.title }}</figcaption>
+</figure>

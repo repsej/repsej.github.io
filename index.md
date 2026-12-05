@@ -1,51 +1,109 @@
 ---
 layout: home
-headline: Jesper Rasmussen.  Creative Game Developer.
+headline: Jesper Rasmussen
+role: Senior Game Programmer
+lede: AI, tools, optimization, prototypes and gameplay.
 portrait: /assets/images/about/meVacation-small.jpg
-lede: "Gameplay, design and tech: 20+ years of making games feel right."
-description: Jesper Rasmussen is a creative game developer with 20+ years in gameplay, design and tech.
-sections: true
-facts:
-  - label: Experience
-    value: 20+ years in games
-  - label: Previous employers
-    value: Unity, BetaDwarf, Triband
-  - label: Availability
-    value: Fully remote only
-    highlight: true
-  - label: Based in
-    value: "Copenhagen, Denmark (CET/CEST)"
+description: "Jesper Rasmussen, Senior Game Programmer: AI, tools, optimization, prototypes and gameplay. Shipped on WHAT THE GOLF?, Minion Masters and GoldDigger."
+actions:
+  - label: Download CV (PDF)
+    url: /assets/jesper-rasmussen-cv.pdf
+    download: Jesper Rasmussen - Senior Game Programmer.pdf
+    primary: true
+  - label: Email
+    url: mailto:jespersepost@outlook.dk
+  - label: LinkedIn
+    url: https://www.linkedin.com/in/repsej/
+proof:
+  - "**Shipped on hits:** WHAT THE GOLF? (IGN Mobile Game of the Year 2019), Minion Masters (Steam), GoldDigger (3.5M monthly users)."
+  - "**Former Unity Editor developer:** C#, C++, huge codebase."
+  - "**Game AI:** MSc thesis in evolutionary robotics, and my own [force-field steering method](/projects/project-steering-ai/)."
+  - "**Js13kGames:** Two top-5 finishes (2024, 2025)."
+  - "**Remote:** Working remotely since 2012, every role remote since 2019."
+credits:
+  - title: Minion Masters
+    studio: BetaDwarf
+    year: 2023-24
+    text: "Helped finish the rebuild of the Steam hit, a very large Unity project: UI, optimization of core systems, some backend."
+  - title: GoldDigger
+    studio: FRVR Studio Spelunca
+    year: 2022-23
+    text: "Free-to-play JavaScript game, 3.5M monthly active users. Restructured a large, messy codebase, introduced modern tools and workflows, shipped features and gameplay tuning."
+  - title: WHAT THE GOLF?
+    studio: Triband
+    year: 2019
+    text: "Release push: optimization, load times, physics, leaderboards, bug fixing."
+  - title: Unity Editor
+    studio: Unity Technologies
+    year: 2016-17
+    text: "Maintained and developed the Unity Editor. A huge codebase in C# and C++."
+  - title: Raid Leader
+    studio: Red Zebra Games
+    year: 2011-12
+    url: /projects/project-raidleader/
+    text: "Pocket Gamer Silver Award, featured by TouchArcade, 4.5/5 on the App Store."
+  - title: WOK
+    studio: NDS
+    year: 2007
+    url: /projects/project-wok/
+    text: "Native PC runtime for OpenTV games. Cut the feedback loop from minutes to seconds."
+testimonials:
+  - quote: "I hired Jesper as a contractor for a few months ... and ended up extending him a few times."
+    name: Kenneth Harder
+    role: CTO, BetaDwarf
+  - quote: "Highly competent, disciplined and structured in his work, while also bringing a ton of creativity."
+    name: Peter Holm
+    role: FRVR Studio Spelunca
+  - quote: "He delivers what's expected and proposes sound alternatives when he spots room for improvement."
+    name: Adrian Goudard
+    role: Lead Programmer, BetaDwarf
+# Short looping MP4 clips for the AI section. Put the files in
+# assets/clips/ and list them here, for example:
+#   - file: /assets/clips/dead-again.mp4
+#     poster: /assets/clips/dead-again.jpg
+#     caption: Dead Again. The AI dodges zombies and picks up ammo.
+ai_clips: []
 ---
 
-## Expertise
+## Game AI
 
-- Gameplay programming
-- Prototyping
-- Optimization: Algorithms & Low-level Programming
-- Tools and workflows
+My steering AI is a complete alternative to state machines and behavior trees. Every behavior is always active and can only output force fields, which are blended together. Internal "body hormones" (hunger, health, fright...) give the agent its context and state.
 
-## Background
+That's why the movement looks natural instead of switching between robotic states.
 
-I have a Master's Degree in Computer Science (minor in Biology) from the University of Copenhagen. Wrote my thesis in robotics and AI.
+{% include video.html id="p1xg_6snZZw" title="Dead Again: the AI plays a 2D zombie shooter." %}
 
-I've worked in the computer games industry for more than 20 years.
+{% include clips.html clips=page.ai_clips %}
 
-I started my games career with working for NDS Denmark (Visionik) for 10 years. Making casual games for the OpenTV platform (in C). I was one of the lead programmers (Software Architect). I also ran a small infrastructure department.
+- [Play Dead Again](https://www.crazygames.com/game/dead-again-dtq) (CrazyGames)
+- [Unity crowd demo](https://onelifeleft.itch.io/ffcai) (itch.io)
 
-(One of my most important projects at NDS was [WOK](/projects/project-wok/), a tool that cut our feedback loop from minutes to seconds.)
+I also use AI-assisted development in my own work, including my Js13kGames entries.
 
-After NDS Denmark closed I joined forces with three colleagues to form Red Zebra Games where we made the game [Raid Leader](/projects/project-raidleader/). We got great reviews for our game.
+[How force-field steering works](/projects/project-steering-ai/)
 
-Since then I've worked many different places, mostly smaller danish indie game studios (eg. BetaDwarf and Triband)
+## Selected credits
 
-I also worked for Unity in the editor department.
+{% include cards.html cards=page.credits %}
 
-## Projects
+[All experience](/experience/) / [Projects](/projects/)
 
-{% include project-list.html%}
+## What people say
 
-[All projects](/projects/)
+{% include testimonials.html testimonials=page.testimonials %}
+
+## Js13kGames
+
+Games in 13 kB of JavaScript, made in a month.
+
+- [The Way of the Dodo](https://onelifeleft.itch.io/the-way-of-the-dodo): 5th of 188 (2024)
+- [Black Cat Squadron](https://onelifeleft.itch.io/black-cat-squadron-directors-cut): 5th of 176 (2025)
 
 ## Contact
 
-I'm open to fully remote positions. [Get in touch](/contact/)
+- Email: [jespersepost@outlook.dk](mailto:jespersepost@outlook.dk)
+- LinkedIn: [linkedin.com/in/repsej](https://www.linkedin.com/in/repsej/)
+
+Working remotely since 2012, every role remote since 2019. Based in Copenhagen (CET).
+
+Outside code: painting, guitar, electronic music, table tennis.

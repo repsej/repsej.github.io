@@ -1,0 +1,16 @@
+{%- comment -%}
+Short looping video clips (MP4, no sound). Shows nothing if the list is empty.
+Each clip has a file, a caption, and optionally a poster (a still image shown
+before the clip loads).
+Usage: {% include clips.html clips=page.clips %}
+{%- endcomment -%}
+{%- if include.clips and include.clips.size > 0 %}
+<div class="clips">
+{%- for clip in include.clips %}
+<figure class="clip">
+<video src="{{ clip.file | relative_url }}"{% if clip.poster %} poster="{{ clip.poster | relative_url }}"{% endif %} autoplay muted loop playsinline preload="metadata" aria-label="{{ clip.caption | escape }}"></video>
+<figcaption>{{ clip.caption }}</figcaption>
+</figure>
+{%- endfor %}
+</div>
+{%- endif %}

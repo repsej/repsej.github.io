@@ -5,11 +5,19 @@ layout: default
 <header class="hero">
 <div class="hero-text">
 <h1>{{ page.headline }}</h1>
+{% if page.role %}<p class="hero-role">{{ page.role }}</p>{% endif %}
 {% if page.lede %}<p class="lede">{{ page.lede }}</p>{% endif %}
+{% if page.actions %}{% include actions.html actions=page.actions %}{% endif %}
 </div>
 {% if page.portrait %}<img class="portrait" src="{{ page.portrait | relative_url }}" alt="Photo of {{ site.author.name }}" width="160" height="160">{% endif %}
 </header>
-{% if page.facts %}{% include facts.html facts=page.facts %}{% endif %}
+{% if page.proof %}
+<ul class="proof">
+{%- for point in page.proof %}
+<li>{% include value.html value=point %}</li>
+{%- endfor %}
+</ul>
+{% endif %}
 <div class="prose sections">
 {{ content }}
 </div>

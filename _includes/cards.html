@@ -1,0 +1,13 @@
+{%- comment -%}
+Credit cards. Each card has a title, studio, year and text, and optionally a
+url (a project page or an outside link).
+{%- endcomment -%}
+<ul class="cards">
+{%- for card in include.cards %}
+<li class="card">
+<h3>{% if card.url %}<a href="{{ card.url | relative_url }}">{{ card.title }}</a>{% else %}{{ card.title }}{% endif %}</h3>
+<p class="card-meta">{% include value.html value=card.studio %}{% if card.year %} / {{ card.year }}{% endif %}</p>
+{% if card.text %}<p>{% include value.html value=card.text %}</p>{% endif %}
+</li>
+{%- endfor %}
+</ul>

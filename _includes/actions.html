@@ -1,0 +1,9 @@
+{%- comment -%}
+A row of button links. Each action has a label and a url, and optionally
+download (the file name to save as) and primary: true.
+{%- endcomment -%}
+<p class="actions">
+{%- for action in include.actions %}
+<a class="button{% if action.primary %} button-primary{% endif %}" href="{{ action.url | relative_url }}"{% if action.download %} download="{{ action.download }}"{% endif %}>{{ action.label }}</a>
+{%- endfor %}
+</p>

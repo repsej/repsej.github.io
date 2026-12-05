@@ -1,12 +1,18 @@
 ---
 title: Technical expertise
 nav_title: Expertise
-nav_order: 4
+nav_order: 3
 permalink: /expertise/
 description: Technical expertise of Jesper Rasmussen.
-lede: From gameplay and GUI to optimization and low-level debugging.
+lede: AI, tools, optimization, prototypes and gameplay.
 sections: true
 ---
+
+## Game AI
+
+I developed my own [force-field steering AI](/projects/project-steering-ai/): a complete alternative to state machines and behavior trees. Every behavior is always active and can only output force fields, which are blended together. Internal "body hormones" (hunger, health, fright...) give the agent its context and state, so the movement looks natural instead of switching between robotic states.
+
+Its roots are in my MSc thesis in evolutionary robotics.
 
 ## Gameplay programming
 
@@ -29,7 +35,7 @@ I also spearheaded [game prototypes](/projects/project-prototypes/) for client c
 
 ---
 
-These days I use AI for prototyping.  
+These days I use AI-assisted development for prototyping, including my Js13kGames entries.
 
 
 ## Optimization: Algorithms & Low-level Programming

@@ -9,7 +9,6 @@
 
   var image = viewer.querySelector(".viewer-image");
   var count = viewer.querySelector(".viewer-count");
-  var loading = viewer.querySelector(".viewer-loading");
   var items = [];
   var current = 0;
 
@@ -25,18 +24,10 @@
   function show(index) {
     current = (index + items.length) % items.length;
     var link = items[current];
-    loading.hidden = false;
     image.alt = altText(link);
     image.src = link.href;
     count.textContent = items.length > 1 ? current + 1 + " / " + items.length : "";
   }
-
-  function hideLoading() {
-    loading.hidden = true;
-  }
-
-  image.addEventListener("load", hideLoading);
-  image.addEventListener("error", hideLoading);
 
   function open(set, index, event) {
     // Let ctrl- and cmd-click open the image in a new tab as usual.

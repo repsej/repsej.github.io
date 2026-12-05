@@ -1,0 +1,101 @@
+{%- comment -%}
+The CV. Plain on purpose, so it reads well for people and for CV parsers.
+Everything comes from the rest of the site:
+  - name, title, contact, highlights, remote line, hobbies: index.md
+  - experience: _experience/*.md
+  - skills: expertise.md
+  - education, languages, awards: about.md
+The deploy workflow prints this page to assets/jesper-rasmussen-cv.pdf
+(see scripts/build-cv.sh). CSS is inline so the page works from a file.
+{%- endcomment -%}
+{%- assign home = site.pages | where: "url", "/" | first -%}
+{%- assign about = site.pages | where: "url", "/about/" | first -%}
+{%- assign expertise = site.pages | where: "url", "/expertise/" | first -%}
+{%- assign entries = site.experience | sort: "order" -%}
+{%- assign email = home.actions | where: "label", "Email" | first -%}
+{%- assign linkedin = home.actions | where: "label", "LinkedIn" | first -%}
+{%- capture root_href %}href="{{ site.url }}/{% endcapture -%}
+<!doctype html>
+<html lang="{{ site.lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>{{ home.headline }} - {{ home.role }} - CV</title>
+<style>
+  @page { size: A4; margin: 16mm 18mm; }
+  body { max-width: 44rem; margin: 2rem auto; padding: 0 1rem; font: 10.5pt/1.45 Arial, Helvetica, "Liberation Sans", sans-serif; color: #000; background: #fff; }
+  h1 { margin: 0; font-size: 20pt; }
+  h2 { margin: 1.4em 0 0.4em; padding-bottom: 0.15em; border-bottom: 1px solid #000; font-size: 12pt; }
+  h3 { margin: 0.9em 0 0.1em; font-size: 10.5pt; }
+  p, ul { margin: 0 0 0.4em; }
+  ul { padding-left: 1.2em; }
+  li { margin-bottom: 0.15em; }
+  a { color: #000; }
+  .role { margin: 0.1em 0 0.3em; font-size: 13pt; }
+  .period { margin: 0 0 0.2em; }
+  section, h3 + * { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  @media print { body { margin: 0; padding: 0; max-width: none; } }
+</style>
+</head>
+<body>
+
+<h1>{{ home.headline }}</h1>
+<p class="role">{{ home.role }}</p>
+<p>{{ home.lede }}</p>
+<p>
+{%- if email %}<a href="{{ email.url }}">{{ email.url | remove: "mailto:" }}</a> | {% endif -%}
+{%- if linkedin %}<a href="{{ linkedin.url }}">{{ linkedin.url | remove: "https://www." | remove: "https://" }}</a> | {% endif -%}
+<a href="{{ site.url }}">{{ site.url | remove: "https://" }}</a><br>
+{{ home.location }} {{ home.remote }}
+</p>
+
+<h2>Highlights</h2>
+<ul>
+{%- for point in home.proof %}
+{%- if point contains home.remote %}{% continue %}{% endif %}
+<li>{{ point | markdownify | remove: "<p>" | remove: "</p>" | strip | replace: 'href="/', root_href }}</li>
+{%- endfor %}
+</ul>
+
+<h2>Experience</h2>
+{%- for entry in entries %}
+<section>
+<h3>{{ entry.employer }}: {{ entry.job_title }}</h3>
+<p class="period">{{ entry.period }}</p>
+{{ entry.content | markdownify | replace: 'href="/', root_href }}
+</section>
+{%- endfor %}
+
+<h2>Skills</h2>
+<ul>
+{%- for skill in expertise.skills %}
+<li>{{ skill.label }}: {{ skill.value }}</li>
+{%- endfor %}
+</ul>
+
+<h2>Education</h2>
+{%- for e in about.education %}
+<section>
+<h3>{{ e.title }}</h3>
+<p class="period">{{ e.meta }}</p>
+<p>{{ e.text }}</p>
+</section>
+{%- endfor %}
+
+<h2>Languages</h2>
+<p>{% for l in about.languages %}{{ l.title }} ({{ l.text }}){% unless forloop.last %}, {% endunless %}{% endfor %}</p>
+
+<h2>Awards</h2>
+<ul>
+{%- for a in about.awards %}
+<li><strong>{{ a.title }}:</strong> {{ a.text | markdownify | remove: "<p>" | remove: "</p>" | strip | replace: 'href="/', root_href }}</li>
+{%- endfor %}
+</ul>
+
+<h2>Outside code</h2>
+<p>{{ home.outside_code | slice: 0 | upcase }}{{ home.outside_code | slice: 1, 999 }}</p>
+
+</body>
+</html>

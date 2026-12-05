@@ -63,6 +63,10 @@ testimonials:
 #     poster: /assets/clips/dead-again.jpg
 #     caption: Dead Again. The AI dodges zombies and picks up ammo.
 ai_clips: []
+# Also used on the CV (/cv/).
+location: Based in Copenhagen (CET).
+remote: Working remotely since 2012, every role remote since 2019.
+outside_code: painting, guitar, electronic music, table tennis.
 ---
 
 ## Game AI
@@ -78,7 +82,7 @@ That's why the movement looks natural instead of switching between robotic state
 - [Play Dead Again](https://www.crazygames.com/game/dead-again-dtq) (CrazyGames)
 - [Unity crowd demo](https://onelifeleft.itch.io/ffcai) (itch.io)
 
-I also use AI-assisted development in my own work, including my Js13kGames entries.
+I also use AI-assisted development for prototyping.
 
 [How force-field steering works](/projects/project-steering-ai/)
 
@@ -96,6 +100,7 @@ I also use AI-assisted development in my own work, including my Js13kGames entri
 
 Games in 13 kB of JavaScript, made in a month.
 
+- [Dead Again](/projects/project-dead-again/), with Jonas Olmstead: 12th of 167, 5th in mobile (2022). Later reworked into a successful game on Poki.
 - [The Way of the Dodo](https://onelifeleft.itch.io/the-way-of-the-dodo): 5th of 188 (2024)
 - [Black Cat Squadron](https://onelifeleft.itch.io/black-cat-squadron-directors-cut): 5th of 176 (2025)
 
@@ -104,6 +109,6 @@ Games in 13 kB of JavaScript, made in a month.
 - Email: [jespersepost@outlook.dk](mailto:jespersepost@outlook.dk)
 - LinkedIn: [linkedin.com/in/repsej](https://www.linkedin.com/in/repsej/)
 
-Working remotely since 2012, every role remote since 2019. Based in Copenhagen (CET).
+{{ page.remote }} {{ page.location }}
 
-Outside code: painting, guitar, electronic music, table tennis.
+Outside code: {{ page.outside_code }}

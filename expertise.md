@@ -6,6 +6,14 @@ permalink: /expertise/
 description: Technical expertise of Jesper Rasmussen.
 lede: AI, tools, optimization, prototypes and gameplay.
 sections: true
+# Also shown on the CV (/cv/).
+skills:
+  - label: Languages
+    value: C#, C, C++, JavaScript, TypeScript
+  - label: Engine
+    value: Unity
+  - label: Platforms
+    value: Web (HTML5), mobile, OpenTV
 ---
 
 ## Game AI
@@ -35,7 +43,7 @@ I also spearheaded [game prototypes](/projects/project-prototypes/) for client c
 
 ---
 
-These days I use AI-assisted development for prototyping, including my Js13kGames entries.
+These days I use AI-assisted development for prototyping.
 
 
 ## Optimization: Algorithms & Low-level Programming
@@ -63,7 +71,4 @@ I worked on maintaining and developing the Unity Editor at Unity Technologies, a
 
 ## Languages and tools
 
-- **Languages:** C#, C, C++, JavaScript, TS
-- **Engine:** Unity
-- **Platforms:** H5, mobiles, OpenTV
-
+{% include facts.html facts=page.skills %}

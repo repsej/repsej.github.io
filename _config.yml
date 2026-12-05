@@ -46,3 +46,4 @@ exclude:
   - Gemfile
   - Gemfile.lock
   - .ruby-version
+  - scripts

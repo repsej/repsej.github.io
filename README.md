@@ -14,6 +14,12 @@ bundle exec jekyll serve --livereload
 
 The site runs at <http://localhost:4000>.
 
+## CV
+
+The CV PDF is generated, never edited by hand. `/cv/` is a plain page built from the site's own content (see the comment at the top of `_layouts/cv.html` for which file feeds which section). On every deploy, the workflow prints it to `assets/jesper-rasmussen-cv.pdf` with headless Chrome.
+
+To check it locally, build the site and run `scripts/build-cv.sh`, which writes `_site/assets/jesper-rasmussen-cv.pdf`. To add something to the CV, add it to the site.
+
 ## Edit content
 
 | To change | Edit |

@@ -4,6 +4,7 @@ description: "Natural, human-like agent movement by blending force fields instea
 order: 1
 role: "Creator"
 studio: "Own project"
+technology: "JavaScript and LittleJS (Dead Again), Unity and C# (crowd demo)"
 # Short looping MP4 clips. Put the files in assets/clips/ and list them here:
 #   - file: /assets/clips/crowd.mp4
 #     poster: /assets/clips/crowd.jpg
@@ -28,9 +29,9 @@ Because the behaviors blend instead of taking turns, the movement looks natural.
 
 {% include clips.html clips=page.clips %}
 
-## Demo 1: Dead Again
+## Demo 1: [Dead Again](/projects/project-dead-again/)
 
-A 2D zombie shooter where the AI plays like a skilled human.
+A 2D zombie shooter where the AI plays like a skilled human. The game was made with Jonas Olmstead and started as our Js13kGames 2022 entry (12th of 167, 5th in mobile). The AI player is all mine.
 
 {% include video.html id="p1xg_6snZZw" title="Dead Again: the AI playing." %}
 

@@ -1,0 +1,9 @@
+{%- comment -%}
+A plain list of entries. Each has a title, and optionally meta (such as
+years) and text. Used on the About page and the CV.
+{%- endcomment -%}
+<ul class="entries">
+{%- for e in include.entries %}
+<li><strong>{{ e.title }}</strong>{% if e.meta %} ({{ e.meta }}){% endif %}{% if e.text %}: {% include value.html value=e.text %}{% endif %}</li>
+{%- endfor %}
+</ul>

@@ -11,3 +11,6 @@ vendor/
 # Private notes, never commit
 todo.txt
 PLAN.md
+
+# Generated from /cv/ by scripts/build-cv.sh
+assets/jesper-rasmussen-cv.pdf

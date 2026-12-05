@@ -1,8 +1,8 @@
 ---
 title: "Dead Again"
-description: "A 2D zombie shooter where the AI plays like a skilled human."
+description: "A 2D zombie shooter, made with Jonas Olmstead for Js13kGames 2022."
 order: 2
-role: "Co-creator. Sole author of the AI player."
+role: "Co-creator"
 studio: "Own project, with Jonas Olmstead"
 year: "2022"
 platforms: "Web (desktop and mobile)"
@@ -11,11 +11,11 @@ technology: "JavaScript, LittleJS"
 
 ## Overview
 
-Dead Again is a 2D zombie shooter I made together with my friend and ex-colleague Jonas Olmstead. The AI player, which I made on my own, is driven by my [force-field steering AI](/projects/project-steering-ai/), and plays like a skilled human.
+Dead Again is a 2D zombie shooter I made together with my friend and ex-colleague Jonas Olmstead.
 
-{% include video.html id="p1xg_6snZZw" title="Dead Again: the AI playing." %}
+[Play it](https://www.crazygames.com/game/dead-again-dtq) on CrazyGames.
 
-[Play it yourself](https://www.crazygames.com/game/dead-again-dtq) on CrazyGames.
+It is also the demo game for my [force-field steering AI](/projects/project-steering-ai/).
 
 ## History
 
@@ -23,4 +23,4 @@ Dead Again is a 2D zombie shooter I made together with my friend and ex-colleagu
 - **Poki:** We later reworked it, and it became a successful game on Poki.
 - **Today:** It's no longer on Poki, but you can play it on CrazyGames.
 
-Made without AI-assisted development.
+Made without generative AI.

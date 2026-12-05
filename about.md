@@ -17,6 +17,8 @@ paintings:
   - file: /assets/images/art/burning-forest.jpg
     alt: Painting of a pine forest glowing orange through smoke
 # Education, languages and awards also appear on the CV (/cv/).
+# Languages mixes spoken and programming languages on purpose. It's the
+# only languages list: Expertise and the CV show this one too.
 education:
   - title: University of Copenhagen
     meta: 1994 to 2000
@@ -25,10 +27,10 @@ education:
     meta: 1990 to 1993
     text: "Upper secondary school (math and science). A level in math and physics, B level in biology and chemistry. ECTS average of B (9.3)."
 languages:
-  - title: Danish
-    text: native
-  - title: English
-    text: fluent
+  - title: Native
+    text: "Danish, C#, C"
+  - title: Fluent
+    text: "English, JavaScript, TypeScript, C++"
 awards:
   - title: Js13kGames 2025
     text: "[Black Cat Squadron](https://onelifeleft.itch.io/black-cat-squadron-directors-cut) finished 5th overall (of 176 entries)."

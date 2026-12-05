@@ -1,9 +1,10 @@
 {%- comment -%}
 The CV. Plain on purpose, so it reads well for people and for CV parsers.
-Everything comes from the rest of the site:
+Everything comes from the rest of the site, and only the contact details
+are links:
   - name, title, contact, highlights, remote line, hobbies: index.md
   - experience: _experience/*.md
-  - skills: expertise.md
+  - tools and platforms: expertise.md
   - education, languages, awards: about.md
 _plugins/cv_pdf.rb prints this page to assets/jesper-rasmussen-cv.pdf after
 every build (see scripts/build-cv.sh). CSS is inline so the page works from a file.
@@ -14,7 +15,6 @@ every build (see scripts/build-cv.sh). CSS is inline so the page works from a fi
 {%- assign entries = site.experience | sort: "order" -%}
 {%- assign email = home.actions | where: "label", "Email" | first -%}
 {%- assign linkedin = home.actions | where: "label", "LinkedIn" | first -%}
-{%- capture root_href %}href="{{ site.url }}/{% endcapture -%}
 <!doctype html>
 <html lang="{{ site.lang }}">
 <head>
@@ -56,10 +56,10 @@ every build (see scripts/build-cv.sh). CSS is inline so the page works from a fi
 {%- for point in home.proof %}
 {%- if point.label %}
 <li><strong>{{ point.label }}</strong>
-<ul>{% for item in point.items %}<li>{{ item | markdownify | remove: "<p>" | remove: "</p>" | strip | replace: 'href="/', root_href }}</li>{% endfor %}</ul></li>
+<ul>{% for item in point.items %}<li>{{ item | markdownify | remove: "<p>" | remove: "</p>" | strip | unlink }}</li>{% endfor %}</ul></li>
 {%- else %}
 {%- if point contains home.remote %}{% continue %}{% endif %}
-<li>{{ point | markdownify | remove: "<p>" | remove: "</p>" | strip | replace: 'href="/', root_href }}</li>
+<li>{{ point | markdownify | remove: "<p>" | remove: "</p>" | strip | unlink }}</li>
 {%- endif %}
 {%- endfor %}
 </ul>
@@ -69,11 +69,18 @@ every build (see scripts/build-cv.sh). CSS is inline so the page works from a fi
 <section>
 <h3>{{ entry.employer }}: {{ entry.job_title }}</h3>
 <p class="period">{{ entry.period }}</p>
-{{ entry.content | markdownify | replace: 'href="/', root_href }}
+{{ entry.content | markdownify | unlink }}
 </section>
 {%- endfor %}
 
-<h2>Skills</h2>
+<h2>Languages</h2>
+<ul>
+{%- for l in about.languages %}
+<li>{{ l.title }}: {{ l.text }}</li>
+{%- endfor %}
+</ul>
+
+<h2>Tools and platforms</h2>
 <ul>
 {%- for skill in expertise.skills %}
 <li>{{ skill.label }}: {{ skill.value }}</li>
@@ -89,13 +96,10 @@ every build (see scripts/build-cv.sh). CSS is inline so the page works from a fi
 </section>
 {%- endfor %}
 
-<h2>Languages</h2>
-<p>{% for l in about.languages %}{{ l.title }} ({{ l.text }}){% unless forloop.last %}, {% endunless %}{% endfor %}</p>
-
 <h2>Awards</h2>
 <ul>
 {%- for a in about.awards %}
-<li><strong>{{ a.title }}:</strong> {{ a.text | markdownify | remove: "<p>" | remove: "</p>" | strip | replace: 'href="/', root_href }}</li>
+<li><strong>{{ a.title }}:</strong> {{ a.text | markdownify | remove: "<p>" | remove: "</p>" | strip | unlink }}</li>
 {%- endfor %}
 </ul>
 

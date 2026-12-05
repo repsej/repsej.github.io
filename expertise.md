@@ -8,8 +8,6 @@ lede: AI, tools, optimization, prototypes and gameplay.
 sections: true
 # Also shown on the CV (/cv/).
 skills:
-  - label: Languages
-    value: C#, C, C++, JavaScript, TypeScript
   - label: Engine
     value: Unity
   - label: Platforms
@@ -69,6 +67,10 @@ I also made and maintained many other tools and libraries for our OpenTV develop
 
 I worked on maintaining and developing the Unity Editor at Unity Technologies, and worked on internal libraries and tools at FRVR.
 
-## Languages and tools
+## Languages
+
+{% assign about = site.pages | where: "url", "/about/" | first %}{% include entries.html entries=about.languages %}
+
+## Tools and platforms
 
 {% include facts.html facts=page.skills %}

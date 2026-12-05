@@ -33,7 +33,7 @@ every build (see scripts/build-cv.sh). CSS is inline so the page works from a fi
   li { margin-bottom: 0.15em; }
   a { color: #000; }
   .role { margin: 0.1em 0 0.3em; font-size: 13pt; }
-  .period { margin: 0 0 0.2em; }
+  .period { font-weight: normal; }
   section, h3 + * { break-inside: avoid; }
   h2, h3 { break-after: avoid; }
   @media print { body { margin: 0; padding: 0; max-width: none; } }
@@ -67,8 +67,7 @@ every build (see scripts/build-cv.sh). CSS is inline so the page works from a fi
 <h2>Experience</h2>
 {%- for entry in entries %}
 <section>
-<h3>{{ entry.employer }}: {{ entry.job_title }}</h3>
-<p class="period">{{ entry.period }}</p>
+<h3>{{ entry.employer }}: {{ entry.job_title }}<span class="period">, {{ entry.period }}</span></h3>
 {{ entry.content | markdownify | unlink }}
 </section>
 {%- endfor %}
@@ -90,8 +89,7 @@ every build (see scripts/build-cv.sh). CSS is inline so the page works from a fi
 <h2>Education</h2>
 {%- for e in about.education %}
 <section>
-<h3>{{ e.title }}</h3>
-<p class="period">{{ e.meta }}</p>
+<h3>{{ e.title }}<span class="period">, {{ e.meta }}</span></h3>
 <p>{{ e.text }}</p>
 </section>
 {%- endfor %}

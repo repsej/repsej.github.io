@@ -14,9 +14,10 @@ layout: default
 {% if page.proof %}
 <ul class="proof">
 {%- for point in page.proof %}
-<li>{% if point.label %}<strong>{{ point.label }}</strong>
+{%- comment -%} Each row: the label on the left, the details on the right. {%- endcomment -%}
+<li>{% if point.label %}<strong>{{ point.label | remove: ":" }}</strong>
 <ul>{% for item in point.items %}<li>{% include value.html value=item %}</li>{% endfor %}</ul>
-{%- else %}{% include value.html value=point %}{% endif %}</li>
+{%- else %}{% capture html %}{% include value.html value=point %}{% endcapture %}{% assign parts = html | split: "</strong>" %}{{ parts[0] | remove: ":" }}</strong><span>{{ parts[1] | strip }}</span>{% endif %}</li>
 {%- endfor %}
 </ul>
 {% endif %}

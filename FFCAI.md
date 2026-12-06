@@ -4,7 +4,7 @@ nav_title: FFCAI
 nav_order: 4
 permalink: /ffcai/
 description: "FFCAI (Force Field Control AI): a simple, robust way to blend behaviors in game and robot AI. By Jesper Rasmussen."
-lede: "A simple, robust way to blend behaviors in game and robot AI. Jesper Rasmussen, December 2026."
+lede: "A simple, robust way to blend behaviors in game and robot AI."
 ---
 
 ## Overview
@@ -101,7 +101,7 @@ Adding a fourth behavior, such as _stay near cover_, means writing one new modul
 
 - **Natural, layered behavior.** Many motives act at once and blend smoothly, which gives rich behavior in a dynamic world without a large web of transitions.
 - **Robust.** Noisy input averages out instead of causing abrupt changes of plan.
-- **Fast.** Summing a set of fields is cheap, so the method runs comfortably in real time, even with many agents.
+- **Cheap per agent.** Each agent only sums its own fields, which costs little, so the blending itself runs comfortably in real time.
 - **Modular.** Each behavior can be developed and tested on its own. This is one of the most practical benefits: a new behavior does not need to know about the others.
 - **Fast to tune.** During development, behaviors can be switched on and off while the agent runs. The agent just feels a different set of fields, and you see its behavior change immediately. This is very powerful for understanding and tuning an agent.
 - **Open to any implementation.** Because the only interface is "place fields", a behavior can be hand-written code, a state machine, a trained neural network or anything else.
@@ -135,7 +135,7 @@ I developed FFCAI independently, from my own experiments, before I had read abou
 
 - **Artificial potential fields** (Oussama Khatib, 1986) introduced attracting goals and repelling obstacles for robot arms and mobile robots.
 - **Motor schemas** (Ronald Arkin, late 1980s) let several behaviors each produce a force vector, which were then added together to steer a robot.
-- **Boids and steering behaviors** (Craig Reynolds, 1987 and 1999) produced flocking and character movement by combining simple local forces. FFCAI can be seen as a generalization of Boids.
+- **Boids and steering behaviors** (Craig Reynolds, 1987 and 1999) produced flocking and character movement by combining simple local forces. I see FFCAI as a generalization of Boids.
 - **Context steering** (Andrew Fray, 2015) is a game AI technique where behaviors write interest and danger values into a shared map of directions.
 
 In robotics these methods were largely set aside in favor of other behavior-based approaches, mostly because of local minima and the need to know where objects are. They are now often taught as an elegant introduction to the field rather than used in practice.
@@ -217,3 +217,7 @@ My current answers, described in more detail under _Known challenges_:
 - **Uncertain positions.** Each sensor reading becomes a field that fades quickly unless new readings confirm it. A false reading causes a brief swerve. A real obstacle keeps being confirmed and keeps its field.
 
 These answers are tested in simulated worlds, but not yet on physical robots or drones. I believe FFCAI can work well there, and my more physically accurate robot simulator in Unity is a step toward finding out. Whether fading fields hold up against real sensor noise is the main open question.
+
+---
+
+Jesper Rasmussen, December 2026.

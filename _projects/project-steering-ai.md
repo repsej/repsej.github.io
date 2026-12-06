@@ -5,11 +5,10 @@ order: 1
 role: "Creator"
 studio: "Own project"
 technology: "JavaScript and LittleJS (Dead Again), Unity and C# (robot simulator)"
-# Short looping MP4 clips. Put the files in assets/clips/ and list them here:
-#   - file: /assets/clips/robots.mp4
-#     poster: /assets/clips/robots.jpg
-#     caption: Robots avoiding each other.
-clips: []
+clips:
+  - file: /assets/clips/unity-robot-obstacle-avoidance.mp4
+    poster: /assets/clips/unity-robot-obstacle-avoidance.jpg
+    caption: "The selected robot (blue) crosses the room. Only robots inside its sensor range, the circle, get fields: the red glows that repel it. The small dot ahead of it is its steering point."
 ---
 
 ## The problem
@@ -32,8 +31,6 @@ No rule says "get food, but avoid the enemy on the way." The compromise comes ou
 - **Fast to tune.** Switch behaviors on and off while the agent runs and see the effect immediately.
 - **Readable.** The fields can be drawn on screen, so you can see exactly why an agent moves the way it does.
 
-{% include clips.html clips=page.clips %}
-
 ## Demo 1: [Dead Again](/projects/project-dead-again/)
 
 A 2D zombie shooter where the AI plays like a skilled human. The game was made with Jonas Olmstead and started as our Js13kGames 2022 entry (12th of 167, 5th in mobile). The AI player is all mine.
@@ -44,7 +41,9 @@ A 2D zombie shooter where the AI plays like a skilled human. The game was made w
 
 ## Demo 2: Robot simulator
 
-Several robots drive back and forth across a room in Unity, avoiding each other using only simple fields computed by each robot. Click a robot to see its current fields and steering point.
+Several robots drive back and forth across a room in Unity, avoiding each other using only simple fields computed by each robot. Click a robot to see its current fields and steering point. You can drag robots and obstacles around, pause, change the speed and tweak almost any setting while it runs.
+
+{% include clips.html clips=page.clips %}
 
 [Run it in the browser](https://onelifeleft.itch.io/ffcai) on itch.io (desktop only).
 

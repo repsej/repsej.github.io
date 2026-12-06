@@ -6,6 +6,10 @@ permalink: /ffcai/
 numbered: true
 description: "FFCAI (Force Field Control AI): a simple, robust way to blend behaviors in game and robot AI. By Jesper Rasmussen."
 lede: "A simple, robust way to blend behaviors in game and robot AI."
+clips:
+  - file: /assets/clips/unity-robot-obstacle-avoidance.mp4
+    poster: /assets/clips/unity-robot-obstacle-avoidance.jpg
+    caption: "The selected robot (blue) crosses the room. Only robots inside its sensor range, the circle, get fields: the red glows that repel it. The small dot ahead of it is its steering point."
 ---
 
 Short version: [FFCAI on my projects page](/projects/project-steering-ai/).
@@ -198,7 +202,9 @@ The FFCAI player AI playing [Dead Again](/projects/project-dead-again/), a 2D zo
 
 ### Robot simulator (Unity)
 
-A more physically accurate simulation. Several robots drive back and forth across a room, each heading for a point on a side wall and getting a new random goal on the opposite wall when it arrives. They avoid each other using only simple fields computed locally by each robot. Click a robot to see its current fields and steering point.
+A more physically accurate simulation. Several robots drive back and forth across a room, each heading for a point on a side wall and getting a new random goal on the opposite wall when it arrives. They avoid each other using only simple fields computed locally by each robot. Click a robot to see its current fields and steering point. You can also play with it while it runs: drag robots around, add obstacles and move them, pause, step or change the speed, and change almost any setting, such as the number of robots, how far they see, how strong the fields are, and the physics of the robots and their steering points.
+
+{% include clips.html clips=page.clips %}
 
 [Run it in the browser](https://onelifeleft.itch.io/ffcai) on itch.io (desktop only).
 

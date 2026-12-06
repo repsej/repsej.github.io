@@ -737,6 +737,34 @@ main a.video-link[href^="http"]::after {
   gap: 1rem;
 }
 .clip video { display: block; width: 100%; border: 1px solid var(--line); background: #000; }
+.clip-media { position: relative; }
+/* Covers the clip; added by assets/js/video.js. Shows a play icon when paused. */
+.clip-toggle {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  padding: 0;
+  border: 1px solid transparent;
+  background: none;
+  cursor: pointer;
+}
+.clip-toggle:hover { border-color: var(--accent); }
+.clip-media.is-paused .clip-toggle::before,
+.clip-media.is-paused .clip-toggle::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+.clip-media.is-paused .clip-toggle::before { width: 4rem; height: 4rem; border-radius: 50%; background: rgb(0 0 0 / 0.75); }
+.clip-media.is-paused .clip-toggle::after {
+  width: 1.3rem;
+  height: 1.5rem;
+  margin-left: 0.15rem;
+  background: #fff;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
 
 /* ==========================================================================
    Experience

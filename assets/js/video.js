@@ -15,3 +15,35 @@
     });
   });
 })();
+
+// Short looping clips: click (or Enter/Space) pauses and resumes. Visitors who
+// prefer reduced motion get the clips paused on their poster. Without this
+// script the clips just autoplay.
+(function () {
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  Array.prototype.forEach.call(document.querySelectorAll(".clip-media"), function (media) {
+    var video = media.querySelector("video");
+    if (!video) return;
+    var name = video.getAttribute("aria-label") || "clip";
+    var button = document.createElement("button");
+    button.type = "button";
+    button.className = "clip-toggle";
+    media.appendChild(button);
+
+    function update() {
+      media.classList.toggle("is-paused", video.paused);
+      button.setAttribute("aria-label", (video.paused ? "Play: " : "Pause: ") + name);
+    }
+    button.addEventListener("click", function () {
+      if (video.paused) video.play(); else video.pause();
+    });
+    video.addEventListener("play", update);
+    video.addEventListener("pause", update);
+
+    if (reduceMotion) {
+      video.removeAttribute("autoplay");
+      video.pause();
+    }
+    update();
+  });
+})();

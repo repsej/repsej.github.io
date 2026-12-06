@@ -9,7 +9,7 @@ lede: "A simple, robust way to blend behaviors in game and robot AI."
 dead_again_clips:
   - file: /assets/clips/dead-again-ai-pet-cemetery.mp4
     poster: /assets/clips/dead-again-ai-pet-cemetery.jpg
-    caption: "The FFCAI player AI clearing the Pet Cemetery level in Dead Again on Hard."
+    caption: "The FFCAI player AI clearing the Pet Cemetery level in Dead Again on Hard difficulty."
 clips:
   - file: /assets/clips/unity-robot-obstacle-avoidance.mp4
     poster: /assets/clips/unity-robot-obstacle-avoidance.jpg

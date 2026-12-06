@@ -131,14 +131,14 @@ This is the area that needs the most further work before FFCAI is used on physic
 
 ## Related work and what is new
 
-I developed FFCAI independently, from my own experiments, before I had read about field-based methods. It belongs to a family of ideas with a long history:
+As far as I remember, I had never heard or read of field-based steering when I had the "dead rat" moment. I only found out this year (2026) that FFCAI can be seen to belongs to a family of ideas with a long history:
 
 - **Artificial potential fields** (Oussama Khatib, 1986) introduced attracting goals and repelling obstacles for robot arms and mobile robots.
 - **Motor schemas** (Ronald Arkin, late 1980s) let several behaviors each produce a force vector, which were then added together to steer a robot.
 - **Boids and steering behaviors** (Craig Reynolds, 1987 and 1999) produced flocking and character movement by combining simple local forces. I see FFCAI as a generalization of Boids.
 - **Context steering** (Andrew Fray, 2015) is a game AI technique where behaviors write interest and danger values into a shared map of directions.
 
-In robotics these methods were largely set aside in favor of other behavior-based approaches, mostly because of local minima and the need to know where objects are. They are now often taught as an elegant introduction to the field rather than used in practice.
+In robotics these methods were largely set aside in favor of other behavior-based approaches, mostly because of local minima and the need to know where objects are. They are now often taught as an elegant introduction to robot navigation rather than used in practice.
 
 ### The key difference: fields, not vectors
 

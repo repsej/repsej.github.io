@@ -413,6 +413,28 @@ mark {
   border-bottom: 1px solid var(--line);
 }
 
+/* Long articles: numbered sections (front matter numbered: true) and the
+   contents list Kramdown builds from "* TOC {:toc}". */
+.prose.numbered { counter-reset: section; }
+.prose.numbered > h2 { counter-increment: section; }
+.prose.numbered > h2::before { content: counter(section) ". "; color: var(--muted); }
+
+.prose #markdown-toc {
+  margin-bottom: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: toc;
+}
+
+.prose #markdown-toc li {
+  margin: 0;
+  padding-block: 0.4rem;
+  border-bottom: 1px solid var(--line);
+  counter-increment: toc;
+}
+
+.prose.numbered #markdown-toc li::before { content: counter(toc) ". "; color: var(--muted); }
+
 /* ==========================================================================
    Project lists
    ========================================================================== */

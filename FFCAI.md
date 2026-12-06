@@ -3,9 +3,19 @@ title: "FFCAI: Force Field Control AI"
 nav_title: FFCAI
 nav_order: 4
 permalink: /ffcai/
+numbered: true
 description: "FFCAI (Force Field Control AI): a simple, robust way to blend behaviors in game and robot AI. By Jesper Rasmussen."
 lede: "A simple, robust way to blend behaviors in game and robot AI."
 ---
+
+Short version: [FFCAI on my projects page](/projects/project-steering-ai/).
+
+{::options toc_levels="2" /}
+
+**Contents**
+
+* TOC
+{:toc}
 
 ## Overview
 
@@ -219,5 +229,7 @@ My current answers, described in more detail under _Known challenges_:
 These answers are tested in simulated worlds, but not yet on physical robots or drones. I believe FFCAI can work well there, and my more physically accurate robot simulator in Unity is a step toward finding out. Whether fading fields hold up against real sensor noise is the main open question.
 
 ---
+
+Short version: [FFCAI on my projects page](/projects/project-steering-ai/).
 
 Jesper Rasmussen, December 2026.

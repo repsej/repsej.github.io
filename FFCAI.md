@@ -12,7 +12,7 @@ clips:
     caption: "The selected robot (blue) crosses the room. Only robots inside its sensor range, the circle, get fields: the red glows that repel it. The small dot ahead of it is its steering point."
 ---
 
-Short version: [FFCAI on my projects page](/projects/project-steering-ai/).
+Short version: [FFCAI on my projects page](/projects/project-ffcai/).
 
 {::options toc_levels="2" /}
 

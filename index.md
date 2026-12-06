@@ -25,7 +25,7 @@ proof:
   - label: "AI:"
     items:
       - Generative AI
-      - "My own AI method, [FFCAI](/projects/project-steering-ai/)"
+      - "My own AI method, [FFCAI](/projects/project-ffcai/)"
       - MSc thesis in evolutionary robotics
   - "**Js13kGames:** Two top-5 finishes (2024, 2025)."
   - "**Remote:** Working remotely since 2012, every role remote since 2019."
@@ -92,7 +92,7 @@ My own method for blending many behaviors into one natural movement, for game ch
 
 {% include clips.html clips=page.ai_clips %}
 
-[How it works](/projects/project-steering-ai/) / [Play Dead Again](https://www.crazygames.com/game/dead-again-dtq) / [Robot simulator demo](https://onelifeleft.itch.io/ffcai)
+[How it works](/projects/project-ffcai/) / [Play Dead Again](https://www.crazygames.com/game/dead-again-dtq) / [Robot simulator demo](https://onelifeleft.itch.io/ffcai)
 
 ### Master's thesis
 

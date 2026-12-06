@@ -14,8 +14,8 @@ Short version: [FFCAI on my projects page](/projects/project-steering-ai/).
 
 **Contents**
 
-* TOC
-{:toc}
+- TOC
+  {:toc}
 
 ## Overview
 
@@ -75,9 +75,11 @@ The fields are private. Another agent standing in the same spot feels nothing fr
 
 Behaviors do not observe the world directly. Each behavior can access the agent's internal knowledge of the world, and chooses which parts of that state it operates on. That knowledge comes from the agent's perception and can be wrong or incomplete: an enemy may be hidden behind a wall, or a sensor may misread a shadow. To a behavior, a wrongly perceived danger is as real as a correct one, just as the "dead rat" on the pavement was to me.
 
-### Each field has a position, a strength and a falloff
+### Each field has a position, a strength, a falloff and a lifetime
 
-A field is defined by where it is, how strong it is, and how its force falls off with distance. The falloff function is chosen per field. A wall might push hard only at close range, while a goal might pull gently from far away. Attraction and repulsion are simply positive and negative strengths.
+A field is defined by where it is, how strong it is, how its force falls off with distance, and how long it lasts. The falloff function is chosen per field. A wall might push hard only at close range, while a goal might pull gently from far away. Attraction and repulsion are simply positive and negative strengths.
+
+Fields fade out over time unless the behavior that placed them renews them. A field on something the agent can still see is renewed all the time. A field on something it saw a moment ago fades away. Some fields instead last exactly as long as the thing they belong to, such as a field on an enemy.
 
 Every update, the agent sums the force of all its active fields at its current position. That sum is the force that moves it.
 
@@ -141,7 +143,7 @@ FFCAI deals with this in two ways:
 
 Field methods assume the agent knows where the relevant objects are. In a game that is easy, because the simulation knows everything. A real robot has to rely on noisy sensors.
 
-FFCAI's answer is to let fields fade. When the robot senses something, it turns the reading into a field. If no new readings confirm it, the field fades away quickly. A false reading just gives a brief swerve, like being startled by a shadow, while a real obstacle keeps being confirmed and keeps its field. This is exactly what happened with the mitten: a strong field from a mistaken reading, gone once the truth was clear.
+FFCAI's answer is the field lifetime. When the robot senses something, it turns the reading into a field with a short lifetime. Each new reading that confirms it renews the field. If no new readings come, the field fades out quickly. A false reading just gives a brief swerve, like being startled by a shadow, while a real obstacle keeps being confirmed and keeps its field. This is exactly what happened with the mitten: a strong field from a mistaken reading, gone once the truth was clear.
 
 This is the area that needs the most further work before FFCAI is used on physical robots.
 
@@ -173,7 +175,7 @@ What FFCAI adds is a complete, practical architecture built around fields as the
 - Fields are placed in the world by behaviors, are private to each agent, and each has its own falloff function.
 - Hormones scale whole behaviors, giving smooth shifts in priority over time.
 - Focus points that are themselves moved by fields give the agent foresight, not just reflexes.
-- Fading fields and move-on fields deal with noisy sensing and local minima.
+- Field lifetimes and move-on fields deal with noisy sensing and local minima.
 - Any implementation can sit behind a behavior, from a few lines of code to a neural network.
 
 Together these turn a method known mainly for obstacle avoidance into a general way of building and blending behavior, especially in games, where the main weaknesses of field methods matter least.
@@ -203,7 +205,7 @@ FFCAI is strongest where the world is simulated and the agent can know where thi
 - **Strategy and simulation games** with many units that need cheap, robust local behavior.
 - **Designer tools**, since fields can be visualized and tuned directly in the editor.
 
-Longer term, I believe the method is also useful for robots, drones and other autonomous systems, using fading fields to cope with noisy sensors.
+Longer term, I believe the method is also useful for robots, drones and other autonomous systems, using short field lifetimes to cope with noisy sensors.
 
 Next steps I would like to take:
 
@@ -211,7 +213,7 @@ Next steps I would like to take:
 - Rebuild the Dead Again setup in the Unity robot simulator, so the game AI runs in a more physically accurate world.
 - Build a predator and prey setup, with flocks of predators hunting flocks of prey animals.
 - Write up the method in more depth, with comparisons against behavior trees, utility AI and steering behaviors.
-- Extend the robot simulator toward realistic sensing and test how well fading fields handle noise.
+- Extend the robot simulator toward realistic sensing and test how well short field lifetimes handle noise.
 
 ## Open questions
 
@@ -221,16 +223,14 @@ FFCAI is very good at producing fluid, natural physical movement. Discrete actio
 
 One idea I have not yet tested is a separate, non-physical "mental" force space. Each possible action or idea would have a fixed position in that space, and a mental focus point would be attracted to and repelled by them, just as the physical focus points are in the world. An action would be taken when the mental focus point settles on it. This could give agents believable traits such as hesitating or being torn between two ideas. It needs much more thinking and experimenting.
 
-So far I have kept discrete decisions simple. In Dead Again, for example, the agent shoots whenever there is something to shoot at, which is enough for a game of that size.
+So far I have kept discrete decisions simple. In Dead Again, for example, the agent shoots whenever there is something to shoot at, which is enough for such a simple game.
 
 ### Is FFCAI useful for robots and drones?
 
 The common view in robotics is that field methods are elegant but impractical. When I shared FFCAI with a robotics researcher, the two concerns that came up were exactly the ones under _Known challenges_: local minima and knowing where things are.
 
-My answers to both, move-on fields and fading fields, are tested in simulated worlds, but not yet on physical robots or drones. I believe FFCAI can work well there, and my more physically accurate robot simulator in Unity is a step toward finding out. Whether fading fields hold up against real sensor noise is the main open question.
+My answers to both, move-on fields and short field lifetimes, are tested in simulated worlds, but not yet on physical robots or drones. I believe FFCAI can work well there, and my more physically accurate robot simulator in Unity is a step toward finding out. Whether short field lifetimes hold up against real sensor noise is the main open question.
 
 ---
-
-Short version: [FFCAI on my projects page](/projects/project-steering-ai/).
 
 Jesper Rasmussen, December 2026.

@@ -19,7 +19,7 @@ An agent worth watching wants several things at once: follow its patrol, avoid e
 ## How it works
 
 - **Behaviors place force fields.** A behavior never outputs a direction or an action. It places attracting and repelling fields in the world, and they affect only its own agent.
-- **Each field has a position, a strength and a falloff.** The agent is moved by the sum of all its fields.
+- **Each field has a position, a strength, a falloff and a lifetime.** Fields fade out unless renewed. The agent is moved by the sum of all its fields.
 - **Hormones tune behaviors.** Internal values such as hunger and fear scale a behavior's fields, so priorities shift smoothly with no hard switches.
 - **Focus points add foresight.** The body follows non-physical points that are also moved by fields, so the agent curves around obstacles early instead of reacting at the last moment.
 

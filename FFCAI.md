@@ -91,9 +91,15 @@ This gives the agent moods and priorities that shift smoothly over time, with no
 
 Early on I found that fields acting only on the agent's body are not enough. The agent becomes short-sighted, like someone feeling their way in the dark. It reacts to what is right next to it but does not plan ahead.
 
-The solution is one or more **focus points**: non-physical points that are also moved by fields. The body then follows the focus point instead of reacting to raw forces.
+The solution is **focus points**: points that are moved by fields, each with its own job. The Dead Again player AI uses three:
 
-In my robot simulator, each robot has a steering point a short distance in front of it. The robot always drives toward that point. The steering point is repelled by other robots, attracted to the robot's goal, and held close to the robot itself. Because the steering point reacts to obstacles before the body reaches them, the robot curves around them early and smoothly. My game AI uses three such points of interest for different purposes.
+- **Body point.** Sits on the agent's body and feels the push and pull of nearby fields.
+- **Steering point.** The agent always moves toward it, because the steering point pulls the body point along. It is affected by fields at a greater distance, and by other fields than the body point, so the agent turns before it reaches an obstacle.
+- **Aiming point.** Where the agent aims its weapon. The agent shoots whenever there is something to shoot at. This point is lighter, so it moves quickly, and it is attracted to nearby zombies, for example.
+
+Each focus point has its own force space. A behavior places its fields for a specific point, so the steering point can be pulled toward a distant key while the aiming point is pulled toward the nearest zombie.
+
+The agents in my robot simulator use only the first two. The steering point sits a short distance in front of the robot. It is repelled by other robots, attracted to the robot's goal and held close to the robot itself, so the robot curves around other robots early and smoothly.
 
 ## Worked example: the Dead Again player AI
 
@@ -156,7 +162,7 @@ In motor schemas and steering behaviors, each behavior returns a finished direct
 
 **A field lasts; a vector does not.** A vector is only true for one position at one moment. A field is true everywhere, for as long as what it represents is still there. So a behavior can place its fields once, and the agent can react to them every frame as it moves, while the behavior itself only runs when its knowledge changes. Expensive behaviors, such as a neural network or a pathfinder, do not need to run at frame rate, and the movement stays smooth between their updates. For moving things, the behavior moves the field with the object.
 
-**One field serves every point.** The same field acts on the body and on each focus point, at each point's own position. Each time it does, it turns into a vector, but always the right vector for where that point is right now.
+**A field works at any position.** It can be evaluated at the body, at a focus point, or anywhere the agent might go next. Each time, it turns into a vector, but always the right vector for where that point is right now.
 
 **Fields form a landscape.** A field is a natural way to say that something is attractive or repulsive. Added together, an agent's fields form a landscape of hills and valleys, and a good path is simply the way downhill. Because the landscape is defined everywhere, the agent can look ahead along it, not just react to where it is now. That is what focus points do. The landscape changes all the time as the world and the agent's hormones change, but only gradually, so the path ahead stays meaningful.
 

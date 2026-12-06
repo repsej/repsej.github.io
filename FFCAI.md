@@ -129,7 +129,7 @@ Fields can cancel each other out at certain spots, so the forces sum to zero and
 FFCAI deals with this in two ways:
 
 - **The world moves on.** In a dynamic environment the force landscape keeps changing. Often the agent only needs to wait a moment before the balance shifts and it can move again.
-- **Boredom fields.** The agent can regularly drop short-lived repelling fields where it is standing, so it is gently pushed away from places it has stayed too long. My game AI uses this to get out of dead ends.
+- **Move-on fields.** The agent can regularly drop short-lived repelling fields where it is standing, so it is gently pushed away from places it has stayed too long. My game AI uses this to get out of dead ends.
 
 ### Knowing where things are
 
@@ -160,14 +160,14 @@ In motor schemas and steering behaviors, each behavior returns a finished direct
 
 **Fields form a landscape.** A field is a natural way to say that something is attractive or repulsive. Added together, an agent's fields form a landscape of hills and valleys, and a good path is simply the way downhill. Because the landscape is defined everywhere, the agent can look ahead along it, not just react to where it is now. That is what focus points do. The landscape changes all the time as the world and the agent's hormones change, but only gradually, so the path ahead stays meaningful.
 
-Fields can still balance out in a few places, which the boredom fields described under _Local minima_ deal with.
+Fields can still balance out in a few places, which the move-on fields described under _Local minima_ deal with.
 
 What FFCAI adds is a complete, practical architecture built around fields as the single interface between behaviors:
 
 - Fields are placed in the world by behaviors, are private to each agent, and each has its own falloff function.
 - Hormones scale whole behaviors, giving smooth shifts in priority over time.
 - Focus points that are themselves moved by fields give the agent foresight, not just reflexes.
-- Fading fields and boredom fields deal with noisy sensing and local minima.
+- Fading fields and move-on fields deal with noisy sensing and local minima.
 - Any implementation can sit behind a behavior, from a few lines of code to a neural network.
 
 Together these turn a method known mainly for obstacle avoidance into a general way of building and blending behavior, especially in games, where the main weaknesses of field methods matter least.
@@ -178,7 +178,7 @@ I have built two demos to test the method.
 
 ### Shooter game AI
 
-An FFCAI agent playing a simple shooter game on its own. It uses short-lived boredom fields to get out of dead ends.
+An FFCAI agent playing a simple shooter game on its own. It uses short-lived move-on fields to get out of dead ends.
 
 {% include video.html id="p1xg_6snZZw" title="FFCAI agent playing a shooter game." %}
 
@@ -223,7 +223,7 @@ The common view in robotics is that field methods are elegant but impractical. W
 
 My current answers, described in more detail under _Known challenges_:
 
-- **Local minima.** In a changing world the balance of forces usually shifts if the agent waits a moment. Short-lived boredom fields push the agent away from places where it has stayed too long. My game AI uses boredom fields to escape dead ends.
+- **Local minima.** In a changing world the balance of forces usually shifts if the agent waits a moment. Short-lived move-on fields push the agent away from places where it has stayed too long. My game AI uses move-on fields to escape dead ends.
 - **Uncertain positions.** Each sensor reading becomes a field that fades quickly unless new readings confirm it. A false reading causes a brief swerve. A real obstacle keeps being confirmed and keeps its field.
 
 These answers are tested in simulated worlds, but not yet on physical robots or drones. I believe FFCAI can work well there, and my more physically accurate robot simulator in Unity is a step toward finding out. Whether fading fields hold up against real sensor noise is the main open question.

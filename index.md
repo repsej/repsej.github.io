@@ -74,7 +74,7 @@ testimonials:
 ai_clips:
   - file: /assets/clips/dead-again-ai-pet-cemetery.mp4
     poster: /assets/clips/dead-again-ai-pet-cemetery.jpg
-    caption: "The FFCAI player AI clearing the Pet Cemetery level in Dead Again on Hard."
+    caption: "The FFCAI player AI clearing the Pet Cemetery level in Dead Again on Hard. It explores for ammo first, backs off while reloading, and moves in close when the shotgun is loaded."
 # Also used on the CV (/cv/).
 location: Based in Copenhagen (CET).
 remote: Working remotely since 2012, every role remote since 2019.

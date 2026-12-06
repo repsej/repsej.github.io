@@ -202,6 +202,8 @@ I have built two demos to test the method.
 
 The FFCAI player AI playing [Dead Again](/projects/project-dead-again/), a 2D zombie shooter, on its own. It uses short-lived move-on fields to get out of dead ends.
 
+Watch what it does: it first explores up the level to find the ammo, then starts shooting and collecting. While it reloads the shotgun, it backs away from the zombies. Once it's loaded, it moves in close, where the shotgun works best.
+
 {% include clips.html clips=page.dead_again_clips %}
 
 {% include video.html id="p1xg_6snZZw" title="Dead Again: the FFCAI player AI playing." %}

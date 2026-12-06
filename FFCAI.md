@@ -135,7 +135,7 @@ Fields can cancel each other out at certain spots, so the forces sum to zero and
 FFCAI deals with this in two ways:
 
 - **The world moves on.** In a dynamic environment the force landscape keeps changing. Often the agent only needs to wait a moment before the balance shifts and it can move again.
-- **Move-on fields.** The agent can regularly drop short-lived repelling fields where it is standing, so it is gently pushed away from places it has stayed too long. My game AI uses this to get out of dead ends.
+- **Move-on fields.** The agent can regularly drop short-lived repelling fields where it is standing, so it is gently pushed away from places it has stayed too long. The Dead Again player AI uses this to get out of dead ends.
 
 ### Knowing where things are
 
@@ -182,11 +182,11 @@ Together these turn a method known mainly for obstacle avoidance into a general 
 
 I have built two demos to test the method.
 
-### Shooter game AI
+### Dead Again
 
-An FFCAI agent playing a simple shooter game on its own. It uses short-lived move-on fields to get out of dead ends.
+The FFCAI player AI playing [Dead Again](/projects/project-dead-again/), a 2D zombie shooter, on its own. It uses short-lived move-on fields to get out of dead ends.
 
-{% include video.html id="p1xg_6snZZw" title="FFCAI agent playing a shooter game." %}
+{% include video.html id="p1xg_6snZZw" title="Dead Again: the FFCAI player AI playing." %}
 
 ### Robot simulator (Unity)
 
@@ -208,7 +208,7 @@ Longer term, I believe the method is also useful for robots, drones and other au
 Next steps I would like to take:
 
 - Package FFCAI as a reusable library or plugin for Unity.
-- Rebuild the zombie shooter setup in the Unity robot simulator, so the game AI runs in a more physically accurate world.
+- Rebuild the Dead Again setup in the Unity robot simulator, so the game AI runs in a more physically accurate world.
 - Build a predator and prey setup, with flocks of predators hunting flocks of prey animals.
 - Write up the method in more depth, with comparisons against behavior trees, utility AI and steering behaviors.
 - Extend the robot simulator toward realistic sensing and test how well fading fields handle noise.
@@ -221,7 +221,7 @@ FFCAI is very good at producing fluid, natural physical movement. Discrete actio
 
 One idea I have not yet tested is a separate, non-physical "mental" force space. Each possible action or idea would have a fixed position in that space, and a mental focus point would be attracted to and repelled by them, just as the physical focus points are in the world. An action would be taken when the mental focus point settles on it. This could give agents believable traits such as hesitating or being torn between two ideas. It needs much more thinking and experimenting.
 
-So far I have kept discrete decisions simple. In my zombie shooter demo, for example, the agent just shoots whenever it can, which is enough for a game of that size.
+So far I have kept discrete decisions simple. In Dead Again, for example, the agent shoots whenever there is something to shoot at, which is enough for a game of that size.
 
 ### Is FFCAI useful for robots and drones?
 
@@ -229,7 +229,7 @@ The common view in robotics is that field methods are elegant but impractical. W
 
 My current answers, described in more detail under _Known challenges_:
 
-- **Local minima.** In a changing world the balance of forces usually shifts if the agent waits a moment. Short-lived move-on fields push the agent away from places where it has stayed too long. My game AI uses move-on fields to escape dead ends.
+- **Local minima.** In a changing world the balance of forces usually shifts if the agent waits a moment. Short-lived move-on fields push the agent away from places where it has stayed too long. The Dead Again player AI uses move-on fields to escape dead ends.
 - **Uncertain positions.** Each sensor reading becomes a field that fades quickly unless new readings confirm it. A false reading causes a brief swerve. A real obstacle keeps being confirmed and keeps its field.
 
 These answers are tested in simulated worlds, but not yet on physical robots or drones. I believe FFCAI can work well there, and my more physically accurate robot simulator in Unity is a step toward finding out. Whether fading fields hold up against real sensor noise is the main open question.

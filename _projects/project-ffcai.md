@@ -24,6 +24,8 @@ An agent worth watching wants several things at once: follow its patrol, avoid e
 
 No rule says "get food, but avoid the enemy on the way." The compromise comes out of the sum of the fields.
 
+{% include clips.html clips=page.clips %}
+
 ## Why it works
 
 - **Natural, layered behavior** without a web of transitions.
@@ -42,8 +44,6 @@ A 2D zombie shooter where the AI plays like a skilled human. The game was made w
 ## Demo 2: Robot simulator
 
 Several robots drive back and forth across a room in Unity, avoiding each other using only simple fields computed by each robot. Click a robot to see its current fields and steering point. You can drag robots and obstacles around, pause, change the speed and tweak almost any setting while it runs.
-
-{% include clips.html clips=page.clips %}
 
 [Run it in the browser](https://onelifeleft.itch.io/ffcai) on itch.io (desktop only).
 

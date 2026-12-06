@@ -25,7 +25,7 @@ proof:
   - label: "AI:"
     items:
       - Generative AI
-      - "My own [force-field steering method](/projects/project-steering-ai/)"
+      - "My own AI method, [FFCAI](/projects/project-steering-ai/)"
       - MSc thesis in evolutionary robotics
   - "**Js13kGames:** Two top-5 finishes (2024, 2025)."
   - "**Remote:** Working remotely since 2012, every role remote since 2019."
@@ -84,15 +84,15 @@ outside_code: painting, guitar, electronic music, table tennis.
 
 Fully on board. I use generative AI for prototypes, my next Js13kGames entry and this portfolio. Decades of game development, now with modern AI tools.
 
-### Force-field steering AI
+### FFCAI (Force Field Control AI)
 
-My own method, and a complete alternative to state machines and behavior trees. Every behavior is always active and can only output force fields, which are blended together. Internal "body hormones" (hunger, health, fright...) give the agent its context and state. The result is natural movement instead of robotic switching between states.
+My own method for blending many behaviors into one natural movement, for game characters and robots. Each behavior places attracting and repelling force fields for its agent, and the agent moves by their sum. Internal "hormones" such as hunger and fear scale the fields, so priorities shift smoothly instead of switching between states.
 
 {% include video.html id="p1xg_6snZZw" title="Dead Again: the AI plays a 2D zombie shooter." %}
 
 {% include clips.html clips=page.ai_clips %}
 
-[How it works](/projects/project-steering-ai/) / [Play Dead Again](https://www.crazygames.com/game/dead-again-dtq) / [Unity crowd demo](https://onelifeleft.itch.io/ffcai)
+[How it works](/projects/project-steering-ai/) / [Play Dead Again](https://www.crazygames.com/game/dead-again-dtq) / [Robot simulator demo](https://onelifeleft.itch.io/ffcai)
 
 ### Master's thesis
 

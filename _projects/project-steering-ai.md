@@ -1,31 +1,36 @@
 ---
-title: "Force-field steering AI"
-description: "Natural, human-like agent movement by blending force fields instead of switching between states."
+title: "FFCAI"
+description: "FFCAI (Force Field Control AI), my own method for blending many behaviors into one natural movement, for game characters and robots."
 order: 1
 role: "Creator"
 studio: "Own project"
-technology: "JavaScript and LittleJS (Dead Again), Unity and C# (crowd demo)"
+technology: "JavaScript and LittleJS (Dead Again), Unity and C# (robot simulator)"
 # Short looping MP4 clips. Put the files in assets/clips/ and list them here:
-#   - file: /assets/clips/crowd.mp4
-#     poster: /assets/clips/crowd.jpg
-#     caption: 50 agents crossing a room.
+#   - file: /assets/clips/robots.mp4
+#     poster: /assets/clips/robots.jpg
+#     caption: Robots avoiding each other.
 clips: []
 ---
 
 ## The problem
 
-State machines and behavior trees switch between discrete states: patrol, chase, flee. Each switch is visible. The agent stops doing one thing and starts doing another, and the movement looks robotic.
+An agent worth watching wants several things at once: follow its patrol, avoid enemies, find food. State machines, behavior trees and utility AI pick one behavior at a time, so the agent looks mechanical. When behaviors are blended badly, they fight each other and the agent jitters or freezes.
 
 ## How it works
 
-There are no states to switch between.
+- **Behaviors place force fields.** A behavior never outputs a direction or an action. It places attracting and repelling fields in the world, and they affect only its own agent.
+- **Each field has a position, a strength and a falloff.** The agent is moved by the sum of all its fields.
+- **Hormones tune behaviors.** Internal values such as hunger and fear scale a behavior's fields, so priorities shift smoothly with no hard switches.
+- **Focus points add foresight.** The body follows non-physical points that are also moved by fields, so the agent curves around obstacles early instead of reacting at the last moment.
 
-- **Every behavior is always active.** Nothing is turned on or off.
-- **Behaviors can only output force fields.** That's the only way a behavior can affect the agent.
-- **The force fields are blended together.** The agent follows the result.
-- **"Hormones" give the agent its context and state.** Internal values such as hunger, health and fright.
+No rule says "get food, but avoid the enemy on the way." The compromise comes out of the sum of the fields.
 
-Because the behaviors blend instead of taking turns, the movement looks natural.
+## Why it works
+
+- **Natural, layered behavior** without a web of transitions.
+- **Modular.** Each behavior is developed and tested on its own, and can be written any way: hand-written code, a state machine or a neural network.
+- **Fast to tune.** Switch behaviors on and off while the agent runs and see the effect immediately.
+- **Readable.** The fields can be drawn on screen, so you can see exactly why an agent moves the way it does.
 
 {% include clips.html clips=page.clips %}
 
@@ -37,12 +42,12 @@ A 2D zombie shooter where the AI plays like a skilled human. The game was made w
 
 [Play it yourself](https://www.crazygames.com/game/dead-again-dtq) on CrazyGames.
 
-## Demo 2: Unity crowd
+## Demo 2: Robot simulator
 
-50 agents crossing a room, avoiding each other.
+Several robots drive back and forth across a room in Unity, avoiding each other using only simple fields computed by each robot. Click a robot to see its current fields and steering point.
 
-[Try the Unity demo](https://onelifeleft.itch.io/ffcai) on itch.io.
+[Run it in the browser](https://onelifeleft.itch.io/ffcai) on itch.io (desktop only).
 
-## Background
+## Read more
 
-I've developed the method over about 15 years. Its roots are in my MSc thesis in evolutionary robotics.
+[The full write-up](/ffcai/): where the idea came from, a worked example, known challenges, related work and next steps.

@@ -16,7 +16,7 @@ skills:
 
 ## Game AI
 
-I developed my own [force-field steering AI](/projects/project-steering-ai/): a complete alternative to state machines and behavior trees. Every behavior is always active and can only output force fields, which are blended together. Internal "body hormones" (hunger, health, fright...) give the agent its context and state, so the movement looks natural instead of switching between robotic states.
+I developed my own AI method, [FFCAI](/projects/project-steering-ai/) (Force Field Control AI), for blending many behaviors into one natural movement. Each behavior places attracting and repelling force fields for its agent, and the agent moves by their sum. Internal "hormones" such as hunger and fear scale the fields, so priorities shift smoothly instead of switching between states.
 
 Its roots are in my MSc thesis in evolutionary robotics.
 

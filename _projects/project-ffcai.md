@@ -26,7 +26,7 @@ An agent worth watching wants several things at once: follow its patrol, avoid e
 - **Hormones tune behaviors.** Internal values such as hunger and fear scale a behavior's fields, so priorities shift smoothly with no hard switches.
 - **Focus points add foresight.** The body follows non-physical points that are also moved by fields, so the agent curves around obstacles early instead of reacting at the last moment.
 
-No rule says "get food, but avoid the enemy on the way." The compromise comes out of the sum of the fields.
+No rule says "get ammo, but avoid the zombies on the way." The compromise comes out of the sum of the fields.
 
 {% include clips.html clips=page.clips %}
 

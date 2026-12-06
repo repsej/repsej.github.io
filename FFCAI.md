@@ -140,11 +140,15 @@ In robotics these methods were largely set aside in favor of other behavior-base
 
 ### The key difference: fields, not vectors
 
-In motor schemas and steering behaviors, each behavior returns a finished direction vector, and the vectors are added together. In my experience this too often ends with opposing vectors canceling out and the agent not moving at all.
+In motor schemas and steering behaviors, each behavior returns a finished direction vector, and the vectors are added together. In FFCAI, behaviors never return a direction. They place fields in the world. This matters for three reasons.
 
-In FFCAI, behaviors never return a direction. They place fields in the world, and the force is worked out from where the agent is right now. As the agent moves, the balance between its fields shifts, so it keeps flowing through the landscape instead of freezing. Focus points add foresight on top of this. Fields can still balance out in a few places, which the boredom fields described under _Local minima_ deal with.
+**A field lasts; a vector does not.** A vector is only true for one position at one moment. A field is true everywhere, for as long as what it represents is still there. So a behavior can place its fields once, and the agent can react to them every frame as it moves, while the behavior itself only runs when its knowledge changes. Expensive behaviors, such as a neural network or a pathfinder, do not need to run at frame rate, and the movement stays smooth between their updates. For moving things, the behavior moves the field with the object.
 
-This makes the method both simpler to reason about and far more reliable in practice.
+**One field serves every point.** The same field acts on the body and on each focus point, at each point's own position. Each time it does, it turns into a vector, but always the right vector for where that point is right now.
+
+**Fields form a landscape.** A field is a natural way to say that something is attractive or repulsive. Added together, an agent's fields form a landscape of hills and valleys, and a good path is simply the way downhill. Because the landscape is defined everywhere, the agent can look ahead along it, not just react to where it is now. That is what focus points do. The landscape changes all the time as the world and the agent's hormones change, but only gradually, so the path ahead stays meaningful.
+
+Fields can still balance out in a few places, which the boredom fields described under _Local minima_ deal with.
 
 What FFCAI adds is a complete, practical architecture built around fields as the single interface between behaviors:
 

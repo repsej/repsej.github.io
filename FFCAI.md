@@ -1,5 +1,7 @@
 ---
 title: "FFCAI: Force Field Control AI"
+nav_title: FFCAI
+nav_order: 4
 permalink: /ffcai/
 description: "FFCAI (Force Field Control AI): a simple, robust way to blend behaviors in game and robot AI. By Jesper Rasmussen."
 lede: "A simple, robust way to blend behaviors in game and robot AI. Jesper Rasmussen, December 2026."

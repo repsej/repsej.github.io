@@ -1,6 +1,6 @@
 ---
 title: Contact
-nav_order: 5
+nav_order: 6
 permalink: /contact/
 description: Contact Jesper Rasmussen, Senior Game Programmer.
 lede: "Working remotely since 2012, every role remote since 2019. Based in Copenhagen (CET)."

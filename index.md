@@ -71,7 +71,10 @@ testimonials:
 #   - file: /assets/clips/dead-again.mp4
 #     poster: /assets/clips/dead-again.jpg
 #     caption: Dead Again. The AI dodges zombies and picks up ammo.
-ai_clips: []
+ai_clips:
+  - file: /assets/clips/dead-again-ai-pet-cemetery.mp4
+    poster: /assets/clips/dead-again-ai-pet-cemetery.jpg
+    caption: "The FFCAI player AI clearing the Pet Cemetery level in Dead Again on Hard."
 # Also used on the CV (/cv/).
 location: Based in Copenhagen (CET).
 remote: Working remotely since 2012, every role remote since 2019.
@@ -88,9 +91,9 @@ Fully on board. I use generative AI for prototypes, my next Js13kGames entry and
 
 My own method for blending many behaviors into one natural movement, for game characters and robots. Each behavior places attracting and repelling force fields for its agent, and the agent moves by their sum. Internal "hormones" such as hunger and fear scale the fields, so priorities shift smoothly instead of switching between states.
 
-{% include video.html id="p1xg_6snZZw" title="Dead Again: the AI plays a 2D zombie shooter." %}
-
 {% include clips.html clips=page.ai_clips %}
+
+{% include video.html id="p1xg_6snZZw" title="Dead Again: the AI plays a 2D zombie shooter." %}
 
 [How it works](/projects/project-ffcai/) / [Play Dead Again](https://www.crazygames.com/game/dead-again-dtq) / [Robot simulator demo](https://onelifeleft.itch.io/ffcai)
 

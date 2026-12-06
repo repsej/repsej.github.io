@@ -6,6 +6,10 @@ permalink: /ffcai/
 numbered: true
 description: "FFCAI (Force Field Control AI): a simple, robust way to blend behaviors in game and robot AI. By Jesper Rasmussen."
 lede: "A simple, robust way to blend behaviors in game and robot AI."
+dead_again_clips:
+  - file: /assets/clips/dead-again-ai-pet-cemetery.mp4
+    poster: /assets/clips/dead-again-ai-pet-cemetery.jpg
+    caption: "The FFCAI player AI clearing the Pet Cemetery level in Dead Again on Hard."
 clips:
   - file: /assets/clips/unity-robot-obstacle-avoidance.mp4
     poster: /assets/clips/unity-robot-obstacle-avoidance.jpg
@@ -197,6 +201,8 @@ I have built two demos to test the method.
 ### Dead Again
 
 The FFCAI player AI playing [Dead Again](/projects/project-dead-again/), a 2D zombie shooter, on its own. It uses short-lived move-on fields to get out of dead ends.
+
+{% include clips.html clips=page.dead_again_clips %}
 
 {% include video.html id="p1xg_6snZZw" title="Dead Again: the FFCAI player AI playing." %}
 

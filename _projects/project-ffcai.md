@@ -5,6 +5,10 @@ order: 1
 role: "Creator"
 studio: "Own project"
 technology: "JavaScript and LittleJS (Dead Again), Unity and C# (robot simulator)"
+dead_again_clips:
+  - file: /assets/clips/dead-again-ai-pet-cemetery.mp4
+    poster: /assets/clips/dead-again-ai-pet-cemetery.jpg
+    caption: "The FFCAI player AI clearing the Pet Cemetery level in Dead Again on Hard."
 clips:
   - file: /assets/clips/unity-robot-obstacle-avoidance.mp4
     poster: /assets/clips/unity-robot-obstacle-avoidance.jpg
@@ -36,6 +40,8 @@ No rule says "get food, but avoid the enemy on the way." The compromise comes ou
 ## Demo 1: [Dead Again](/projects/project-dead-again/)
 
 A 2D zombie shooter where the AI plays like a skilled human. The game was made with Jonas Olmstead and started as our Js13kGames 2022 entry (12th of 167, 5th in mobile). The AI player is all mine.
+
+{% include clips.html clips=page.dead_again_clips %}
 
 {% include video.html id="p1xg_6snZZw" title="Dead Again: the AI playing." %}
 

@@ -225,14 +225,9 @@ So far I have kept discrete decisions simple. In Dead Again, for example, the ag
 
 ### Is FFCAI useful for robots and drones?
 
-The common view in robotics is that field methods are elegant but impractical. When I shared FFCAI with a robotics researcher, two concerns came up: local minima, where fields cancel out and the robot stops, and the need to know where the relevant objects are, which a robot with noisy sensors often does not.
+The common view in robotics is that field methods are elegant but impractical. When I shared FFCAI with a robotics researcher, the two concerns that came up were exactly the ones under _Known challenges_: local minima and knowing where things are.
 
-My current answers, described in more detail under _Known challenges_:
-
-- **Local minima.** In a changing world the balance of forces usually shifts if the agent waits a moment. Short-lived move-on fields push the agent away from places where it has stayed too long. The Dead Again player AI uses move-on fields to escape dead ends.
-- **Uncertain positions.** Each sensor reading becomes a field that fades quickly unless new readings confirm it. A false reading causes a brief swerve. A real obstacle keeps being confirmed and keeps its field.
-
-These answers are tested in simulated worlds, but not yet on physical robots or drones. I believe FFCAI can work well there, and my more physically accurate robot simulator in Unity is a step toward finding out. Whether fading fields hold up against real sensor noise is the main open question.
+My answers to both, move-on fields and fading fields, are tested in simulated worlds, but not yet on physical robots or drones. I believe FFCAI can work well there, and my more physically accurate robot simulator in Unity is a step toward finding out. Whether fading fields hold up against real sensor noise is the main open question.
 
 ---
 

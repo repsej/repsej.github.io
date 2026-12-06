@@ -85,17 +85,17 @@ The solution is one or more **focus points**: non-physical points that are also 
 
 In my robot simulator, each robot has a steering point a short distance in front of it. The robot always drives toward that point. The steering point is repelled by other robots, attracted to the robot's goal, and held close to the robot itself. Because the steering point reacts to obstacles before the body reaches them, the robot curves around them early and smoothly. My game AI uses three such points of interest for different purposes.
 
-## Worked example: a hungry agent under fire
+## Worked example: the Dead Again player AI
 
-Imagine an agent in a shooter game with three behaviors running at once: _patrol_, _avoid enemies_ and _don't starve_.
+In [Dead Again](/projects/project-dead-again/), the AI plays the game on its own. Several behaviors run at once: _explore_, _avoid zombies_, _get ammo_ and _get keys_.
 
-1. While nothing is happening, the only strong field is the patrol point's pull. The agent walks its route.
-2. An enemy comes into view. _Avoid enemies_ places a repelling field on it. The agent does not stop patrolling. Its path simply bends away from the enemy, and it keeps heading roughly toward the patrol point.
-3. The agent has not eaten for a while, so its hunger hormone has been rising. A food item is nearby, and its pull is now strong enough to compete with the patrol point.
-4. The agent moves toward the food along a curve that keeps a safe distance from the enemy. No rule said "get food, but avoid the enemy on the way." The compromise comes out of the sum of the fields.
-5. After eating, hunger drops, the food field weakens, and patrol takes over again with no transition logic.
+1. When no zombies are near, _explore_ pulls the agent through the map.
+2. Zombies appear. _Avoid zombies_ places a repelling field on each one. The agent does not stop exploring. Its path bends away from the zombies, and it shoots back whenever it can.
+3. Its ammo is running low, so the _get ammo_ fields grow stronger. An ammo pickup nearby now pulls harder than exploring does.
+4. The agent moves toward the ammo along a curve that keeps a safe distance from the zombies. No rule said "get ammo, but avoid the zombies on the way." The compromise comes out of the sum of the fields.
+5. With ammo picked up, the ammo pull weakens and exploring takes over again, with no transition logic.
 
-Adding a fourth behavior, such as _stay near cover_, means writing one new module that places fields on cover points. Nothing else changes.
+Adding a new behavior, such as _stay near cover_, means writing one new module that places fields on cover points. Nothing else changes.
 
 ## Strengths
 

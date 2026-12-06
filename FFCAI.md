@@ -14,8 +14,9 @@ Short version: [FFCAI on my projects page](/projects/project-steering-ai/).
 
 **Contents**
 
-- TOC
-  {:toc}
+<!-- prettier-ignore -->
+* TOC
+{:toc}
 
 ## Overview
 
@@ -63,6 +64,11 @@ FFCAI has four building blocks: behaviors, the fields they place, hormones that 
 
 Each behavior places fields, hormones scale them, and the summed force moves a focus point that the body follows.
 
+<figure class="figure">
+{% include ffcai-diagram.svg %}
+<figcaption>FFCAI in the Dead Again player AI.</figcaption>
+</figure>
+
 ### Behaviors place fields
 
 A behavior is a small module that draws on the agent's internal knowledge of the world and places force fields for its own agent. It never outputs a direction or an action. For example:
@@ -85,7 +91,7 @@ Every update, the agent sums the force of all its active fields at its current p
 
 ### Hormones tune behaviors
 
-The strength of each behavior's fields can be scaled by internal "hormones". Hunger makes the _don't starve_ fields stronger, so food pulls harder the longer the agent goes without eating. Fear could strengthen _avoid enemies_, and boredom could strengthen _explore_.
+Internal "hormones" tune the behaviors, for example by scaling the strength of their fields. Hunger makes the _don't starve_ fields stronger, so food pulls harder the longer the agent goes without eating. Fear could strengthen _avoid enemies_, and boredom could strengthen _explore_.
 
 This gives the agent moods and priorities that shift smoothly over time, with no hard switches between behaviors.
 
@@ -224,6 +230,10 @@ FFCAI is very good at producing fluid, natural physical movement. Discrete actio
 One idea I have not yet tested is a separate, non-physical "mental" force space. Each possible action or idea would have a fixed position in that space, and a mental focus point would be attracted to and repelled by them, just as the physical focus points are in the world. An action would be taken when the mental focus point settles on it. This could give agents believable traits such as hesitating or being torn between two ideas. It needs much more thinking and experimenting.
 
 So far I have kept discrete decisions simple. In Dead Again, for example, the agent shoots whenever there is something to shoot at, which is enough for such a simple game.
+
+### How should hormones act?
+
+Hormones can scale the strength of a behavior's fields, which is what I do today. But they could also change a field's reach, its lifetime, or which behaviors run at all. Exactly how hormones should tune behaviors is something I have not settled yet.
 
 ### Is FFCAI useful for robots and drones?
 

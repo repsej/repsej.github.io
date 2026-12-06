@@ -435,6 +435,18 @@ mark {
 
 .prose.numbered #markdown-toc li::before { content: counter(toc) ". "; color: var(--muted); }
 
+/* Inline SVG diagrams in page text (see _includes/ffcai-diagram.svg). */
+.prose .figure { margin: 2rem 0; }
+.prose .figure figcaption { margin-top: 0.5rem; color: var(--muted); font-size: 0.875rem; }
+.diagram { display: block; width: 100%; height: auto; }
+.diagram .box { fill: var(--surface); stroke: var(--line); stroke-width: 1.5; }
+.diagram .box.focus { stroke: var(--accent); }
+.diagram .title { fill: var(--text); font: 500 15px var(--font-body); }
+.diagram .note { fill: var(--muted); font: 400 13px var(--font-body); }
+.diagram .label { fill: var(--muted); font: 400 12px var(--font-mono); }
+.diagram .arrow { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+.diagram .arrow-head { fill: var(--muted); }
+
 /* ==========================================================================
    Project lists
    ========================================================================== */

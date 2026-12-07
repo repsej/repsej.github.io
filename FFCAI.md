@@ -243,7 +243,7 @@ FFCAI is very good at producing fluid, natural physical movement. Discrete actio
 
 One idea I have not yet tested is a separate, non-physical "mental" force space. Each possible action or idea would have a fixed position in that space, and a mental focus point would be attracted to and repelled by them, just as the physical focus points are in the world. An action would be taken when the mental focus point settles on it. This could give agents believable traits such as hesitating or being torn between two ideas. It needs much more thinking and experimenting.
 
-So far I have kept discrete decisions simple. In Dead Again, for example, the agent shoots whenever there is something to shoot at, which is enough for such a simple game.
+So far I have kept discrete decisions simple. In Dead Again, for example, the agent shoots whenever there is something to shoot at, which is all this top-down shooter needs.
 
 ### How should hormones act?
 

@@ -865,6 +865,11 @@ main a.video-link[href^="http"]::after {
   .print-only { display: block; }
   .screen-only { display: none; }
 
+  /* Paper-like text: justified with automatic hyphenation (needs the lang
+     attribute on <html>). Captions and lists of links stay ragged. */
+  .prose p, .prose li { text-align: justify; hyphens: auto; }
+  .prose figcaption, .prose #markdown-toc li { text-align: left; hyphens: manual; }
+
   /* Clips print as their poster image (see _includes/clips.html). */
   .clip video, .clip-toggle { display: none; }
   .clip-poster { width: 100%; border: 1px solid var(--line); }

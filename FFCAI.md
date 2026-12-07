@@ -190,7 +190,7 @@ In motor schemas and steering behaviors, each behavior returns a finished direct
 
 **Fields form a landscape.** A field is a natural way to say that something is attractive or repulsive. Added together, an agent's fields form a landscape of hills and valleys, and a good path is simply the way downhill. Because the landscape is defined everywhere, the agent can look ahead along it, not just react to where it is now. That is what focus points do. The landscape changes all the time as the world and the agent's hormones change, but only gradually, so the path ahead stays meaningful.
 
-Fields can still balance out in a few places, which the move-on fields described under _Local minima_ deal with.
+Fields can still balance out in a few places, which the move-on fields described under _Local Minima_ deal with.
 
 What FFCAI adds is a complete, practical architecture built around fields as the single interface between behaviors:
 

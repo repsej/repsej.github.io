@@ -27,11 +27,11 @@ I was the sole programmer.
 
 It was my first Unity project and also my first 3D game.
 
-Besides all the technical I also contributed with ideas to the game play and was responsible for making the game feel right.
+Besides all the technical I also contributed with game play ideas and was highly responsible for making the game feel right.
 
 ## Technical Challenges
 
-Mostly learning Unity and C#.
+Mostly learning Unity, C# and IOS.
 
 ## Results
 
@@ -43,7 +43,6 @@ We shipped a great game that got very positive reviews from some of the biggest 
 
 - [Raid Leader - iPad 2 - HD Gameplay Trailer](https://www.youtube.com/watch?v=4kZANKVYB2Q)
 
-
 ### Sample Reviews
 
 - [TouchArcade](https://toucharcade.com/2012/02/08/raid-leader-review-like-a-nicotine-patch-for-wow-addicts/): 80/100. "Like a Nicotine Patch for WoW Addicts. I just wish there was more of everything. I want a reason to pull out more skills and level them higher."
@@ -53,4 +52,3 @@ We shipped a great game that got very positive reviews from some of the biggest 
 - Pocket Gamer UK. 80/100. "Tough, relentless, and very clever, Raid Leader is more about brain power than brute force, but its meshing of RPG with RTS is one to savor."
 
 [More reviews as listed by Metacritic](https://www.metacritic.com/game/raid-leader/critic-reviews/?platform=ios-iphoneipad)
-

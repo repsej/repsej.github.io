@@ -190,7 +190,7 @@ Most field methods describe the environment: an obstacle repels anything that co
 
 So in FFCAI the fields describe the agent's mind, not the world. They are private, built from what the agent believes, and shaped by its moods. In that sense FFCAI is closer to Lewin's psychology and to studies of human steering than to the engineering origins of potential fields.
 
-### The Key Difference: Fields, Not Vectors
+### Fields, Not Vectors
 
 In motor schemas and steering behaviors, each behavior returns a finished direction vector, and the vectors are added together. In FFCAI, behaviors never return a direction. They place fields in the world. This matters for three reasons.
 

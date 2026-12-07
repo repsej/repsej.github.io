@@ -30,7 +30,7 @@ done
 
 mkdir -p "$SITE/assets"
 print_pdf() {
-  "$CHROME" --headless=new --disable-gpu --no-sandbox --no-pdf-header-footer \
+  "$CHROME" --headless=new --disable-gpu --no-sandbox --no-pdf-header-footer --generate-pdf-document-outline \
     --print-to-pdf="$SITE/assets/$2" "http://127.0.0.1:$PORT$1" 2>/dev/null
   echo "Wrote $SITE/assets/$2"
 }

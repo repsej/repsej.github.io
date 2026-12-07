@@ -18,7 +18,7 @@ The site runs at <http://localhost:4000>.
 
 The CV PDF is generated, never edited by hand. `/cv/` is a plain page built from the site's own content (see the comment at the top of `_layouts/cv.html` for which file feeds which section). After every build, including `jekyll serve` rebuilds, `_plugins/pdfs.rb` prints it to `assets/jesper-rasmussen-cv.pdf` with headless Chrome (`scripts/build-pdfs.sh`). To add something to the CV, add it to the site.
 
-The FFCAI article (`/ffcai/`) is printed the same way, to `assets/ffcai.pdf`. Its print styles are in the print section of `assets/css/main.css`: video clips print as their poster image, and lines marked `.screen-only` are left out.
+The FFCAI article (`/ffcai/`) is printed the same way, to `assets/ffcai.pdf`. Printed pages are A4 with a running header (page title and name, set in `_includes/head.html`) and page numbers. Its print styles are in the print section of `assets/css/main.css`: video clips print as their poster image, and lines marked `.screen-only` are left out.
 
 ## Edit content
 

@@ -6,5 +6,6 @@
 <link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">
 <link rel="preload" href="{{ '/assets/fonts/newsreader-300.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+<style>@media print { @page { @top-left { content: "{{ page.title | default: site.title | replace: '"', '\"' }}"; } @top-right { content: "{{ site.title }}"; } } @page :first { @top-left { content: none; } @top-right { content: none; } } }</style>
 {% seo %}
 </head>

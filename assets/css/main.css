@@ -420,20 +420,31 @@ mark {
 .prose.numbered > h2::before { content: counter(section) ". "; color: var(--muted); }
 
 .prose #markdown-toc {
-  margin-bottom: 0;
-  padding: 0;
+  margin: 0 0 1rem;
+  padding: 0.25rem 0 0.25rem 1rem;
+  border-left: 2px solid var(--line);
   list-style: none;
   counter-reset: toc;
 }
 
 .prose #markdown-toc li {
+  display: flex;
+  gap: 0.5rem;
   margin: 0;
-  padding-block: 0.4rem;
-  border-bottom: 1px solid var(--line);
+  padding-block: 0.15rem;
   counter-increment: toc;
 }
 
-.prose.numbered #markdown-toc li::before { content: counter(toc) ". "; color: var(--muted); }
+.prose #markdown-toc a { text-decoration: none; }
+.prose #markdown-toc a:hover { text-decoration: underline; }
+
+.prose.numbered #markdown-toc li::before {
+  content: counter(toc) ".";
+  min-width: 1.75rem;
+  text-align: right;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
 
 /* Inline SVG diagrams in page text (see _includes/ffcai-diagram.svg). */
 .prose .figure { margin: 2rem 0; }
@@ -831,7 +842,19 @@ main a.video-link[href^="http"]::after {
     --section-gap: 1.25rem;
   }
 
-  @page { margin: 16mm; }
+  /* A4 with article-like margins. The running header text (page title and
+     name) is set per page in _includes/head.html. */
+  @page {
+    size: A4;
+    margin: 25mm 25mm 22mm;
+    @top-left { font: 8.5pt "IBM Plex Sans", Arial, sans-serif; color: #666; }
+    @top-right { font: 8.5pt "IBM Plex Sans", Arial, sans-serif; color: #666; }
+    @bottom-center {
+      content: counter(page) " / " counter(pages);
+      font: 8.5pt "IBM Plex Sans", Arial, sans-serif;
+      color: #666;
+    }
+  }
 
   /* The site declares a dark color scheme; without this the page margins print dark. */
   html { color-scheme: light; background: #fff; }

@@ -6,8 +6,8 @@ are links:
   - experience: _experience/*.md
   - tools and platforms: expertise.md
   - education, languages, awards: about.md
-_plugins/cv_pdf.rb prints this page to assets/jesper-rasmussen-cv.pdf after
-every build (see scripts/build-cv.sh). CSS is inline so the page works from a file.
+_plugins/pdfs.rb prints this page to assets/jesper-rasmussen-cv.pdf after
+every build (see scripts/build-pdfs.sh). CSS is inline so the page is self-contained.
 {%- endcomment -%}
 {%- assign home = site.pages | where: "url", "/" | first -%}
 {%- assign about = site.pages | where: "url", "/about/" | first -%}

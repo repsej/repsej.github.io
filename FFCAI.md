@@ -16,7 +16,11 @@ clips:
     caption: "The selected robot (blue) crosses the room. Only robots inside its sensor range, the circle, get fields: the red glows that repel it, forming a wedge in front of each robot coming closer. The small dot ahead of it is its steering point."
 ---
 
-Short version: [FFCAI on my projects page](/projects/project-ffcai/).
+Short version: [FFCAI on my projects page](/projects/project-ffcai/). [Download as PDF](/assets/ffcai.pdf){: download="Jesper Rasmussen - FFCAI.pdf"}
+{: .screen-only}
+
+PDF of {{ site.url | remove: "https://" }}/ffcai/, made {{ site.time | date: "%-d %B %Y" }}. The online version also has video clips.
+{: .print-only}
 
 {::options toc_levels="2" /}
 
@@ -267,7 +271,7 @@ The hormones probably need rules of their own. Their sum could be capped, so a v
 
 ### Is FFCAI Useful for Robots and Drones?
 
-The common view in robotics is that field methods are elegant but impractical. When I shared FFCAI with a robotics researcher, the two concerns that came up were exactly the ones under _Known challenges_: local minima and knowing where things are.
+The common view in robotics is that field methods are elegant but impractical. When I shared FFCAI with a robotics researcher, the two concerns that came up were exactly the ones under _Known Challenges_: local minima and knowing where things are.
 
 My answers to both, move-on fields and short field lifetimes, are tested in simulated worlds, but not yet on physical robots or drones. I believe FFCAI can work well there, and my more physically accurate robot simulator in Unity is a step toward finding out. Whether short field lifetimes hold up against real sensor noise is the main open question.
 

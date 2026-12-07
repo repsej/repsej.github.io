@@ -816,7 +816,7 @@ main a.video-link[href^="http"]::after {
 }
 
 /* ==========================================================================
-   Print (used to save the experience page as a PDF)
+   Print (used for the FFCAI PDF, and to save the experience page as a PDF)
    ========================================================================== */
 
 @media print {
@@ -833,10 +833,21 @@ main a.video-link[href^="http"]::after {
 
   @page { margin: 16mm; }
 
+  /* The site declares a dark color scheme; without this the page margins print dark. */
+  html { color-scheme: light; background: #fff; }
+
   body { display: block; font-size: 10.5pt; line-height: 1.45; }
 
   .site-header nav, .site-footer, .skip-link, .back-link, .actions { display: none; }
   .print-only { display: block; }
+  .screen-only { display: none; }
+
+  /* Clips print as their poster image (see _includes/clips.html). */
+  .clip video, .clip-toggle { display: none; }
+  .clip-poster { width: 100%; border: 1px solid var(--line); }
+  /* YouTube videos only show a thumbnail and a play button, so they are left out. */
+  .video { display: none; }
+  figure, .diagram { break-inside: avoid; }
 
   .site-header { border: 0; }
   .site-header-inner { display: block; padding: 0 0 0.5rem; }

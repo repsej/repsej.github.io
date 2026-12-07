@@ -12,5 +12,6 @@ vendor/
 todo.txt
 PLAN.md
 
-# Generated from /cv/ by scripts/build-cv.sh
+# Generated from /cv/ and /ffcai/ by scripts/build-pdfs.sh
 assets/jesper-rasmussen-cv.pdf
+assets/ffcai.pdf

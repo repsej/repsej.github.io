@@ -53,7 +53,7 @@ When behaviors are chosen one at a time, the agent can look mechanical. When the
 
 ## Origin: The Dead Rat
 
-The idea came from a night walk in the rain, around 2016.
+The idea came from a night walk in the rain, in 2012.
 
 I had spent the whole day trying to blend behaviors in the AI of the game I was working on, without success.
 
@@ -172,7 +172,7 @@ This is the area that needs the most further work before FFCAI is used on physic
 
 ## Related Work and What Is New
 
-As far as I remember, I had never heard or read of field-based steering when I had the "dead rat" moment. I knew Boids, but only as summing steering vectors from nearby flockmates, not as fields. I only found out this year (2026) that FFCAI can be seen to belong to a family of ideas with a long history:
+As far as I remember, I had never heard or read of field-based steering when I had the "dead rat" moment. I knew Boids, but only as summing steering vectors from nearby flockmates, not as fields. I only found out in 2026 that FFCAI can be seen to belong to a family of ideas with a long history:
 
 - **Artificial potential fields** (Oussama Khatib, 1986) introduced attracting goals and repelling obstacles for robot arms and mobile robots.
 - **Motor schemas** (Ronald Arkin, late 1980s) let several behaviors each produce a force vector, which were then added together to steer a robot.

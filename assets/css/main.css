@@ -891,6 +891,15 @@ main a.video-link[href^="http"]::after {
 
   .prose h2, .experience-side h2 { font-size: 13pt; }
 
+  /* Numbered articles: sections in the body font, bigger and heavier than
+     their subsections, and subsections numbered too (4.1, 4.2 ...). Only
+     Newsreader 300 and 400 are included, so the sans gives the weight. */
+  .prose.numbered > h2 { font-family: var(--font-body); font-weight: 500; font-size: 15pt; }
+  .prose.numbered > h3 { font-size: 11.5pt; }
+  .prose.numbered > h2 { counter-reset: subsection; }
+  .prose.numbered > h3 { counter-increment: subsection; }
+  .prose.numbered > h3::before { content: counter(section) "." counter(subsection) " "; color: var(--muted); }
+
   .experience-entry {
     grid-template-columns: 11rem minmax(0, 1fr);
     padding-block: 0.75rem;

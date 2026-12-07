@@ -178,8 +178,17 @@ As far as I remember, I had never heard or read of field-based steering when I h
 - **Motor schemas** (Ronald Arkin, late 1980s) let several behaviors each produce a force vector, which were then added together to steer a robot.
 - **Boids and steering behaviors** (Craig Reynolds, 1987 and 1999) produced flocking and character movement by combining simple local forces. I see FFCAI as a generalization of Boids.
 - **Context steering** (Andrew Fray, 2015) is a game AI technique where behaviors write interest and danger values into a shared map of directions.
+- **Braitenberg vehicles** (Valentino Braitenberg, 1984) showed how simple wiring between sensors and motors can look like fear, aggression or love.
+- **Field theory in psychology** (Kurt Lewin, 1930s) described behavior as the result of forces in a person's "life space", where goals and things have a positive or negative valence. They are, quite literally, attractive or repulsive.
+- **Human steering** (Brett Fajen and William Warren, 2003) studied people walking to a goal around obstacles. A simple model, in which the goal attracts the walker's heading and obstacles repel it, reproduces their paths well, which suggests that people may not need to plan the route in advance.
 
-In robotics these methods were largely set aside in favor of other behavior-based approaches, mostly because of local minima and the need to know where objects are. They are now often taught as an elegant introduction to robot navigation rather than used in practice.
+In robotics, field methods were largely set aside in favor of other behavior-based approaches, mostly because of local minima and the need to know where objects are. They are now often taught as an elegant introduction to robot navigation rather than used in practice.
+
+### Fields in the Mind, Not in the World
+
+Most field methods describe the environment: an obstacle repels anything that comes near it, and every agent feels the same field. My starting point was different. The dead rat was a field in my own head: private, driven by a motive, and simply wrong.
+
+So in FFCAI the fields describe the agent's mind, not the world. They are private, built from what the agent believes, and shaped by its moods. In that sense FFCAI is closer to Lewin's psychology and to studies of human steering than to the engineering origins of potential fields.
 
 ### The Key Difference: Fields, Not Vectors
 

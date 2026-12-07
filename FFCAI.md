@@ -275,3 +275,13 @@ The hormones probably need rules of their own. Their sum could be capped, so a v
 The common view in robotics is that field methods are elegant but impractical. When I shared FFCAI with a robotics researcher, the two concerns that came up were exactly the ones under _Known Challenges_: local minima and knowing where things are.
 
 My answers to both, move-on fields and short field lifetimes, are tested in simulated worlds, but not yet on physical robots or drones. I believe FFCAI can work well there, and my more physically accurate robot simulator in Unity is a step toward finding out. Whether FFCAI as a whole can handle the noise of the real world is the main open question.
+
+## Conclusion
+
+FFCAI blends many behaviors into one movement by letting each behavior place force fields instead of choosing actions. Because behaviors only share fields, each can be built and tested on its own, and the agent's movement comes from their sum.
+
+What sets it apart from earlier field and steering methods is the combination: fields that are private to each agent and last over time, focus points that let the agent look ahead, and hormones that shift its priorities smoothly. Together they give movement that is natural, robust and cheap to run.
+
+The method works in practice. It drives the player AI in Dead Again, which can clear a level on Hard difficulty on its own, and the robots in my Unity simulator.
+
+The main open questions are how to fit discrete decisions in, how to keep many behaviors from fighting over the agent, how hormones should work, and whether FFCAI as a whole can handle the noise of the real world.

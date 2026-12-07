@@ -66,15 +66,6 @@ testimonials:
   - quote: "He delivers what's expected and proposes sound alternatives when he spots room for improvement."
     name: Adrian Goudard
     role: Lead Programmer, BetaDwarf
-# Short looping MP4 clips for the AI section. Put the files in
-# assets/clips/ and list them here, for example:
-#   - file: /assets/clips/dead-again.mp4
-#     poster: /assets/clips/dead-again.jpg
-#     caption: Dead Again. The AI dodges zombies and picks up ammo.
-ai_clips:
-  - file: /assets/clips/dead-again-ai-pet-cemetery.mp4
-    poster: /assets/clips/dead-again-ai-pet-cemetery.jpg
-    caption: "The FFCAI player AI clearing the Pet Cemetery level in Dead Again on Hard difficulty. Notice how it explores for ammo first, backs off while reloading, and moves in close when the shotgun is loaded."
 # Also used on the CV (/cv/).
 location: Based in Copenhagen (CET).
 remote: Working remotely since 2012, every role remote since 2019.

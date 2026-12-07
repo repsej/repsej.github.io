@@ -61,7 +61,7 @@ The page shows the first entry in `screenshots` as a small thumbnail. Clicking i
 
 A link to an image file in any page's text also opens in the viewer, one image at a time: `[Camping](/assets/images/about/meCamping.jpg)`.
 
-Short looping MP4 clips go in `assets/clips/` and are listed under `clips:` (project pages) or `ai_clips:` (homepage), each with `file`, `caption` and optional `poster`. YouTube videos use `{% include video.html id="..." title="..." %}`, which loads the player only on click.
+Short looping MP4 clips go in `assets/clips/` and are listed under `clips:` in a project page's front matter, each with `file`, `caption` and optional `poster`. YouTube videos use `{% include video.html id="..." title="..." %}`, which loads the player only on click.
 
 `order` sets the position in project lists, lowest first. `featured: true` also shows the project on the homepage. Fields you leave out are hidden, except that lists expect `studio` and `year`. Write the case study below the front matter.
 

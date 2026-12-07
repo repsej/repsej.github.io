@@ -5,8 +5,8 @@ nav_order: 4
 permalink: /ffcai/
 numbered: true
 paper: true
-description: "FFCAI (Force Field Control AI): blending behaviors with force fields for autonomous agents. By Jesper Rasmussen."
-lede: "Blending behaviors with force fields for autonomous agents."
+description: "FFCAI (Force Field Control AI): using force fields to blend the behaviors of autonomous agents. By Jesper Rasmussen."
+lede: "Using force fields to blend the behaviors of autonomous agents."
 dead_again_clips:
   - file: /assets/clips/dead-again-ai-pet-cemetery.mp4
     poster: /assets/clips/dead-again-ai-pet-cemetery.jpg

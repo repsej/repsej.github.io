@@ -4,7 +4,7 @@ headline: Jesper Rasmussen
 role: Senior Game Programmer
 lede: AI, tools, optimization, prototypes and gameplay.
 # Homepage only, under the lede.
-intro: "Credits on WHAT THE GOLF?, Minion Masters and GoldDigger. Former Unity Editor developer. Working remotely since 2012, based in Copenhagen."
+intro: "Credits on WHAT THE GOLF?, Minion Masters and GoldDigger. Former Unity Editor developer. MSc in Computer Science. Working remotely since 2012, based in Copenhagen."
 portrait: /assets/images/about/meVacation-small.jpg
 description: "Jesper Rasmussen, Senior Game Programmer: AI, tools, optimization, prototypes and gameplay. Shipped on WHAT THE GOLF?, Minion Masters and GoldDigger."
 actions:

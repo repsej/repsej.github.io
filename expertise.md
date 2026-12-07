@@ -24,27 +24,27 @@ Its roots are in my MSc thesis in evolutionary robotics.
 
 I made about 15 casual games for OpenTV at NDS Denmark. I was the sole programmer on [Raid Leader](/projects/project-raidleader/) and I've also worked on gameplay for Minion Masters, WHAT THE GOLF?, and GoldDigger.
 
-I also do small games and prototypes in my spare time. 
+I also make small games and prototypes in my spare time.
 
 ## Prototyping
 
-Instead of endless discussions I've always been a firm believer in just doing a prototype.
+I've always preferred building a prototype to endless discussion.
 
 ---
 
-At NDS Denmark I became a big fan of GameMaker (the old 8.1 version) - and started doing a lot of prototypes with it. I used it both for:
+At NDS Denmark I became a big fan of GameMaker (the old 8.1 version), and started making a lot of prototypes with it. I used it both for:
 
 - Prototyping games for clients before starting the real development process.
-- Experimenting with eg "one button" games and other experimental and novel game designs.
+- Trying out one-button games and other unusual designs.
 
-I also spearheaded [game prototypes](/projects/project-prototypes/) for client communications, instead of written specs.
+I also replaced written specs with [playable prototypes](/projects/project-prototypes/) for agreeing on games with clients.
 
 ---
 
 These days I use AI-assisted development for prototyping.
 
 
-## Optimization: Algorithms & Low-Level Programming
+## Optimization: Algorithms and Low-Level Programming
 
 I enjoy the challenge of making games run efficiently. Good optimization starts with choosing the right algorithms and data structures, and understanding their computational complexity.
 
@@ -61,11 +61,11 @@ Examples:
 
 ## Tools and Workflows
 
-At NDS Denmark I made [WOK](/projects/project-wok/), a PC runtime for OpenTV games, to speed up development and ported the development platform from Unix to Windows/Cygwin.
+At NDS Denmark I made [WOK](/projects/project-wok/), a PC runtime for OpenTV games, to speed up development. I also ported our development platform from Unix to Windows/Cygwin.
 
 I also made and maintained many other tools and libraries for our OpenTV development.
 
-I worked on maintaining and developing the Unity Editor at Unity Technologies, and worked on internal libraries and tools at FRVR.
+I maintained and developed the Unity Editor at Unity Technologies, and worked on internal libraries and tools at FRVR.
 
 ## Languages
 

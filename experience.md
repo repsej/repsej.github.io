@@ -1,5 +1,5 @@
 ---
-title: Professional Experience (a Selection)
+title: Selected Experience
 nav_title: Experience
 nav_order: 2
 permalink: /experience/

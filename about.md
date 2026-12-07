@@ -48,7 +48,7 @@ I started my games career at NDS Denmark (Visionik), where I worked for 10 years
 
 After NDS Denmark closed, I joined forces with three colleagues to form Red Zebra Games, where we made [Raid Leader](/projects/project-raidleader/).
 
-Since then I've worked for Unity Technologies on the Editor, and mostly for smaller Danish indie studios such as BetaDwarf and Triband.
+Since then I've worked mostly for smaller Danish indie studios, such as BetaDwarf and Triband, and for Unity Technologies on the Editor.
 
 ## Education
 

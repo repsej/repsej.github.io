@@ -252,6 +252,7 @@ Next steps I would like to take:
 - Package FFCAI as a reusable library or plugin for Unity.
 - Rebuild the Dead Again setup in the Unity robot simulator, so the game AI runs in a more physically accurate world.
 - Build a predator and prey setup, with flocks of predators hunting flocks of prey animals.
+- Build an AI for a football (soccer) game, where positioning advice such as "mark your opponent" and "find space" becomes force fields, and the score and time left become hormones.
 - Write up the method in more depth, with comparisons against behavior trees, utility AI and steering behaviors.
 - Extend the robot simulator toward realistic sensing and test how well FFCAI handles noise.
 

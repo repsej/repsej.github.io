@@ -86,7 +86,7 @@ Each behavior places fields, hormones affect the behaviors, and the summed force
 
 A behavior is a small module that draws on the agent's perceived world and places force fields for its own agent. It never outputs a direction or an action. For example:
 
-- **Avoid zombies** places a repelling field on every zombie the agent can see.
+- **Avoid zombies** places force fields on every zombie the agent can see, so the agent keeps its distance.
 - **Get ammo** places an attracting field on ammo pickups.
 - **Get keys** places an attracting field on keys.
 
@@ -97,6 +97,8 @@ Behaviors do not observe the world directly. Each behavior can access the agent'
 ### Each Force Field Has a Position, a Strength, a Falloff and a Lifetime
 
 A force field is defined by where it is, how strong it is, how its force falls off with distance, and how long it lasts. The falloff function is chosen per field. A wall might push hard only at close range, while a goal might pull gently from far away. Attraction and repulsion are simply positive and negative strengths.
+
+Force fields can also be combined. A zombie in Dead Again can, for example, get both a large, weak attracting field and a smaller, stronger repelling one. Together they hold the agent close, but not too close: it settles where the two balance out.
 
 Fields fade out over time unless the behavior that placed them renews them. A field on something the agent can still see keeps being renewed, but the behavior only needs to rethink when its knowledge changes. A field on something it saw a moment ago fades away. Some fields instead last exactly as long as the thing they belong to, such as a field on an enemy.
 
@@ -131,7 +133,7 @@ I think we have focus points too. With my eyes closed I can place a point in the
 In [Dead Again](/projects/project-dead-again/), the AI plays the game on its own. Several behaviors run at once: _explore_, _avoid zombies_, _get ammo_ and _get keys_.
 
 1. When no zombies are near, _explore_ pulls the agent through the map.
-2. Zombies appear. _Avoid zombies_ places a repelling force field on each one. The agent does not stop exploring. Its path bends away from the zombies, and it shoots back whenever there is something to shoot at.
+2. Zombies appear. _Avoid zombies_ places force fields on each one. The agent does not stop exploring. Its path bends away from the zombies, and it shoots back whenever there is something to shoot at.
 3. Its ammo is running low, so the _get ammo_ fields grow stronger. An ammo pickup nearby now pulls harder than exploring does.
 4. The agent moves toward the ammo along a curve that keeps a safe distance from the zombies. No rule said "get ammo, but avoid the zombies on the way." The compromise comes out of the sum of the fields.
 5. With ammo picked up, the ammo pull weakens and exploring takes over again, with no transition logic.

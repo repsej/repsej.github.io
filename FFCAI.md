@@ -67,7 +67,7 @@ That was the insight. Force fields can be the common language that lets very dif
 
 I suspect this is (partly) how animals navigate.
 
-It may help explain how a bird, with a small brain, can fly through a complex 3D world.
+It may eg help explain how a bird, with a small brain, can fly through a complex 3D world.
 
 (And it even shows in our language: we call people, places and ideas _attractive_ or _repulsive_.)
 

@@ -68,9 +68,9 @@ It may help explain how a bird, with a small brain, can fly through a complex 3D
 
 ## How it works
 
-FFCAI has four building blocks: behaviors, the fields they place, hormones that tune those fields, and focus points that the fields act on.
+FFCAI has four building blocks: behaviors, the fields they place, hormones that affect the behaviors, and focus points that the fields act on.
 
-Each behavior places fields, hormones scale them, and the summed force moves a focus point that the body follows.
+Each behavior places fields, hormones affect the behaviors, and the summed forces move the focus points that the body follows.
 
 <figure class="figure">
 {% include ffcai-diagram.svg %}
@@ -79,7 +79,7 @@ Each behavior places fields, hormones scale them, and the summed force moves a f
 
 ### Behaviors place fields
 
-A behavior is a small module that draws on the agent's internal knowledge of the world and places force fields for its own agent. It never outputs a direction or an action. For example:
+A behavior is a small module that draws on the agent's perceived world and places force fields for its own agent. It never outputs a direction or an action. For example:
 
 - **Avoid enemies** places a repelling field on every enemy the agent can see.
 - **Don't starve** places an attracting field on food.
@@ -87,19 +87,19 @@ A behavior is a small module that draws on the agent's internal knowledge of the
 
 The fields are private. Another agent standing in the same spot feels nothing from them, because each agent sees the world through its own motives.
 
-Behaviors do not observe the world directly. Each behavior can access the agent's internal knowledge of the world, and chooses which parts of that state it operates on. That knowledge comes from the agent's perception and can be wrong or incomplete: an enemy may be hidden behind a wall, or a sensor may misread a shadow. To a behavior, a wrongly perceived danger is as real as a correct one, just as the "dead rat" on the pavement was to me.
+Behaviors do not observe the world directly. Each behavior can access the agent's perceived world, and chooses which parts of that state it operates on. That perceived world comes from the agent's perception and can be wrong or incomplete: an enemy may be hidden behind a wall, or a sensor may misread a shadow. To a behavior, a wrongly perceived danger is as real as a correct one, just as the "dead rat" on the pavement was to me.
 
 ### Each field has a position, a strength, a falloff and a lifetime
 
 A field is defined by where it is, how strong it is, how its force falls off with distance, and how long it lasts. The falloff function is chosen per field. A wall might push hard only at close range, while a goal might pull gently from far away. Attraction and repulsion are simply positive and negative strengths.
 
-Fields fade out over time unless the behavior that placed them renews them. A field on something the agent can still see is renewed all the time. A field on something it saw a moment ago fades away. Some fields instead last exactly as long as the thing they belong to, such as a field on an enemy.
+Fields fade out over time unless the behavior that placed them renews them. A field on something the agent can still see keeps being renewed, but the behavior only needs to rethink when its knowledge changes. A field on something it saw a moment ago fades away. Some fields instead last exactly as long as the thing they belong to, such as a field on an enemy.
 
-Every update, the agent sums the force of all its active fields at its current position. That sum is the force that moves it.
+Every update, the agent sums the force of its active fields at each of its focus points (see below). Those sums move the focus points, and the body follows them.
 
-### Hormones tune behaviors
+### Hormones affect the behaviors
 
-Internal "hormones" tune the behaviors, for example by scaling the strength of their fields. Hunger makes the _don't starve_ fields stronger, so food pulls harder the longer the agent goes without eating. Fear could strengthen _avoid enemies_, and boredom could strengthen _explore_.
+Internal "hormones" affect the behaviors, for example by scaling the strength of their fields. Hunger makes the _don't starve_ fields stronger, so food pulls harder the longer the agent goes without eating. Fear could strengthen _avoid enemies_, and boredom could strengthen _explore_.
 
 This gives the agent moods and priorities that shift smoothly over time, with no hard switches between behaviors.
 
@@ -122,7 +122,7 @@ The agents in my robot simulator use only the first two. The steering point sits
 In [Dead Again](/projects/project-dead-again/), the AI plays the game on its own. Several behaviors run at once: _explore_, _avoid zombies_, _get ammo_ and _get keys_.
 
 1. When no zombies are near, _explore_ pulls the agent through the map.
-2. Zombies appear. _Avoid zombies_ places a repelling field on each one. The agent does not stop exploring. Its path bends away from the zombies, and it shoots back whenever it can.
+2. Zombies appear. _Avoid zombies_ places a repelling field on each one. The agent does not stop exploring. Its path bends away from the zombies, and it shoots back whenever there is something to shoot at.
 3. Its ammo is running low, so the _get ammo_ fields grow stronger. An ammo pickup nearby now pulls harder than exploring does.
 4. The agent moves toward the ammo along a curve that keeps a safe distance from the zombies. No rule said "get ammo, but avoid the zombies on the way." The compromise comes out of the sum of the fields.
 5. With ammo picked up, the ammo pull weakens and exploring takes over again, with no transition logic.
@@ -186,8 +186,8 @@ Fields can still balance out in a few places, which the move-on fields described
 
 What FFCAI adds is a complete, practical architecture built around fields as the single interface between behaviors:
 
-- Fields are placed in the world by behaviors, are private to each agent, and each has its own falloff function.
-- Hormones scale whole behaviors, giving smooth shifts in priority over time.
+- Fields are placed in the world by behaviors, are private to each agent, and each has its own falloff and lifetime.
+- Hormones affect whole behaviors, giving smooth shifts in priority over time.
 - Focus points that are themselves moved by fields give the agent foresight, not just reflexes.
 - Field lifetimes and move-on fields deal with noisy sensing and local minima.
 - Any implementation can sit behind a behavior, from a few lines of code to a neural network.
@@ -247,7 +247,7 @@ So far I have kept discrete decisions simple. In Dead Again, for example, the ag
 
 ### How should hormones act?
 
-Hormones can scale the strength of a behavior's fields, which is what I do today. But they could also change a field's reach, its lifetime, or which behaviors run at all. Exactly how hormones should tune behaviors is something I have not settled yet.
+Hormones can scale the strength of a behavior's fields, which is what I do today. But they could also change a field's reach, its lifetime, or which behaviors run at all. Exactly how hormones should affect the behaviors is something I have not settled yet.
 
 ### Is FFCAI useful for robots and drones?
 

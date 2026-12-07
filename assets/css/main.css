@@ -899,6 +899,10 @@ main a.video-link[href^="http"]::after {
   .paper .lede { margin-top: 0.5rem; font-size: 12.5pt; }
   .paper .byline { margin: 1rem 0 0; font-size: 11pt; }
   .paper .prose .pdf-note { margin-bottom: 1.5rem; text-align: center; color: var(--muted); font-size: 9pt; }
+  /* Contents page numbers, added by _layouts/page.html, with dotted leaders. */
+  .prose #markdown-toc li { align-items: baseline; }
+  .toc-page { display: flex; flex: 1; align-items: baseline; gap: 0.4rem; font-variant-numeric: tabular-nums; }
+  .toc-page::before { content: ""; flex: 1; border-bottom: 1px dotted #999; }
 
   /* Numbered articles: sections in the body font, bigger and heavier than
      their subsections, and subsections numbered too (4.1, 4.2 ...). Only

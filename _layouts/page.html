@@ -12,3 +12,26 @@ layout: default
 {{ content }}
 </div>
 </article>
+{%- if page.paper %}
+<script>
+// Contents page numbers for the PDF. scripts/build-pdfs.sh prints the page a
+// second time with ?toc=id:page,... and this adds each number to the list.
+(function () {
+  var toc = new URLSearchParams(location.search).get("toc");
+  if (!toc) return;
+  var pages = {};
+  toc.split(",").forEach(function (pair) {
+    var i = pair.lastIndexOf(":");
+    pages[pair.slice(0, i)] = pair.slice(i + 1);
+  });
+  document.querySelectorAll("#markdown-toc a").forEach(function (link) {
+    var page = pages[decodeURIComponent(link.getAttribute("href").slice(1))];
+    if (!page) return;
+    var number = document.createElement("span");
+    number.className = "toc-page";
+    number.textContent = page;
+    link.after(number);
+  });
+})();
+</script>
+{%- endif %}

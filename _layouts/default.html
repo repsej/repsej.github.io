@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="{{ site.lang }}">
 {% include head.html %}
-<body>
+<body{% if page.paper %} class="paper"{% endif %}>
 <a class="skip-link" href="#content">Skip to content</a>
 {% include nav.html %}
 <main id="content" class="wrap">

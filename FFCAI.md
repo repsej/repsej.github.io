@@ -4,6 +4,7 @@ nav_title: FFCAI
 nav_order: 4
 permalink: /ffcai/
 numbered: true
+paper: true
 description: "FFCAI (Force Field Control AI): a simple, robust way to blend behaviors in game and robot AI. By Jesper Rasmussen."
 lede: "A simple, robust way to blend behaviors in game and robot AI."
 dead_again_clips:
@@ -20,7 +21,7 @@ Short version: [FFCAI on my projects page](/projects/project-ffcai/). [Download 
 {: .screen-only}
 
 PDF of {{ site.url | remove: "https://" }}/ffcai/, made {{ site.time | date: "%-d %B %Y" }}. The online version also has video clips.
-{: .print-only}
+{: .print-only .pdf-note}
 
 {::options toc_levels="2" /}
 
@@ -274,7 +275,3 @@ The hormones probably need rules of their own. Their sum could be capped, so a v
 The common view in robotics is that field methods are elegant but impractical. When I shared FFCAI with a robotics researcher, the two concerns that came up were exactly the ones under _Known Challenges_: local minima and knowing where things are.
 
 My answers to both, move-on fields and short field lifetimes, are tested in simulated worlds, but not yet on physical robots or drones. I believe FFCAI can work well there, and my more physically accurate robot simulator in Unity is a step toward finding out. Whether short field lifetimes hold up against real sensor noise is the main open question.
-
----
-
-Jesper Rasmussen, December 2026.

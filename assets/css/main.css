@@ -891,6 +891,15 @@ main a.video-link[href^="http"]::after {
 
   .prose h2, .experience-side h2 { font-size: 13pt; }
 
+  /* Papers (front matter paper: true): the title leads, not the site name.
+     The author line comes from _layouts/page.html. */
+  .paper .site-header { display: none; }
+  .paper .page-header { padding: 0 0 1.25rem; text-align: center; }
+  .paper .page-header h1 { font-size: 26pt; font-weight: 400; line-height: 1.15; }
+  .paper .lede { margin-top: 0.5rem; font-size: 12.5pt; }
+  .paper .byline { margin: 1rem 0 0; font-size: 11pt; }
+  .paper .prose .pdf-note { margin-bottom: 1.5rem; text-align: center; color: var(--muted); font-size: 9pt; }
+
   /* Numbered articles: sections in the body font, bigger and heavier than
      their subsections, and subsections numbered too (4.1, 4.2 ...). Only
      Newsreader 300 and 400 are included, so the sans gives the weight. */

@@ -735,6 +735,8 @@ main a.video-link[href^="http"]::after {
 }
 .clip video { display: block; width: 100%; border: 1px solid var(--line); background: #000; }
 .clip-media { position: relative; }
+/* The poster is for print only. Stated here because .prose img would show it. */
+.clip .clip-poster { display: none; }
 /* Covers the clip; added by assets/js/video.js. Shows a play icon when paused. */
 .clip-toggle {
   position: absolute;
@@ -857,7 +859,7 @@ main a.video-link[href^="http"]::after {
 
   /* Clips print as their poster image (see _includes/clips.html). */
   .clip video, .clip-toggle { display: none; }
-  .clip-poster { width: 100%; border: 1px solid var(--line); }
+  .clip .clip-poster { display: block; width: 100%; border: 1px solid var(--line); }
   /* YouTube videos only show a thumbnail and a play button, so they are left out. */
   .video { display: none; }
   figure, .diagram { break-inside: avoid; }

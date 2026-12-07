@@ -247,9 +247,17 @@ One idea I have not yet tested is a separate, non-physical "mental" force space.
 
 So far I have kept discrete decisions simple. In Dead Again, for example, the agent shoots whenever there is something to shoot at, which is all this top-down shooter needs.
 
+### How many fields may a behavior place?
+
+In my examples, a behavior can place as many fields as it likes, as strong as it likes. With a few behaviors that works well, but as an agent gets more of them, they risk fighting for control of it.
+
+My current thinking is that each behavior needs a budget, a cap on the total strength of the fields it places, and that hormones should set how often it updates. Since all fields are summed, more short-lived fields alive at once pull like one stronger field. A stressed agent would run its avoidance behavior more often, and so feel its dangers more strongly.
+
 ### How should hormones act?
 
 Hormones can scale the strength of a behavior's fields, which is what I do today. But they could also change a field's reach, its lifetime, or which behaviors run at all. Exactly how hormones should affect the behaviors is something I have not settled yet.
+
+The hormones probably need rules of their own. Their sum could be capped, so a very complex field space cannot stress the agent out. Some hormones could overrule others, since danger matters more than hunger. In the end the hormone model has to fit the game or simulation it runs in, and only experiments will show what works.
 
 ### Is FFCAI useful for robots and drones?
 

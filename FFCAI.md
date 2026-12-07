@@ -166,7 +166,7 @@ FFCAI deals with this in two ways:
 
 Field methods assume the agent knows where the relevant objects are. In a game that is easy, because the simulation knows everything. A real robot has to rely on noisy sensors.
 
-FFCAI's answer is the field lifetime. When the robot senses something, it turns the reading into a field with a short lifetime. Each new reading that confirms it renews the field. If no new readings come, the field fades out quickly. A false reading just gives a brief swerve, like being startled by a shadow, while a real obstacle keeps being confirmed and keeps its field. This is exactly what happened with the mitten: a strong field from a mistaken reading, gone once the truth was clear.
+Part of FFCAI's answer is the field lifetime. When the robot senses something, it turns the reading into a field with a short lifetime. Each new reading that confirms it renews the field. If no new readings come, the field fades out quickly. A false reading just gives a brief swerve, like being startled by a shadow, while a real obstacle keeps being confirmed and keeps its field. This is exactly what happened with the mitten: a strong field from a mistaken reading, gone once the truth was clear. Summing many fields and moving physical focus points also smooth out noise.
 
 This is the area that needs the most further work before FFCAI is used on physical robots.
 
@@ -236,7 +236,7 @@ FFCAI is strongest where the world is simulated and the agent can know where thi
 - **Strategy and simulation games** with many units that need cheap, robust local behavior.
 - **Designer tools**, since fields can be visualized and tuned directly in the editor.
 
-Longer term, I believe the method is also useful for robots, drones and other autonomous systems, using short field lifetimes to cope with noisy sensors.
+Longer term, I believe the method is also useful for robots, drones and other autonomous systems.
 
 Next steps I would like to take:
 
@@ -244,7 +244,7 @@ Next steps I would like to take:
 - Rebuild the Dead Again setup in the Unity robot simulator, so the game AI runs in a more physically accurate world.
 - Build a predator and prey setup, with flocks of predators hunting flocks of prey animals.
 - Write up the method in more depth, with comparisons against behavior trees, utility AI and steering behaviors.
-- Extend the robot simulator toward realistic sensing and test how well short field lifetimes handle noise.
+- Extend the robot simulator toward realistic sensing and test how well FFCAI handles noise.
 
 ## Open Questions
 
@@ -274,4 +274,4 @@ The hormones probably need rules of their own. Their sum could be capped, so a v
 
 The common view in robotics is that field methods are elegant but impractical. When I shared FFCAI with a robotics researcher, the two concerns that came up were exactly the ones under _Known Challenges_: local minima and knowing where things are.
 
-My answers to both, move-on fields and short field lifetimes, are tested in simulated worlds, but not yet on physical robots or drones. I believe FFCAI can work well there, and my more physically accurate robot simulator in Unity is a step toward finding out. Whether short field lifetimes hold up against real sensor noise is the main open question.
+My answers to both, move-on fields and short field lifetimes, are tested in simulated worlds, but not yet on physical robots or drones. I believe FFCAI can work well there, and my more physically accurate robot simulator in Unity is a step toward finding out. Whether FFCAI as a whole can handle the noise of the real world is the main open question.

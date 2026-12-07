@@ -27,11 +27,11 @@ I was the sole programmer.
 
 It was my first Unity project and also my first 3D game.
 
-Besides all the technical I also contributed with game play ideas and was highly responsible for making the game feel right.
+Besides all the technical I also contributed with game play ideas and was mainly responsible for making the game feel right.
 
 ## Technical Challenges
 
-Mostly learning Unity, C# and IOS.
+Mostly learning Unity, C# and iOS.
 
 ## Results
 

@@ -115,7 +115,11 @@ The solution is **focus points**: points that are moved by fields, each with its
 
 Each focus point has its own force space. A behavior places its fields for a specific point, so the steering point can be pulled toward a distant key while the aiming point is pulled toward the nearest zombie.
 
+Focus points are physical objects, with their own mass and air resistance, but they do not collide with anything and pass straight through walls. They must move naturally for the agent's behavior to be believable.
+
 The agents in my robot simulator use only the first two. The steering point sits a short distance in front of the robot. It is repelled by other robots, attracted to the robot's goal and held close to the robot itself, so the robot curves around other robots early and smoothly.
+
+I think we have focus points too. With my eyes closed I can place a point in the room and move it around, even through walls. With my eyes open I feel it being drawn to things, and my eyes follow it a moment later. Attention research describes something similar: attention can move on its own, is pulled toward what stands out, and the eyes follow just after.
 
 ## Worked example: the Dead Again player AI
 

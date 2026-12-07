@@ -17,7 +17,7 @@ clips:
 
 ## The Problem
 
-An agent worth watching wants several things at once: follow its patrol, avoid enemies, find food. State machines, behavior trees and utility AI pick one behavior at a time, so the agent looks mechanical. When behaviors are blended badly, they fight each other and the agent jitters or freezes.
+An agent worth watching wants several things at once: follow its patrol, avoid enemies, find food. State machines, behavior trees and utility AI pick one behavior at a time, so the agent can look mechanical. When behaviors are blended badly, they fight each other and the agent jitters or freezes.
 
 ## How It Works
 
@@ -30,13 +30,13 @@ No rule says "get ammo, but avoid the zombies on the way." The compromise comes 
 
 {% include clips.html clips=page.clips %}
 
-## Why It Works
+## Why Fields
 
 - **Natural, layered behavior** without a web of transitions.
 - **Fields stay valid.** A vector is only true at one place and moment. A field is true everywhere, for as long as what it represents is still there, so behaviors don't need to run every frame, and the agent can look ahead along the landscape of fields.
 - **Modular.** Each behavior is developed and tested on its own, and can be written any way: hand-written code, a state machine or a neural network.
 - **Fast to tune.** Switch behaviors on and off while the agent runs and see the effect immediately.
-- **Readable.** The fields can be drawn on screen, so you can see exactly why an agent moves the way it does.
+- **Readable.** The fields can be drawn on screen, so you can see why an agent moves the way it does.
 
 ## Demo 1: [Dead Again](/projects/project-dead-again/)
 

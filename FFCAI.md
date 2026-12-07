@@ -37,7 +37,7 @@ FFCAI (Force Field Control AI) is a method for blending many behaviors into one 
 
 The core idea is simple. Each behavior an agent has does not decide where to go. Instead, it places attracting and repelling force fields in the world, and those fields affect only that agent. The agent is pushed and pulled by the sum of all its fields, and that sum is its movement.
 
-The result is combined behavior that looks natural and adapts to a changing world. It is also robust, cheap to run, and easy to build: each behavior can be developed and tested on its own, and can be written in whatever way suits it best.
+The result is combined behavior that looks natural and adapts to a changing world. In my experience it is also robust, cheap to run and easy to build: each behavior can be developed and tested on its own, and can be written in whatever way suits it best.
 
 ## The Problem: Blending Behaviors
 
@@ -45,11 +45,11 @@ Any agent worth watching wants several things at once. A guard should follow its
 
 The common approaches in game AI choose rather than blend:
 
-- **State machines and behavior trees** pick one active behavior at a time. The agent patrols _or_ flees _or_ eats. Transitions are abrupt, and every new behavior adds more transitions to manage.
+- **State machines and behavior trees** pick one active behavior at a time. The agent patrols _or_ flees _or_ eats. Transitions tend to be abrupt, and every new behavior adds more transitions to manage.
 - **Utility AI** scores the options and picks the best one. It is better at weighing needs, but the output is still a single choice.
 - **Steering behaviors** do blend, by adding up desired velocities. They work well for local movement, but are usually limited to a fixed set of hand-written forces.
 
-When behaviors are chosen one at a time, the agent looks mechanical. When they are blended badly, behaviors fight each other and the agent jitters or freezes.
+When behaviors are chosen one at a time, the agent can look mechanical. When they are blended badly, behaviors fight each other and the agent jitters or freezes.
 
 ## Origin: The Dead Rat
 
@@ -65,7 +65,7 @@ The next day it struck me: a mitten does not push people away (and neither do de
 
 That was the insight. Force fields can be the common language that lets very different motives blend into one smooth movement.
 
-I suspect this is (partly) how all animals navigate.
+I suspect this is (partly) how animals navigate.
 
 It may help explain how a bird, with a small brain, can fly through a complex 3D world.
 
@@ -112,7 +112,7 @@ This gives the agent moods and priorities that shift smoothly over time, with no
 
 Early on I found that fields acting only on the agent's body are not enough. The agent becomes short-sighted, like someone feeling their way in the dark. It reacts to what is right next to it but does not plan ahead.
 
-The solution is **focus points**: points that are moved by fields, each with its own job. The Dead Again player AI uses three:
+My solution is **focus points**: points that are moved by fields, each with its own job. The Dead Again player AI uses three:
 
 - **Body point.** Sits on the agent's body and feels the push and pull of nearby fields.
 - **Steering point.** The agent always moves toward it, because the steering point pulls the body point along. It is affected by fields at a greater distance, and by other fields than the body point, so the agent turns before it reaches an obstacle.
@@ -136,7 +136,7 @@ In [Dead Again](/projects/project-dead-again/), the AI plays the game on its own
 4. The agent moves toward the ammo along a curve that keeps a safe distance from the zombies. No rule said "get ammo, but avoid the zombies on the way." The compromise comes out of the sum of the fields.
 5. With ammo picked up, the ammo pull weakens and exploring takes over again, with no transition logic.
 
-Adding a new behavior, such as _stay near cover_, means writing one new module that places fields on cover points. Nothing else changes.
+Adding a new behavior, such as _stay near cover_, means writing one new module that places fields on cover points. In principle, nothing else needs to change.
 
 ## Strengths
 
@@ -144,14 +144,14 @@ Adding a new behavior, such as _stay near cover_, means writing one new module t
 - **Robust.** Noisy input averages out instead of causing abrupt changes of plan.
 - **Cheap per agent.** Each agent only sums its own fields, which costs little, so the blending itself runs comfortably in real time.
 - **Modular.** Each behavior can be developed and tested on its own. This is one of the most practical benefits: a new behavior does not need to know about the others.
-- **Fast to tune.** During development, behaviors can be switched on and off while the agent runs. The agent just feels a different set of fields, and you see its behavior change immediately. This is very powerful for understanding and tuning an agent.
+- **Fast to tune.** During development, behaviors can be switched on and off while the agent runs. The agent just feels a different set of fields, and you see its behavior change immediately. This helps a lot when understanding and tuning an agent.
 - **Open to any implementation.** Because the only interface is "place fields", a behavior can be hand-written code, a state machine, a trained neural network or anything else.
 - **Works in 2D and 3D.** The math is the same in any number of dimensions.
-- **Readable.** The fields can be drawn on screen, so a designer can see exactly why an agent moves the way it does. In my simulator you can click a robot to see its current fields.
+- **Readable.** The fields can be drawn on screen, so a designer can see why an agent moves the way it does. In my simulator you can click a robot to see its current fields.
 
 ## Known Challenges and How FFCAI Handles Them
 
-Potential field methods have two well-known weaknesses in robotics. FFCAI addresses both.
+Potential field methods have two well-known weaknesses in robotics. FFCAI has an answer to each.
 
 ### Local Minima
 
@@ -193,7 +193,7 @@ In motor schemas and steering behaviors, each behavior returns a finished direct
 
 Fields can still balance out in a few places, which the move-on fields described under _Local Minima_ deal with.
 
-What FFCAI adds is a complete, practical architecture built around fields as the single interface between behaviors:
+What FFCAI adds is an architecture built around fields as the single interface between behaviors:
 
 - Fields are placed in the world by behaviors, are private to each agent, and each has its own falloff and lifetime.
 - Hormones affect whole behaviors, giving smooth shifts in priority over time.
@@ -201,7 +201,7 @@ What FFCAI adds is a complete, practical architecture built around fields as the
 - Field lifetimes and move-on fields deal with noisy sensing and local minima.
 - Any implementation can sit behind a behavior, from a few lines of code to a neural network.
 
-Together these turn a method known mainly for obstacle avoidance into a general way of building and blending behavior, especially in games, where the main weaknesses of field methods matter least.
+Together they aim to turn a method known mainly for obstacle avoidance into a more general way of building and blending behavior, especially in games, where the main weaknesses of field methods matter least.
 
 ## Demonstrations
 
@@ -250,9 +250,9 @@ Next steps I would like to take:
 
 ### Discrete Decisions
 
-FFCAI is very good at producing fluid, natural physical movement.
+FFCAI works well for fluid, natural physical movement.
 
-Discrete actions, such as deciding whether to shoot right now, toss a grenade, upgrade a skill, etc. does not fit into it as naturally.
+Discrete actions, such as deciding whether to shoot right now, throw a grenade or upgrade a skill, do not fit into it as naturally.
 
 One idea I have not yet tested is a separate, non-physical "mental" force space. Each possible action or idea would have a fixed position in that space, and a mental focus point would be attracted to and repelled by them, just as the physical focus points are in the world. An action would be taken when the mental focus point settles on it. This could give agents believable traits such as hesitating or being torn between two ideas. It needs much more thinking and experimenting.
 
@@ -280,8 +280,8 @@ My answers to both, move-on fields and short field lifetimes, are tested in simu
 
 FFCAI blends many behaviors into one movement by letting each behavior place force fields instead of choosing actions. Because behaviors only share fields, each can be built and tested on its own, and the agent's movement comes from their sum.
 
-What sets it apart from earlier field and steering methods is the combination: fields that are private to each agent and last over time, focus points that let the agent look ahead, and hormones that shift its priorities smoothly. Together they give movement that is natural, robust and cheap to run.
+What sets it apart from earlier field and steering methods is the combination: fields that are private to each agent and last over time, focus points that let the agent look ahead, and hormones that shift its priorities smoothly. In my demos, they give movement that looks natural and is robust and cheap to run.
 
-The method works in practice. It drives the player AI in Dead Again, which can clear a level on Hard difficulty on its own, and the robots in my Unity simulator.
+It drives the player AI in Dead Again, which can clear a level on Hard difficulty on its own, and the robots in my Unity simulator.
 
 The main open questions are how to fit discrete decisions in, how to keep many behaviors from fighting over the agent, how hormones should work, and whether FFCAI as a whole can handle the noise of the real world.

@@ -1,13 +1,13 @@
 ---
 title: "Raid Leader"
-description: "A casual take on World Of Warcraft boss raiding."
+description: "A casual take on World of Warcraft boss raiding."
 order: 4
 featured: true
 role: "Programmer"
 studio: "Red Zebra Games"
 year: "2012"
 platforms: "iPhone/iPad"
-technology: "Unity & C#"
+technology: "Unity and C#"
 screenshots:
   - file: /assets/images/projects/RaidLeader/epicBossfights.jpg
     alt: Three heroes surround a boss in an arena as it erupts in a pillar of fire
@@ -19,7 +19,7 @@ screenshots:
 
 ## Overview
 
-Together with three good colleagues from the closed NDS Denmark we set out to make a casual game version of the boss fights from World of Warcraft.
+After NDS Denmark closed, three former colleagues and I set out to make a casual game version of the boss fights from World of Warcraft.
 
 ## My Role
 
@@ -27,7 +27,7 @@ I was the sole programmer.
 
 It was my first Unity project and also my first 3D game.
 
-Besides all the technical I also contributed with game play ideas and was mainly responsible for making the game feel right.
+Besides the programming, I contributed gameplay ideas and was mainly responsible for making the game feel right.
 
 ## Technical Challenges
 
@@ -49,6 +49,6 @@ We shipped a great game that got very positive reviews from some of the biggest 
 
 - AppSmile: 80/100. "If you've never been into raiding and fantasy battles before, Raid Leader is a great way for new players to learn, though the seasoned vets may look elsewhere to get their fix."
 
-- Pocket Gamer UK. 80/100. "Tough, relentless, and very clever, Raid Leader is more about brain power than brute force, but its meshing of RPG with RTS is one to savor."
+- Pocket Gamer UK: 80/100. "Tough, relentless, and very clever, Raid Leader is more about brain power than brute force, but its meshing of RPG with RTS is one to savor."
 
 [More reviews as listed by Metacritic](https://www.metacritic.com/game/raid-leader/critic-reviews/?platform=ios-iphoneipad)

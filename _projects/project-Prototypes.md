@@ -11,7 +11,7 @@ technology: "GameMaker 8.1, C"
 
 ## Background
 
-At NDS Denmark we made casual games for OpenTV on behalf of various big TV customers, eg. Nickelodeon, Cartoon Network, etc.
+At NDS Denmark we made casual games for OpenTV on behalf of various big TV customers, such as Nickelodeon and Cartoon Network.
 
 Each game was described in detail in the contract before development started.
 
@@ -21,7 +21,7 @@ These written descriptions tended, especially towards the end of a project, to t
 
 Somehow, the wording became more important than the games themselves.
 
-> *Customer: "The descriptions says there should be 5 extra weapons"*
+> *Customer: "The description says there should be 5 extra weapons"*
 >
 > *Us: "The game works great with 4. We can make the whole game better by spending our time in other areas."*
 >
@@ -41,7 +41,7 @@ We still had contracts, but they no longer contained a written description of th
 - The customer played it and gave feedback.
 - We iterated on the prototype until we were both happy with it.
 - Then we implemented the game in OpenTV. This final implementation normally took around three months.
-- Our vast experience with the OpenTV platform made sure we only made prototypes that could successfully translate. 
+- Our OpenTV experience meant we only prototyped what the platform could actually do.
 
 ## Results
 

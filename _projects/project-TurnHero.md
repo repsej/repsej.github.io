@@ -1,13 +1,13 @@
 ---
 title: "TurnHero"
-description: "The Unity client for a new generic board games platform."
+description: "The Unity client for a generic board game platform."
 order: 3
 featured: true
 role: "Unity Game Developer"
 studio: "TurnHero"
 year: "2020 to 2021"
 platforms: "Desktop and Mobile"
-technology: "Unity / C#"
+technology: "Unity and C#"
 screenshots:
   - file: /assets/images/projects/TurnHero/Screen - example background 1.png
     alt: The card game Combo Fighter in the TurnHero client, with both players' cards and decks on a table
@@ -51,6 +51,6 @@ This separation allowed new games to be implemented independently of the Unity c
 
 ## Results
 
-We made a successful demo / vertical slice, with some fun playable board games.
+We built a working vertical slice, with some fun playable board games.
 
 [More info](https://github.com/TurnHero/th-collaboration/blob/main/TurnHero/About.md)

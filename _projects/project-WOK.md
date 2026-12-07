@@ -1,6 +1,6 @@
 ---
 title: "WOK - The Wide OpenTV Kit"
-description: "Native PC OpenTV Development Runtime."
+description: "A native PC runtime for OpenTV development."
 order: 5
 featured: true
 role: "Creator and programmer"
@@ -39,12 +39,12 @@ I reimplemented the game-related parts of the OpenTV C API on PC, using Cygwin a
 
 This included graphics, audio, input handling, gadget tree and timers. Everything else, such as MPEG stream handling and broadcast-related functionality, was stubbed out.
 
-We continued using the official OpenTV header files. So that exactly the same game source code could be compiled for both targets:
+We kept the official OpenTV header files, so the same game source compiled for both targets:
 
-- OpenTV boxes (build by the Unix build servers)
+- OpenTV boxes (built by the Unix build servers)
 - A native PC build using WOK
 
-Games could now be compiled and running in seconds instead of minutes. Developers could also use normal GDB for debugging.
+Games could now be compiled and run in seconds instead of minutes. Developers could also use normal GDB for debugging.
 
 I also added input recording and replay, which made it possible to reproduce bugs reliably by replaying exactly the same sequence of user interactions. This turned out to be particularly useful when tracking down tricky bugs.
 

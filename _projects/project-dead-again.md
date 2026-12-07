@@ -17,12 +17,12 @@ It's a simple but deep game.
 
 [Play it](https://www.crazygames.com/game/dead-again-dtq) on CrazyGames.
 
-It is also a demo game for my [FFCAI](/projects/project-ffcai/) AI method.
+It is also the demo game for [FFCAI](/projects/project-ffcai/), my AI method.
 
 ## History
 
 - **Js13kGames 2022:** It started as our first ever entry for Js13kGames, a competition for games in 13 kB of JavaScript. It finished 12th overall of 167 entries, and 5th in the mobile category.
-- **Poki:** We reworked and improved it a lot, and it became a successful game on Poki. (2M plays)
+- **Poki:** We reworked and improved it a lot, and it became a successful game on Poki (2M plays).
 - **Today:** You can play it on CrazyGames.
 
 Made without generative AI.

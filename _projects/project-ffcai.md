@@ -12,7 +12,7 @@ dead_again_clips:
 clips:
   - file: /assets/clips/unity-robot-obstacle-avoidance.mp4
     poster: /assets/clips/unity-robot-obstacle-avoidance.jpg
-    caption: "The selected robot (blue) crosses the room. Only robots inside its sensor range, the circle, get fields: the red glows that repel it. The small dot ahead of it is its steering point."
+    caption: "The selected robot (blue) crosses the room. Only robots inside its sensor range, the circle, get fields: the red glows that repel it, forming a wedge in front of each robot coming closer. The small dot ahead of it is its steering point."
 ---
 
 ## The problem

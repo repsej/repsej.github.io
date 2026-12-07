@@ -1,6 +1,6 @@
 ---
 title: "FFCAI"
-description: "FFCAI (Force Field Control AI), my own method for blending many behaviors into one natural movement, for game characters and robots."
+description: "FFCAI (Force Field Control AI), my own method for blending many behaviors into one natural movement, for game characters and, in time, robots."
 order: 1
 role: "Creator"
 studio: "Own project"

@@ -89,7 +89,7 @@ Fully on board. I use generative AI for prototypes, my next Js13kGames entry and
 
 ### FFCAI (Force Field Control AI)
 
-My own method for blending many behaviors into one natural movement, for game characters and robots. Each behavior places attracting and repelling force fields for its agent, and the agent moves by their sum. Internal "hormones" such as hunger and fear scale the fields, so priorities shift smoothly instead of switching between states.
+My own method for blending many behaviors into one natural movement, for game characters and, in time, robots. Each behavior places attracting and repelling force fields for its agent, and the agent moves by their sum. Internal "hormones" such as hunger and fear affect the behaviors, so priorities shift smoothly instead of switching between states.
 
 {% include clips.html clips=page.ai_clips %}
 

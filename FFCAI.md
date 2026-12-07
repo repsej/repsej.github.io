@@ -5,8 +5,8 @@ nav_order: 4
 permalink: /ffcai/
 numbered: true
 paper: true
-description: "FFCAI (Force Field Control AI): a simple, robust way to blend behaviors in game and robot AI. By Jesper Rasmussen."
-lede: "A simple, robust way to blend behaviors in game and robot AI."
+description: "FFCAI (Force Field Control AI): blending behaviors with force fields for autonomous agents. By Jesper Rasmussen."
+lede: "Blending behaviors with force fields for autonomous agents."
 dead_again_clips:
   - file: /assets/clips/dead-again-ai-pet-cemetery.mp4
     poster: /assets/clips/dead-again-ai-pet-cemetery.jpg
@@ -17,7 +17,7 @@ clips:
     caption: "The selected robot (blue) crosses the room. Only robots inside its sensor range, the circle, get fields: the red glows that repel it, forming a wedge in front of each robot coming closer. The small dot ahead of it is its steering point."
 ---
 
-Short version: [FFCAI on my projects page](/projects/project-ffcai/). [Download as PDF](/assets/ffcai.pdf){: download="Jesper Rasmussen - FFCAI.pdf"}
+[Download as PDF](/assets/ffcai.pdf){: download="Jesper Rasmussen - FFCAI.pdf"}
 {: .screen-only}
 
 PDF of {{ site.url | remove: "https://" }}/ffcai/, made {{ site.time | date: "%-d %B %Y" }}. The online version also has video clips.
@@ -33,7 +33,7 @@ PDF of {{ site.url | remove: "https://" }}/ffcai/, made {{ site.time | date: "%-
 
 ## Overview
 
-FFCAI (Force Field Control AI) is a method for blending many behaviors into one coherent movement, in real time, for game characters and robots. I have developed it over many years, alongside a career as a game programmer.
+FFCAI (Force Field Control AI) is a method for blending many behaviors into one coherent movement, in real time, for game characters and, eventually, robots. I have developed it over many years, alongside a career as a game programmer.
 
 The core idea is simple. Each behavior an agent has does not decide where to go. Instead, it places attracting and repelling force fields in the world, and those fields affect only that agent. The agent is pushed and pulled by the sum of all its fields, and that sum is its movement.
 

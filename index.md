@@ -85,21 +85,13 @@ outside_code: painting, guitar, electronic music, table tennis.
 
 ### Generative AI
 
-Fully on board. I use generative AI for prototypes, my next Js13kGames entry and this portfolio. Decades of game development, now with modern AI tools.
+Fully on board, but wary of the pitfalls, especially code maintainability. I use generative AI for prototypes, hobby games, my next Js13kGames entry and this portfolio. Decades of game development, now with modern AI tools.
 
 ### FFCAI (Force Field Control AI)
 
-My own method for blending many behaviors into one natural movement, for game characters and, in time, robots. Each behavior places attracting and repelling force fields for its agent, and the agent moves by their sum. Internal "hormones" such as hunger and fear affect the behaviors, so priorities shift smoothly instead of switching between states.
-
-{% include clips.html clips=page.ai_clips %}
-
-{% include video.html id="p1xg_6snZZw" title="Dead Again: the AI plays a 2D zombie shooter." %}
+I've invented and over many years refined a method for blending many behaviors into natural movement for autonomous agents. Each behavior places attracting and repelling force fields for its agent, and the agent moves by their sum. Internal "hormones" such as hunger and fear affect the behaviors, so priorities shift smoothly instead of switching between states.
 
 [How it works](/projects/project-ffcai/) / [Play Dead Again](https://www.crazygames.com/game/dead-again-dtq) / [Robot simulator demo](https://onelifeleft.itch.io/ffcai)
-
-### Master's Thesis
-
-My MSc thesis was in evolutionary robotics (applied AI).
 
 ## Selected Credits
 
@@ -125,5 +117,3 @@ Games in 13 kB of JavaScript, made in a month.
 - LinkedIn: [linkedin.com/in/repsej](https://www.linkedin.com/in/repsej/)
 
 {{ page.remote }} {{ page.location }}
-
-Outside code: {{ page.outside_code }}

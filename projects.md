@@ -1,5 +1,5 @@
 ---
-title: Selected projects
+title: Selected Projects
 nav_title: Projects
 nav_order: 1
 permalink: /projects/

@@ -1,5 +1,5 @@
 ---
-title: "WOK - the Wide OpenTV Kit"
+title: "WOK - The Wide OpenTV Kit"
 description: "Native PC OpenTV Development Runtime."
 order: 5
 featured: true
@@ -23,7 +23,7 @@ We had old Unix build servers that compiled our games into OpenTV byte code and 
 
 The whole process took approximately 10 minutes from making a change in the source code to seeing the result on screen.
 
-## The idea
+## The Idea
 
 One day it occurred to me that I was just writing C code, so why not compile and run it locally on my development PC?
 
@@ -33,7 +33,7 @@ The resulting tool, WOK, took me about a month to build (with help from some col
 
 Getting the idea and convincing others were probably the two hardest parts.
 
-## What I built
+## What I Built
 
 I reimplemented the game-related parts of the OpenTV C API on PC, using Cygwin and SDL.
 

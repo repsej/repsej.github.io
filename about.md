@@ -62,7 +62,7 @@ Since then I've worked for Unity Technologies on the Editor, and mostly for smal
 
 {% include entries.html entries=page.awards %}
 
-## Outside code
+## Outside Code
 
 - [Painting](/assets/images/about/mePainting.jpg)
 - [Playing the guitar](/assets/images/about/meCampingAndGuitaring.jpeg)
@@ -72,7 +72,7 @@ Since then I've worked for Unity Technologies on the Editor, and mostly for smal
 - Reading (old) books
 - [Making small games](https://onelifeleft.itch.io/)
 
-## Some paintings
+## Some Paintings
 
 {% include gallery.html shots=page.paintings %}
 

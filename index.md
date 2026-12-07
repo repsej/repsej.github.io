@@ -97,17 +97,17 @@ My own method for blending many behaviors into one natural movement, for game ch
 
 [How it works](/projects/project-ffcai/) / [Play Dead Again](https://www.crazygames.com/game/dead-again-dtq) / [Robot simulator demo](https://onelifeleft.itch.io/ffcai)
 
-### Master's thesis
+### Master's Thesis
 
 My MSc thesis was in evolutionary robotics (applied AI).
 
-## Selected credits
+## Selected Credits
 
 {% include cards.html cards=page.credits %}
 
 [All experience](/experience/) / [Projects](/projects/)
 
-## What people say
+## What People Say
 
 {% include testimonials.html testimonials=page.testimonials %}
 

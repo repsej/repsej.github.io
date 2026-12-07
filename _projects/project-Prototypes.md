@@ -1,5 +1,5 @@
 ---
-title: "Prototypes instead of written specs"
+title: "Prototypes Instead of Written Specs"
 description: "Agreeing on games with clients through playable prototypes, not written specifications."
 order: 6
 role: "Initiator and prototyper"
@@ -15,7 +15,7 @@ At NDS Denmark we made casual games for OpenTV on behalf of various big TV custo
 
 Each game was described in detail in the contract before development started.
 
-## The problem
+## The Problem
 
 These written descriptions tended, especially towards the end of a project, to trigger nitpicking and arguments with customers.
 
@@ -29,13 +29,13 @@ Somehow, the wording became more important than the games themselves.
 >
 > *Us: "Yes yes."*
 
-## The idea
+## The Idea
 
 I took the initiative to move the company away from written game descriptions and towards prototypes instead.
 
 We still had contracts, but they no longer contained a written description of the game. The prototype took its place.
 
-## How it worked
+## How It Worked
 
 - We built a prototype of the game in just a few days using GameMaker 8.1.
 - The customer played it and gave feedback.

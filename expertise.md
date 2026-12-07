@@ -1,5 +1,5 @@
 ---
-title: Technical expertise
+title: Technical Expertise
 nav_title: Expertise
 nav_order: 3
 permalink: /expertise/
@@ -20,7 +20,7 @@ I developed my own AI method, [FFCAI](/projects/project-ffcai/) (Force Field Con
 
 Its roots are in my MSc thesis in evolutionary robotics.
 
-## Gameplay programming
+## Gameplay Programming
 
 I made about 15 casual games for OpenTV at NDS Denmark. I was the sole programmer on [Raid Leader](/projects/project-raidleader/) and I've also worked on gameplay for Minion Masters, WHAT THE GOLF?, and GoldDigger.
 
@@ -44,7 +44,7 @@ I also spearheaded [game prototypes](/projects/project-prototypes/) for client c
 These days I use AI-assisted development for prototyping.
 
 
-## Optimization: Algorithms & Low-level Programming
+## Optimization: Algorithms & Low-Level Programming
 
 I enjoy the challenge of making games run efficiently. Good optimization starts with choosing the right algorithms and data structures, and understanding their computational complexity.
 
@@ -59,7 +59,7 @@ Examples:
 - NDS Denmark: Developed approximately 15 casual games in C, writing efficient code while working within the hardware limitations of the target platforms.
 
 
-## Tools and workflows
+## Tools and Workflows
 
 At NDS Denmark I made [WOK](/projects/project-wok/), a PC runtime for OpenTV games, to speed up development and ported the development platform from Unix to Windows/Cygwin.
 
@@ -71,6 +71,6 @@ I worked on maintaining and developing the Unity Editor at Unity Technologies, a
 
 {% assign about = site.pages | where: "url", "/about/" | first %}{% include entries.html entries=about.languages %}
 
-## Tools and platforms
+## Tools and Platforms
 
 {% include facts.html facts=page.skills %}

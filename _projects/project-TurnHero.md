@@ -29,19 +29,19 @@ The vision was to become a leading platform for digital board gaming, supporting
 
 The platform consisted of a cloud-based backend handling game logic and state management, and a Unity client featuring a flexible, data-driven game interface capable of rendering different board games based on backend-provided data.
 
-## My role
+## My Role
 
 I designed and implemented the Unity client.
 
-## Technical challenges
+## Technical Challenges
 
-### Generic board game engine
+### Generic Board Game Engine
 
 The goal was to create a generic board game player capable of supporting a wide variety of games without requiring changes to the Unity application for each new game.
 
 The Unity client was designed to render games based on data received from the backend. Adding a new game would primarily involve uploading the required assets and implementing its rules on the server.
 
-### Client-server architecture
+### Client-Server Architecture
 
 I developed the Unity client in collaboration with another programmer responsible for the backend. Together, we designed the communication protocol connecting the two systems.
 

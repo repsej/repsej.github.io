@@ -79,7 +79,7 @@ every build (see scripts/build-cv.sh). CSS is inline so the page works from a fi
 {%- endfor %}
 </ul>
 
-<h2>Tools and platforms</h2>
+<h2>Tools and Platforms</h2>
 <ul>
 {%- for skill in expertise.skills %}
 <li>{{ skill.label }}: {{ skill.value }}</li>
@@ -101,7 +101,7 @@ every build (see scripts/build-cv.sh). CSS is inline so the page works from a fi
 {%- endfor %}
 </ul>
 
-<h2>Outside code</h2>
+<h2>Outside Code</h2>
 <p>{{ home.outside_code | slice: 0 | upcase }}{{ home.outside_code | slice: 1, 999 }}</p>
 
 </body>

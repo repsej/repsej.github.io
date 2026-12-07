@@ -21,7 +21,7 @@ screenshots:
 
 Together with three good colleagues from the closed NDS Denmark we set out to make a casual game version of the boss fights from World of Warcraft.
 
-## My role
+## My Role
 
 I was the sole programmer.
 
@@ -29,7 +29,7 @@ It was my first Unity project and also my first 3D game.
 
 Besides all the technical I also contributed with ideas to the game play and was responsible for making the game feel right.
 
-## Technical challenges
+## Technical Challenges
 
 Mostly learning Unity and C#.
 

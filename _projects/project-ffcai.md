@@ -15,11 +15,11 @@ clips:
     caption: "The selected robot (blue) crosses the room. Only robots inside its sensor range, the circle, get fields: the red glows that repel it, forming a wedge in front of each robot coming closer. The small dot ahead of it is its steering point."
 ---
 
-## The problem
+## The Problem
 
 An agent worth watching wants several things at once: follow its patrol, avoid enemies, find food. State machines, behavior trees and utility AI pick one behavior at a time, so the agent looks mechanical. When behaviors are blended badly, they fight each other and the agent jitters or freezes.
 
-## How it works
+## How It Works
 
 - **Behaviors place force fields.** A behavior never outputs a direction or an action. It places attracting and repelling fields in the world, and they affect only its own agent.
 - **Each field has a position, a strength, a falloff and a lifetime.** Fields fade out unless renewed. The agent is moved by the sum of all its fields.
@@ -30,7 +30,7 @@ No rule says "get ammo, but avoid the zombies on the way." The compromise comes 
 
 {% include clips.html clips=page.clips %}
 
-## Why it works
+## Why It Works
 
 - **Natural, layered behavior** without a web of transitions.
 - **Fields stay valid.** A vector is only true at one place and moment. A field is true everywhere, for as long as what it represents is still there, so behaviors don't need to run every frame, and the agent can look ahead along the landscape of fields.
@@ -50,12 +50,12 @@ Watch what it does: it first explores up the level to find the ammo, then starts
 
 [Play it yourself](https://www.crazygames.com/game/dead-again-dtq) on CrazyGames.
 
-## Demo 2: Robot simulator
+## Demo 2: Robot Simulator
 
 Several robots drive back and forth across a room in Unity, avoiding each other using only simple fields computed by each robot. Click a robot to see its current fields and steering point. You can drag robots and obstacles around, pause, change the speed and tweak almost any setting while it runs.
 
 [Run it in the browser](https://onelifeleft.itch.io/ffcai) on itch.io (desktop only).
 
-## Read more
+## Read More
 
 [The full write-up](/ffcai/): where the idea came from, a worked example, known challenges, related work and next steps.

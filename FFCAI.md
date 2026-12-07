@@ -34,7 +34,7 @@ The core idea is simple. Each behavior an agent has does not decide where to go.
 
 The result is combined behavior that looks natural and adapts to a changing world. It is also robust, cheap to run, and easy to build: each behavior can be developed and tested on its own, and can be written in whatever way suits it best.
 
-## The problem: blending behaviors
+## The Problem: Blending Behaviors
 
 Any agent worth watching wants several things at once. A guard should follow its patrol, avoid the player's line of fire, stay near cover, keep out of its teammates' way and go for a health pack when it is hurt. The hard part is not writing each of these. The hard part is combining them.
 
@@ -46,7 +46,7 @@ The common approaches in game AI choose rather than blend:
 
 When behaviors are chosen one at a time, the agent looks mechanical. When they are blended badly, behaviors fight each other and the agent jitters or freezes.
 
-## Origin: the dead rat
+## Origin: The Dead Rat
 
 The idea came from a night walk in the rain, about ten years ago.
 
@@ -66,7 +66,7 @@ It may help explain how a bird, with a small brain, can fly through a complex 3D
 
 (And it even shows in our language: we call people, places and ideas _attractive_ or _repulsive_.)
 
-## How it works
+## How It Works
 
 FFCAI has four building blocks: behaviors, the fields they place, hormones that affect the behaviors, and focus points that the fields act on.
 
@@ -77,7 +77,7 @@ Each behavior places fields, hormones affect the behaviors, and the summed force
 <figcaption>FFCAI in the Dead Again player AI.</figcaption>
 </figure>
 
-### Behaviors place fields
+### Behaviors Place Fields
 
 A behavior is a small module that draws on the agent's perceived world and places force fields for its own agent. It never outputs a direction or an action. For example:
 
@@ -89,7 +89,7 @@ The fields are private. Another agent standing in the same spot feels nothing fr
 
 Behaviors do not observe the world directly. Each behavior can access the agent's perceived world, and chooses which parts of that state it operates on. That perceived world comes from the agent's perception and can be wrong or incomplete: an enemy may be hidden behind a wall, or a sensor may misread a shadow. To a behavior, a wrongly perceived danger is as real as a correct one, just as the "dead rat" on the pavement was to me.
 
-### Each field has a position, a strength, a falloff and a lifetime
+### Each Field Has a Position, a Strength, a Falloff and a Lifetime
 
 A field is defined by where it is, how strong it is, how its force falls off with distance, and how long it lasts. The falloff function is chosen per field. A wall might push hard only at close range, while a goal might pull gently from far away. Attraction and repulsion are simply positive and negative strengths.
 
@@ -97,13 +97,13 @@ Fields fade out over time unless the behavior that placed them renews them. A fi
 
 Every update, the agent sums the force of its active fields at each of its focus points (see below). Those sums move the focus points, and the body follows them.
 
-### Hormones affect the behaviors
+### Hormones Affect the Behaviors
 
 Internal "hormones" affect the behaviors, for example by scaling the strength of their fields. Hunger could make the fields of a _don't starve_ behavior stronger, so food would pull harder the longer the agent goes without eating. Fear could strengthen _avoid zombies_, and boredom could strengthen _explore_.
 
 This gives the agent moods and priorities that shift smoothly over time, with no hard switches between behaviors.
 
-### Focus points stop the agent being short-sighted
+### Focus Points Stop the Agent Being Short-Sighted
 
 Early on I found that fields acting only on the agent's body are not enough. The agent becomes short-sighted, like someone feeling their way in the dark. It reacts to what is right next to it but does not plan ahead.
 
@@ -121,7 +121,7 @@ The agents in my robot simulator use only the first two. The steering point sits
 
 I think we have focus points too. With my eyes closed I can place a point in the room and move it around, even through walls. With my eyes open I feel it being drawn to things, and my eyes follow it a moment later. Attention research describes something similar: attention can move on its own, is pulled toward what stands out, and the eyes follow just after.
 
-## Worked example: the Dead Again player AI
+## Worked Example: The Dead Again Player AI
 
 In [Dead Again](/projects/project-dead-again/), the AI plays the game on its own. Several behaviors run at once: _explore_, _avoid zombies_, _get ammo_ and _get keys_.
 
@@ -144,11 +144,11 @@ Adding a new behavior, such as _stay near cover_, means writing one new module t
 - **Works in 2D and 3D.** The math is the same in any number of dimensions.
 - **Readable.** The fields can be drawn on screen, so a designer can see exactly why an agent moves the way it does. In my simulator you can click a robot to see its current fields.
 
-## Known challenges and how FFCAI handles them
+## Known Challenges and How FFCAI Handles Them
 
 Potential field methods have two well-known weaknesses in robotics. FFCAI addresses both.
 
-### Local minima
+### Local Minima
 
 Fields can cancel each other out at certain spots, so the forces sum to zero and the agent gets stuck. A classic case is a dead end, where the goal pulls the agent in and the walls hold it there.
 
@@ -157,7 +157,7 @@ FFCAI deals with this in two ways:
 - **The world moves on.** In a dynamic environment the force landscape keeps changing. Often the agent only needs to wait a moment before the balance shifts and it can move again.
 - **Move-on fields.** The agent can regularly drop short-lived repelling fields where it is standing, so it is gently pushed away from places it has stayed too long. The Dead Again player AI uses this to get out of dead ends.
 
-### Knowing where things are
+### Knowing Where Things Are
 
 Field methods assume the agent knows where the relevant objects are. In a game that is easy, because the simulation knows everything. A real robot has to rely on noisy sensors.
 
@@ -165,7 +165,7 @@ FFCAI's answer is the field lifetime. When the robot senses something, it turns 
 
 This is the area that needs the most further work before FFCAI is used on physical robots.
 
-## Related work and what is new
+## Related Work and What Is New
 
 As far as I remember, I had never heard or read of field-based steering when I had the "dead rat" moment. I knew Boids, but only as summing steering vectors from nearby flockmates, not as fields. I only found out this year (2026) that FFCAI can be seen to belong to a family of ideas with a long history:
 
@@ -176,7 +176,7 @@ As far as I remember, I had never heard or read of field-based steering when I h
 
 In robotics these methods were largely set aside in favor of other behavior-based approaches, mostly because of local minima and the need to know where objects are. They are now often taught as an elegant introduction to robot navigation rather than used in practice.
 
-### The key difference: fields, not vectors
+### The Key Difference: Fields, Not Vectors
 
 In motor schemas and steering behaviors, each behavior returns a finished direction vector, and the vectors are added together. In FFCAI, behaviors never return a direction. They place fields in the world. This matters for three reasons.
 
@@ -212,7 +212,7 @@ Watch what it does: it first explores up the level to find the ammo, then starts
 
 {% include video.html id="p1xg_6snZZw" title="Dead Again: the FFCAI player AI playing." %}
 
-### Robot simulator (Unity)
+### Robot Simulator (Unity)
 
 A more physically accurate simulation. Several robots drive back and forth across a room, each heading for a point on a side wall and getting a new random goal on the opposite wall when it arrives. They avoid each other using only simple fields computed locally by each robot, and each robot only knows about the robots inside its sensor range. The avoidance behavior places a field on each robot it sees, bigger the faster the two are closing in. While they are closing in, it adds two smaller fields in front of the other robot, reaching further ahead the faster it moves. Together they form a wedge, so a robot gets well out of the way of one coming toward it, but can still drive right behind one passing by.
 
@@ -222,7 +222,7 @@ Click a robot to see its current fields and steering point. You can also play wi
 
 [Run it in the browser](https://onelifeleft.itch.io/ffcai) on itch.io (desktop only).
 
-## Applications and next steps
+## Applications and Next Steps
 
 FFCAI is strongest where the world is simulated and the agent can know where things are. That makes games the natural first home:
 
@@ -241,9 +241,9 @@ Next steps I would like to take:
 - Write up the method in more depth, with comparisons against behavior trees, utility AI and steering behaviors.
 - Extend the robot simulator toward realistic sensing and test how well short field lifetimes handle noise.
 
-## Open questions
+## Open Questions
 
-### Discrete decisions
+### Discrete Decisions
 
 FFCAI is very good at producing fluid, natural physical movement.
 
@@ -253,19 +253,19 @@ One idea I have not yet tested is a separate, non-physical "mental" force space.
 
 So far I have kept discrete decisions simple. In Dead Again, for example, the agent shoots whenever there is something to shoot at, which is all this top-down shooter needs.
 
-### How many fields may a behavior place?
+### How Many Fields May a Behavior Place?
 
 In my examples, most behaviors can place as many fields as they like, as strong as they like. With a few behaviors that works well, but as an agent gets more of them, they risk fighting for control of it. I have already run into this in my robot simulator. When an experimental flocking behavior was attracted to every robot it saw, they all just clumped together, so now it only follows the few closest.
 
 My current thinking is that each behavior needs a budget, a cap on the total strength of the fields it places, and that hormones should set how often it updates. Since all fields are summed, more short-lived fields alive at once pull like one stronger field. A stressed agent would run its avoidance behavior more often, and so feel its dangers more strongly.
 
-### How should hormones act?
+### How Should Hormones Act?
 
 Hormones can scale the strength of a behavior's fields, which is what I do today. But they could also change a field's reach, its lifetime, or which behaviors run at all. Exactly how hormones should affect the behaviors is something I have not settled yet.
 
 The hormones probably need rules of their own. Their sum could be capped, so a very complex field space cannot stress the agent out. Some hormones could overrule others, since danger matters more than hunger. In the end the hormone model has to fit the game or simulation it runs in, and only experiments will show what works.
 
-### Is FFCAI useful for robots and drones?
+### Is FFCAI Useful for Robots and Drones?
 
 The common view in robotics is that field methods are elegant but impractical. When I shared FFCAI with a robotics researcher, the two concerns that came up were exactly the ones under _Known challenges_: local minima and knowing where things are.
 

@@ -32,7 +32,7 @@ FFCAI (Force Field Control AI) is a method for blending many behaviors into one 
 
 The core idea is simple. Each behavior an agent has does not decide where to go. Instead, it places attracting and repelling force fields in the world, and those fields affect only that agent. The agent is pushed and pulled by the sum of all its fields, and that sum is its movement.
 
-The result is combined behavior that looks natural and adapts to a changing world. It is also robust, fast, and easy to build: each behavior can be developed and tested on its own, and can be written in whatever way suits it best.
+The result is combined behavior that looks natural and adapts to a changing world. It is also robust, cheap to run, and easy to build: each behavior can be developed and tested on its own, and can be written in whatever way suits it best.
 
 ## The problem: blending behaviors
 
@@ -81,9 +81,9 @@ Each behavior places fields, hormones affect the behaviors, and the summed force
 
 A behavior is a small module that draws on the agent's perceived world and places force fields for its own agent. It never outputs a direction or an action. For example:
 
-- **Avoid enemies** places a repelling field on every enemy the agent can see.
-- **Don't starve** places an attracting field on food.
-- **Patrol** places an attracting field on the next patrol point.
+- **Avoid zombies** places a repelling field on every zombie the agent can see.
+- **Get ammo** places an attracting field on ammo pickups.
+- **Get keys** places an attracting field on keys.
 
 The fields are private. Another agent standing in the same spot feels nothing from them, because each agent sees the world through its own motives.
 
@@ -99,7 +99,7 @@ Every update, the agent sums the force of its active fields at each of its focus
 
 ### Hormones affect the behaviors
 
-Internal "hormones" affect the behaviors, for example by scaling the strength of their fields. Hunger makes the _don't starve_ fields stronger, so food pulls harder the longer the agent goes without eating. Fear could strengthen _avoid enemies_, and boredom could strengthen _explore_.
+Internal "hormones" affect the behaviors, for example by scaling the strength of their fields. Hunger could make the fields of a _don't starve_ behavior stronger, so food would pull harder the longer the agent goes without eating. Fear could strengthen _avoid zombies_, and boredom could strengthen _explore_.
 
 This gives the agent moods and priorities that shift smoothly over time, with no hard switches between behaviors.
 

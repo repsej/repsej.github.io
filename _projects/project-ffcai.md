@@ -12,7 +12,7 @@ dead_again_clips:
 clips:
   - file: /assets/clips/unity-robot-obstacle-avoidance.mp4
     poster: /assets/clips/unity-robot-obstacle-avoidance.jpg
-    caption: "The selected robot (blue) crosses the room. Only robots inside its sensor range, the circle, get fields: the red glows that repel it, forming a wedge in front of each robot coming closer. The small dot ahead of it is its steering point."
+    caption: "The selected robot (blue) crosses the room. Only robots inside its sensor range, the circle, get force fields: the red glows that repel it, forming a wedge in front of each robot coming closer. The small dot ahead of it is its steering point."
 ---
 
 ## The Problem
@@ -22,7 +22,7 @@ An agent worth watching wants several things at once: follow its patrol, avoid e
 ## How It Works
 
 - **Behaviors place force fields.** A behavior never outputs a direction or an action. It places attracting and repelling fields in the world, and they affect only its own agent.
-- **Each field has a position, a strength, a falloff and a lifetime.** Fields fade out unless renewed. The agent is moved by the sum of all its fields.
+- **Each force field has a position, a strength, a falloff and a lifetime.** Fields fade out unless renewed. The agent is moved by the sum of all its fields.
 - **Hormones affect the behaviors.** Internal values such as hunger and fear change them, for example by scaling their fields, so priorities shift smoothly with no hard switches.
 - **Focus points add foresight.** Fields act on a few points, each with its own job. The body follows a steering point that reacts to fields further ahead, so the agent curves around obstacles early instead of reacting at the last moment.
 
@@ -33,7 +33,7 @@ No rule says "get ammo, but avoid the zombies on the way." The compromise comes 
 ## Why Fields
 
 - **Natural, layered behavior** without a web of transitions.
-- **Fields stay valid.** A vector is only true at one place and moment. A field is true everywhere, for as long as what it represents is still there, so behaviors don't need to run every frame, and the agent can look ahead along the landscape of fields.
+- **Force fields stay valid.** A vector is only true at one place and moment. A field is true everywhere, for as long as what it represents is still there, so behaviors don't need to run every frame, and the agent can look ahead along the landscape of fields.
 - **Modular.** Each behavior is developed and tested on its own, and can be written any way: hand-written code, a state machine or a neural network.
 - **Fast to tune.** Switch behaviors on and off while the agent runs and see the effect immediately.
 - **Readable.** The fields can be drawn on screen, so you can see why an agent moves the way it does.

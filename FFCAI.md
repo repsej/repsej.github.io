@@ -53,7 +53,7 @@ When behaviors are chosen one at a time, the agent can look mechanical. When the
 
 ## Origin: The Dead Rat
 
-The idea came from a night walk in the rain, about ten years ago.
+The idea came from a night walk in the rain, around 2016.
 
 I had spent the whole day trying to blend behaviors in the AI of the game I was working on, without success.
 
@@ -209,7 +209,7 @@ I have built two demos to test the method.
 
 ### Dead Again
 
-The FFCAI player AI playing [Dead Again](/projects/project-dead-again/), a 2D zombie shooter, on its own. It uses short-lived move-on fields to get out of dead ends.
+The FFCAI player AI playing [Dead Again](/projects/project-dead-again/), a 2D zombie shooter, on its own. I built the player AI from scratch in my spare time over one month, including the FFCAI code itself. It was my first implementation of FFCAI. It uses short-lived move-on fields to get out of dead ends.
 
 Watch what it does: it first explores up the level to find the ammo, then starts shooting and collecting. While it reloads the shotgun, it backs away from the zombies. Once it's loaded, it moves in close, where the shotgun works best.
 
@@ -282,6 +282,6 @@ FFCAI blends many behaviors into one movement by letting each behavior place for
 
 What sets it apart from earlier field and steering methods is the combination: fields that are private to each agent and last over time, focus points that let the agent look ahead, and hormones that shift its priorities smoothly. In my demos, they give movement that looks natural and is robust and cheap to run.
 
-It drives the player AI in Dead Again, which can clear a level on Hard difficulty on its own, and the robots in my Unity simulator.
+It drives the player AI in Dead Again, my first implementation of FFCAI, built from scratch in my spare time over one month. That AI can clear a level on Hard difficulty on its own. It also drives the robots in my Unity simulator.
 
 The main open questions are how to fit discrete decisions in, how to keep many behaviors from fighting over the agent, how hormones should work, and whether FFCAI as a whole can handle the noise of the real world.

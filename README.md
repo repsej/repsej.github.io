@@ -24,7 +24,7 @@ The FFCAI article (`/ffcai/`) is printed the same way, to `assets/ffcai.pdf`. It
 
 | To change | Edit |
 |---|---|
-| Homepage (hero buttons, proof points, credits, testimonials, AI clips) | front matter in `index.md`; section text below it |
+| Homepage (hero text and buttons, credits, testimonials) and CV highlights (`proof`) | front matter in `index.md`; section text below it |
 | About, Expertise, Contact | `about.md`, `expertise.md`, `contact.md` |
 | Intro text on Experience or Projects | `experience.md`, `projects.md` |
 | Employers | `_experience/*.md` |

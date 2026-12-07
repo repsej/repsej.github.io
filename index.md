@@ -3,6 +3,8 @@ layout: home
 headline: Jesper Rasmussen
 role: Senior Game Programmer
 lede: AI, tools, optimization, prototypes and gameplay.
+# Homepage only, under the lede.
+intro: "Credits on WHAT THE GOLF?, Minion Masters and GoldDigger. Former Unity Editor developer. Working remotely since 2012, based in Copenhagen."
 portrait: /assets/images/about/meVacation-small.jpg
 description: "Jesper Rasmussen, Senior Game Programmer: AI, tools, optimization, prototypes and gameplay. Shipped on WHAT THE GOLF?, Minion Masters and GoldDigger."
 actions:
@@ -15,6 +17,7 @@ actions:
   - label: LinkedIn
     url: https://www.linkedin.com/in/repsej/
 proof:
+  # Highlights on the CV (/cv/), not shown on the homepage.
   # A highlight is either one line of text, or a label with a list of items.
   - label: "Credits on hit games:"
     items:
@@ -72,6 +75,12 @@ remote: Working remotely since 2012, every role remote since 2019.
 outside_code: painting, guitar, electronic music, table tennis.
 ---
 
+## Selected Credits
+
+{% include cards.html cards=page.credits %}
+
+[All experience](/experience/) / [Projects](/projects/)
+
 ## AI
 
 ### Generative AI
@@ -83,12 +92,6 @@ Fully on board, but wary of the pitfalls, especially code maintainability. I use
 I've invented and over many years refined a method for blending many behaviors into natural movement for autonomous agents. Each behavior places attracting and repelling force fields for its agent, and the agent moves by their sum. Internal "hormones" such as hunger and fear affect the behaviors, so priorities shift smoothly instead of switching between states.
 
 [How it works](/projects/project-ffcai/) / [Play Dead Again](https://www.crazygames.com/game/dead-again-dtq) / [Robot simulator demo](https://onelifeleft.itch.io/ffcai)
-
-## Selected Credits
-
-{% include cards.html cards=page.credits %}
-
-[All experience](/experience/) / [Projects](/projects/)
 
 ## What People Say
 
@@ -106,5 +109,3 @@ Games in 13 kB of JavaScript, made in a month.
 
 - Email: [jespersepost@outlook.dk](mailto:jespersepost@outlook.dk)
 - LinkedIn: [linkedin.com/in/repsej](https://www.linkedin.com/in/repsej/)
-
-{{ page.remote }} {{ page.location }}

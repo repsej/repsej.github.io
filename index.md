@@ -4,7 +4,7 @@ headline: Jesper Rasmussen
 role: Senior Game Programmer
 lede: AI, tools, optimization, prototypes and gameplay.
 # Homepage only, under the lede.
-intro: "MSc in Computer Science. Working remotely since 2012, based in Copenhagen."
+intro: "Worked at Unity (on the Editor). MSc in Computer Science. Working remotely since 2012, based in Copenhagen."
 portrait: /assets/images/about/meVacation-small.jpg
 description: "Jesper Rasmussen, Senior Game Programmer: AI, tools, optimization, prototypes and gameplay. Shipped on WHAT THE GOLF?, Minion Masters and GoldDigger."
 actions:
@@ -89,11 +89,11 @@ Fully on board, but wary of the pitfalls, especially code maintainability. I use
 
 ### FFCAI (Force Field Control AI)
 
-I've invented and over many years refined a method for blending many behaviors into natural movement for autonomous agents. Each behavior places attracting and repelling force fields for its agent, and the agent moves by their sum. Internal "hormones" such as hunger and fear affect the behaviors, so priorities shift smoothly instead of switching between states.
+I've invented and over many years refined a method for blending behaviors into natural movement for autonomous agents. Each behavior places attracting and repelling force fields for its agent, and the agent moves by their sum. Internal "hormones" such as hunger and fear affect the behaviors, so priorities shift smoothly instead of switching between states.
 
-[How it works](/projects/project-ffcai/) / [Play Dead Again](https://www.crazygames.com/game/dead-again-dtq) / [Robot simulator demo](https://onelifeleft.itch.io/ffcai)
+[Short description](/projects/project-ffcai/)
 
-## What People Say
+## What People Say About Me
 
 {% include testimonials.html testimonials=page.testimonials %}
 
@@ -101,9 +101,9 @@ I've invented and over many years refined a method for blending many behaviors i
 
 Games in 13 kB of JavaScript, made in a month.
 
-- [Dead Again](/projects/project-dead-again/), with Jonas Olmstead: 12th of 167, 5th in mobile (2022). Later reworked into a successful game on Poki.
-- [The Way of the Dodo](https://onelifeleft.itch.io/the-way-of-the-dodo): 5th of 188 (2024)
 - [Black Cat Squadron](https://onelifeleft.itch.io/black-cat-squadron-directors-cut): 5th of 176 (2025)
+- [The Way of the Dodo](https://onelifeleft.itch.io/the-way-of-the-dodo): 5th of 188 (2024)
+- [Dead Again](/projects/project-dead-again/), with Jonas Olmstead: 12th of 167, 5th in mobile (2022). Later reworked into a successful game on Poki.
 
 ## Contact
 

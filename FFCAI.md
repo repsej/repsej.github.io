@@ -241,7 +241,9 @@ Next steps I would like to take:
 
 ### Discrete decisions
 
-FFCAI is very good at producing fluid, natural physical movement. Discrete actions, such as deciding whether to shoot right now, do not fit into it as naturally.
+FFCAI is very good at producing fluid, natural physical movement.
+
+Discrete actions, such as deciding whether to shoot right now, toss a grenade, upgrade a skill, etc. does not fit into it as naturally.
 
 One idea I have not yet tested is a separate, non-physical "mental" force space. Each possible action or idea would have a fixed position in that space, and a mental focus point would be attracted to and repelled by them, just as the physical focus points are in the world. An action would be taken when the mental focus point settles on it. This could give agents believable traits such as hesitating or being torn between two ideas. It needs much more thinking and experimenting.
 
@@ -249,7 +251,7 @@ So far I have kept discrete decisions simple. In Dead Again, for example, the ag
 
 ### How many fields may a behavior place?
 
-In my examples, a behavior can place as many fields as it likes, as strong as it likes. With a few behaviors that works well, but as an agent gets more of them, they risk fighting for control of it.
+In my examples, most behaviors can place as many fields as they like, as strong as they like. With a few behaviors that works well, but as an agent gets more of them, they risk fighting for control of it. I have already run into this in my robot simulator. When an experimental flocking behavior was attracted to every robot it saw, they all just clumped together, so now it only follows the few closest.
 
 My current thinking is that each behavior needs a budget, a cap on the total strength of the fields it places, and that hormones should set how often it updates. Since all fields are summed, more short-lived fields alive at once pull like one stronger field. A stressed agent would run its avoidance behavior more often, and so feel its dangers more strongly.
 

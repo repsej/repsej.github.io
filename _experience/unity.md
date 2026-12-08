@@ -1,6 +1,6 @@
 ---
 employer: "Unity Technologies"
-order: 6
+order: 7
 period: "2016 to 2017"
 job_title: "Editor Developer"
 ---

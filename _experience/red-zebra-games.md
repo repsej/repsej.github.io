@@ -1,6 +1,6 @@
 ---
 employer: "Red Zebra Games"
-order: 7
+order: 9
 period: "2011 to 2012 (company closed)"
 job_title: "Unity Game Developer"
 ---

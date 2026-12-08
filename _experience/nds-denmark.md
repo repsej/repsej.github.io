@@ -1,6 +1,6 @@
 ---
 employer: "NDS Denmark"
-order: 8
+order: 10
 period: "2002 to 2011 (company closed)"
 job_title: "Software Architect"
 ---

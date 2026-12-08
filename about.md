@@ -75,7 +75,3 @@ Since then I've worked mostly for smaller Danish indie studios, such as BetaDwar
 ## Some Paintings
 
 {% include gallery.html shots=page.paintings %}
-
-## Work
-
-Working remotely since 2012, every role remote since 2019. Based in Copenhagen (CET). [Get in touch](/contact/)

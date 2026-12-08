@@ -40,17 +40,13 @@ These days I use AI-assisted development for prototyping.
 
 ## Optimization: Algorithms and Low-Level Programming
 
-I enjoy the challenge of making games run efficiently. Good optimization starts with choosing the right algorithms and data structures, and understanding their computational complexity.
-
-I have extensive experience profiling, debugging and optimizing games, identifying performance bottlenecks and improving CPU and memory usage. This includes investigating garbage collection, memory allocations, draw calls, and other performance-related aspects of game development.
-
-When necessary, I also enjoy going closer to the hardware, using low-level programming techniques to get the most out of the available resources.
+I enjoy making games run fast. Good optimization starts with the right algorithms and data structures. After that, it's profiling: finding the real bottlenecks in CPU, memory, garbage collection and draw calls. When needed, I go closer to the hardware.
 
 Examples:
 
-- Minion Masters (BetaDwarf): Worked on performance optimization, focusing on garbage collection, memory usage, and allocations.
-- Unity games: Extensive use of the Unity Profiler to investigate performance issues, including CPU usage, draw calls, garbage collection, and memory consumption.
-- NDS Denmark: Developed approximately 15 casual games in C, writing efficient code while working within the hardware limitations of the target platforms.
+- Minion Masters (BetaDwarf): Optimized core systems, focusing on garbage collection, memory usage and allocations.
+- WHAT THE GOLF? (Triband): Optimization and load times for the release.
+- NDS Denmark: Casual games in C, within the tight hardware limits of OpenTV boxes.
 
 
 ## Tools and Workflows

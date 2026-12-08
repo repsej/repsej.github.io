@@ -23,11 +23,7 @@ screenshots:
 
 ## Overview
 
-TurnHero was an online board gaming platform designed to let users play board games across devices and platforms. It combined high-quality graphics, built-in rule enforcement, and a simple user interface with features for spectating, streaming, casting, and post-game analysis.
-
-The vision was to become a leading platform for digital board gaming, supporting official tournaments, content creators, and independent developers through an open API.
-
-The platform consisted of a cloud-based backend handling game logic and state management, and a Unity client featuring a flexible, data-driven game interface capable of rendering different board games based on backend-provided data.
+TurnHero was an online platform for playing board games across devices, with built-in rule enforcement, a simple interface, and spectating, streaming, casting and post-game analysis. The plan was to support official tournaments, content creators and independent developers through an open API.
 
 ## My Role
 

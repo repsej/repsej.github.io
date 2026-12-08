@@ -42,7 +42,7 @@ No rule says "get ammo, but avoid the zombies on the way." The compromise comes 
 
 ## Demo 1: [Dead Again](/projects/project-dead-again/)
 
-A 2D zombie shooter where the AI clears a level on Hard difficulty on its own. A colleague who watched it said it "just looks like a pro player". The game was made with Jonas Olmstead and started as our Js13kGames 2022 entry (12th of 167, 5th in mobile). The AI player is all mine.
+A 2D zombie shooter where the AI clears a level on Hard difficulty on its own. A colleague who watched it said it "just looks like a pro player". The game was made with Jonas Olmstead and started as our Js13kGames 2022 entry. The AI player is all mine.
 
 Watch what it does: it first explores up the level to find the ammo, then starts shooting and collecting. While it reloads the shotgun, it backs away from the zombies. Once it's loaded, it moves in close, where the shotgun works best.
 

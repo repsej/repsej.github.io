@@ -128,9 +128,15 @@ The agents in my robot simulator use only the first two. The steering point sits
 
 I think we have focus points too. With my eyes closed I can place a point in the room and move it around, even through walls. With my eyes open I feel it being drawn to things, and my eyes follow it a moment later.
 
-## Worked Example: The Dead Again Player AI
+## Demonstrations
 
-In [Dead Again](/projects/project-dead-again/), the AI plays the game on its own. Several behaviors run at once: _explore_, _avoid zombies_, _get ammo_ and _get keys_.
+I have built two demos to test the method.
+
+### Dead Again
+
+The FFCAI player AI plays [Dead Again](/projects/project-dead-again/), a 2D zombie shooter, on its own. I built the player AI from scratch in my spare time over one month in 2023, including the FFCAI code itself. It was my first full implementation of FFCAI.
+
+Several behaviors run at once: _explore_, _avoid zombies_, _get ammo_ and _get keys_.
 
 1. When no zombies are near, _explore_ pulls the agent through the map.
 2. Zombies appear. _Avoid zombies_ places force fields on each one. The agent does not stop exploring. Its path bends away from the zombies, and it shoots back whenever there is something to shoot at.
@@ -139,14 +145,6 @@ In [Dead Again](/projects/project-dead-again/), the AI plays the game on its own
 5. With ammo picked up, the ammo pull weakens and exploring takes over again, with no transition logic.
 
 Adding a new behavior, such as _stay near cover_, means writing one new module that places fields on cover points. In principle, nothing else needs to change.
-
-## Demonstrations
-
-I have built two demos to test the method.
-
-### Dead Again
-
-The FFCAI player AI playing [Dead Again](/projects/project-dead-again/), a 2D zombie shooter, on its own. I built the player AI from scratch in my spare time over one month in 2023, including the FFCAI code itself. It was my first full implementation of FFCAI.
 
 In the clip at the top, it first explores up the level to find the ammo, then starts shooting and collecting. While it reloads the shotgun, it backs away from the zombies. Once it's loaded, it moves in close, where the shotgun works best.
 

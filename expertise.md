@@ -26,7 +26,7 @@ I've always preferred building a prototype to endless discussion.
 
 ---
 
-At NDS Denmark I became a big fan of GameMaker (the old 8.1 version), and started making a lot of prototypes with it. I used it both for:
+At NDS Denmark I became a big fan of GameMaker 8, and started making a lot of prototypes with it. I used it both for:
 
 - Prototyping games for clients before starting the real development process.
 - Trying out one-button games and other unusual designs.

@@ -5,7 +5,7 @@ order: 1
 featured: true
 role: "Sole programmer"
 studio: "Red Zebra Games"
-year: "2012"
+year: "2011 to 2012"
 platforms: "iPhone/iPad"
 technology: "Unity and C#"
 screenshots:
@@ -40,7 +40,7 @@ Besides the programming, I contributed gameplay ideas and was mainly responsible
 
 ## Results
 
-We shipped a great game that got very positive reviews from some of the biggest mobile games sites at the time: a Pocket Gamer Silver Award, a feature on TouchArcade, and an App Store rating of 4.5 / 5.
+We shipped a great game that got very positive reviews from some of the biggest mobile games sites at the time: a Pocket Gamer Silver Award, a feature on TouchArcade, and an App Store rating of 4.5/5.
 
 ### Videos
 

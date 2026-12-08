@@ -1,5 +1,5 @@
 ---
-employer: "NDS Denmark"
+employer: "NDS Denmark (formerly Visionik)"
 order: 10
 period: "2002 to 2011 (company closed)"
 job_title: "Software Architect"

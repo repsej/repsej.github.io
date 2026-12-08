@@ -6,7 +6,7 @@ role: "Initiator and prototyper"
 studio: "NDS Denmark"
 year: "2009 to 2011"
 platforms: "OpenTV"
-technology: "GameMaker 8.1, C"
+technology: "GameMaker 8, C"
 ---
 
 ## Background
@@ -37,7 +37,7 @@ We still had contracts, but they no longer contained a written description of th
 
 ## How It Worked
 
-- We built a prototype of the game in just a few days using GameMaker 8.1.
+- We built a prototype of the game in just a few days using GameMaker 8.
 - The customer played it and gave feedback.
 - We iterated on the prototype until we were both happy with it.
 - Then we implemented the game in OpenTV. This final implementation normally took around three months.

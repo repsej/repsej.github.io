@@ -44,7 +44,7 @@ awards:
 
 ## Background
 
-I started my games career at NDS Denmark (Visionik), where I worked for a decade making casual games for the OpenTV platform in C. I was one of the lead programmers (Software Architect) and also ran a small infrastructure department. One of my most important projects there was [WOK](/projects/project-wok/), a tool that cut our feedback loop from minutes to seconds.
+I started my games career at Visionik (later NDS Denmark), where I worked for a decade making casual games for the OpenTV platform in C. I was one of the lead programmers (Software Architect) and also led a small infrastructure team. One of my most important projects there was [WOK](/projects/project-wok/), a tool that cut our feedback loop from minutes to seconds.
 
 After NDS Denmark closed, I joined forces with three colleagues to form Red Zebra Games, where we made [Raid Leader](/projects/project-raidleader/).
 

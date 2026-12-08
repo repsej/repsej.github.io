@@ -23,9 +23,9 @@ proof:
     items:
       - WHAT THE GOLF? (IGN Mobile Game of the Year 2019)
       - Minion Masters (Steam)
-      - GoldDigger (3.5M monthly users)
+      - GoldDigger (3.5M monthly active users)
   - "**Worked at Unity:** Editor developer. C#, C++, huge codebase."
-  - "**Js13kGames:** Two top-5 finishes (2024, 2025)."
+  - "**Js13kGames:** Two top-5 finishes (2024, 2025), plus 2nd in the mobile category (2024)."
   - "**Side project:** [FFCAI](/projects/project-ffcai/), a force-field method for blending movement behaviors."
   - "**Remote:** Working remotely since 2012, every role remote since 2019."
 credits:
@@ -51,7 +51,7 @@ credits:
     url: /projects/project-raidleader/
     text: "Pocket Gamer Silver Award, featured by TouchArcade, 4.5/5 on the App Store."
   - title: WOK
-    studio: NDS
+    studio: NDS Denmark
     year: 2007
     url: /projects/project-wok/
     text: "Native PC runtime for OpenTV games. Cut the feedback loop from minutes to seconds."
@@ -61,7 +61,7 @@ testimonials:
     role: CTO, BetaDwarf
   - quote: "Highly competent, disciplined and structured in his work, while also bringing a ton of creativity."
     name: Peter Holm
-    role: FRVR Studio Spelunca
+    role: Head of Studio, FRVR Studio Spelunca
   - quote: "He delivers what's expected and proposes sound alternatives when he spots room for improvement."
     name: Adrian Goudard
     role: Lead Programmer, BetaDwarf
@@ -86,7 +86,7 @@ outside_code: painting, guitar, electronic music, table tennis.
 Games in 13 kB of JavaScript, made in a month.
 
 - [Black Cat Squadron](https://onelifeleft.itch.io/black-cat-squadron-directors-cut): 5th of 176 (2025)
-- [The Way of the Dodo](https://onelifeleft.itch.io/the-way-of-the-dodo): 5th of 188 (2024)
+- [The Way of the Dodo](https://onelifeleft.itch.io/the-way-of-the-dodo): 5th of 188, 2nd in mobile (2024)
 - [Dead Again](/projects/project-dead-again/), with Jonas Olmstead: 12th of 167, 5th in mobile (2022). Later reworked into a successful game on Poki.
 
 ## Side Project: FFCAI

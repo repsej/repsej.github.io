@@ -15,6 +15,10 @@ clips:
     caption: "The selected robot (blue) crosses the room. Only robots inside its sensor range, the circle, get force fields: the red glows that repel it, forming a wedge in front of each robot coming closer. The small dot ahead of it is its steering point."
 ---
 
+A personal side project. The idea came to me in 2012, on a night walk in the rain, when a dead rat bent my path without me deciding anything. It turned out to be a lost mitten. In 2023 the idea came together as the player AI in Dead Again.
+
+{% include clips.html clips=page.dead_again_clips %}
+
 ## The Problem
 
 An agent worth watching wants several things at once: follow its patrol, avoid enemies, find food. Behavior trees and utility AI are good at deciding what to do, but they pick one thing at a time. Blending several wants into one movement is usually left to steering underneath, and when behaviors are blended badly, they fight each other and the agent jitters or freezes.
@@ -30,8 +34,6 @@ FFCAI is my take on that movement layer. It can sit under a behavior tree or uti
 
 No rule says "get ammo, but avoid the zombies on the way." The compromise comes out of the sum of the fields.
 
-{% include clips.html clips=page.clips %}
-
 ## Why Fields
 
 - **Natural, layered behavior** without a web of transitions.
@@ -42,11 +44,9 @@ No rule says "get ammo, but avoid the zombies on the way." The compromise comes 
 
 ## Demo 1: [Dead Again](/projects/project-dead-again/)
 
-A 2D zombie shooter where the AI clears a level on Hard difficulty on its own. A colleague who watched it said it "just looks like a pro player". The game was made with Jonas Olmstead and started as our Js13kGames 2022 entry. The AI player is all mine.
+A 2D zombie shooter where the AI clears a level on Hard difficulty on its own. A colleague who watched it said it "just looks like a pro player". The game was made with Jonas Olmstead and started as our Js13kGames 2022 entry. The AI player is all mine, built in one month of spare time in 2023.
 
-Watch what it does: it first explores up the level to find the ammo, then starts shooting and collecting. While it reloads the shotgun, it backs away from the zombies. Once it's loaded, it moves in close, where the shotgun works best.
-
-{% include clips.html clips=page.dead_again_clips %}
+In the clip at the top, it first explores up the level to find the ammo, then starts shooting and collecting. While it reloads the shotgun, it backs away from the zombies. Once it's loaded, it moves in close, where the shotgun works best.
 
 {% include video.html id="p1xg_6snZZw" title="Dead Again: the AI playing." %}
 
@@ -56,10 +56,12 @@ Watch what it does: it first explores up the level to find the ammo, then starts
 
 Several robots drive back and forth across a room in Unity, avoiding each other using only simple fields computed by each robot. Click a robot to see its current fields and steering point. You can drag robots and obstacles around, pause, change the speed and tweak almost any setting while it runs.
 
+{% include clips.html clips=page.clips %}
+
 [Run it in the browser](https://onelifeleft.itch.io/ffcai) on itch.io (desktop only).
 
 ## Read More
 
-[The full write-up](/ffcai/): where the idea came from, how the Dead Again AI works step by step, known challenges, related ideas and next steps.
+[The full write-up](/ffcai/): the dead rat story, how the Dead Again AI works step by step, how it gets unstuck, related ideas, next steps and open questions.
 
 I'd enjoy developing FFCAI further, in a game or at a studio.

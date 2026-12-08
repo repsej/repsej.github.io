@@ -45,21 +45,17 @@ The result is combined behavior that looks natural and adapts to a changing worl
 
 ## Origin: The Dead Rat
 
-I have always disliked how mechanical state machines make game characters look. At university I studied computer science, AI and robotics, with a minor in biology, and ever since my thesis in evolutionary robotics I've wanted AI that behaves more like living creatures.
-
 The key idea came on a night walk in the rain, in 2012.
 
 I had spent the whole day trying to blend behaviors in the AI of the RTS I was working on, without success.
 
-On the walk I saw a dead rat in the middle of the pavement, about ten meters ahead. It was disgusting, so I walked in a wide arc around it. I could feel it pushing me away from it.
+On the walk I was surprised to see a dead rat in the middle of the pavement, about ten meters ahead. It was very disgusting, so I walked in a wide arc around it. I could feel it pushing me away from it.
 
-As I passed it, I looked back and saw that it was not a rat at all. It was a child's lost mitten.
+When I had passed it, I took one last look back and saw ... that it was not a dead rat at all. It was just a child's lost mitten I had misjudged in the dark and rain.
 
-The next day it struck me: a mitten does not push people away (and neither do dead rats). But my brain had placed a strong repelling field on the object because it thought it was something very unpleasant. My walking was still guided by my goal of getting home, but that field bent my path around the object without any conscious decision.
+The next day it struck me: dropped mittens do not push people away (and neither do dead rats). But my brain had placed a strong repelling force field on the object because it thought it was something very unpleasant. My walking was still guided by my goal of getting home, but that field bent my path around the object without any conscious decision.
 
 That was the insight. Force fields can be the common language that lets very different motives blend into one smooth movement.
-
-I suspect this is partly how animals navigate. It may help explain how a bird, with its small brain, can fly through a complex 3D world. Studies of people walking around obstacles have found something similar: a simple model where the goal attracts and obstacles repel reproduces their paths well. And it even shows in our language: we call people, places and ideas _attractive_ or _repulsive_.
 
 I tried the idea in that RTS, and the first experiments were promising. But it only really came together in 2023, when I built the player AI for Dead Again.
 
@@ -210,7 +206,7 @@ Few of these parts are new on their own. What FFCAI adds is the combination, bui
 
 Most field methods describe the environment as it is: obstacles repel because they are obstacles, and goals attract because they are goals. My starting point was different. The dead rat was a field in my own head: private, driven by a motive, and simply wrong.
 
-So in FFCAI the force fields describe the agent's mind, not the world. They are private, built from what the agent believes, and shaped by its moods. In that sense FFCAI is closer to Lewin's psychology, and to how people actually walk, than to the engineering origins of potential fields.
+So in FFCAI the force fields describe the agent's mind, not the world. They are private, built from what the agent believes, and shaped by its moods. In that sense FFCAI is closer to Lewin's psychology than to the engineering origins of potential fields.
 
 ### Force Fields, Not Vectors
 
@@ -281,4 +277,6 @@ What sets it apart from earlier field and steering methods is the combination: f
 
 It drives the player AI in Dead Again, which can clear a level on Hard difficulty on its own, and the robots in my Unity simulator.
 
-The main open questions are how to fit discrete decisions in, how to keep many behaviors from fighting over the agent, how hormones should work, and whether FFCAI as a whole can handle the noise of the real world.
+The main open questions are how to fit discrete decisions in, how to keep many behaviors from fighting over the agent, how hormones should work, and whether FFCAI as a whole can handle the noise of the real world, on robots.
+
+I suspect something like this is, at least partly, how we and other animals navigate. It may help explain how a bird, with its small brain, can fly through a complex 3D world. And it even shows in our language: we call people, places and ideas _attractive_ or _repulsive_.

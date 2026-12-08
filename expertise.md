@@ -51,10 +51,6 @@ I also made and maintained many other tools and libraries for our OpenTV develop
 
 I maintained and developed the Unity Editor at Unity Technologies, and worked on internal libraries and tools at FRVR.
 
-## Side Project: FFCAI
-
-[FFCAI](/projects/project-ffcai/) (Force Field Control AI) is my own take on force-field steering: each behavior places attracting and repelling force fields, and the agent moves by their sum. It draws on my university studies: computer science, AI and robotics, with a minor in biology.
-
 ## Languages
 
 {% assign about = site.pages | where: "url", "/about/" | first %}{% include entries.html entries=about.languages %}

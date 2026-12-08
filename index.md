@@ -4,7 +4,7 @@ headline: Jesper Rasmussen
 role: Senior Game Programmer
 lede: Gameplay and game programming since 2002. Unity, C#, C/C++, JavaScript.
 # Homepage only, under the lede.
-intro: "Worked at Unity (on the Editor). MSc in Computer Science. Working remotely since 2012, based in Copenhagen."
+intro: "Worked at Unity (on the Editor). MSc in Computer Science. First remote role in 2012, fully remote since 2019. Based in Copenhagen."
 portrait: /assets/images/about/meVacation-small.jpg
 description: "Jesper Rasmussen, Senior Game Programmer since 2002: gameplay, Unity, tools and optimization. Shipped on WHAT THE GOLF?, Minion Masters and GoldDigger."
 actions:
@@ -27,12 +27,12 @@ proof:
   - "**Worked at Unity:** Editor developer. C#, C++, huge codebase."
   - "**Js13kGames:** Two top-5 finishes (2024, 2025), plus 2nd in the mobile category (2024)."
   - "**Side project:** [FFCAI](/projects/project-ffcai/), a force-field method for blending movement behaviors."
-  - "**Remote:** Working remotely since 2012, every role remote since 2019."
+  - "**Remote:** First remote role in 2012, fully remote since 2019."
 credits:
   - title: Minion Masters
     studio: BetaDwarf
     year: 2023-24
-    text: "Helped finish the rebuild of the Steam hit, a very large Unity project: UI, optimization of core systems, some backend."
+    text: "Helped finish the rebuild of the Steam hit, a very large Unity project: game logic, UI, optimization of core systems, some backend."
   - title: GoldDigger
     studio: FRVR Studio Spelunca
     year: 2022-23
@@ -40,7 +40,7 @@ credits:
   - title: WHAT THE GOLF?
     studio: Triband
     year: 2019
-    text: "Release push: optimization, load times, physics, leaderboards, bug fixing."
+    text: "Release push: optimization, load times, physics, leaderboards, some gameplay, bug fixing."
   - title: Unity Editor
     studio: Unity Technologies
     year: 2016-17
@@ -67,7 +67,7 @@ testimonials:
     role: Lead Programmer, BetaDwarf
 # Also used on the CV (/cv/).
 location: Based in Copenhagen (CET).
-remote: Working remotely since 2012, every role remote since 2019.
+remote: First remote role in 2012, fully remote since 2019.
 outside_code: painting, guitar, electronic music, table tennis.
 ---
 
@@ -88,10 +88,6 @@ Games in 13 kB of JavaScript, made in a month.
 - [Black Cat Squadron](https://onelifeleft.itch.io/black-cat-squadron-directors-cut): 5th of 176 (2025)
 - [The Way of the Dodo](https://onelifeleft.itch.io/the-way-of-the-dodo): 5th of 188, 2nd in mobile (2024)
 - [Dead Again](/projects/project-dead-again/), with Jonas Olmstead: 12th of 167, 5th in mobile (2022). Later reworked into a successful game on Poki.
-
-## Side Project: FFCAI
-
-An idea I've had since 2012: blending an agent's behaviors by letting each one place attracting and repelling force fields. Dead Again gave me the perfect game to try it out. [Read more](/projects/project-ffcai/)
 
 ## Contact
 

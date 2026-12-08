@@ -7,13 +7,18 @@ studio: "Own project, with Jonas Olmstead"
 year: "2022"
 platforms: "Web (desktop and mobile)"
 technology: "JavaScript, LittleJS"
+screenshots:
+  - file: /assets/images/projects/DeadAgain/deadagain1.png
+    alt: Dead Again in its one-finger mobile control mode, with the player in a dark graveyard level and a minimap in the corner
+  - file: /assets/images/projects/DeadAgain/deadagain2.png
+    alt: Close-up in the one-finger mobile control mode, as the player shoots a zombie
 ---
 
 ## Overview
 
 Dead Again is a 2D zombie shooter I made together with my friend and ex-colleague Jonas Olmstead.
 
-It's a simple but deep game.
+It's a simple but deep game. On mobile it can be played with one finger.
 
 [Play it](https://www.crazygames.com/game/dead-again-dtq) on CrazyGames.
 

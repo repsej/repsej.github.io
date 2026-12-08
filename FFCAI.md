@@ -41,7 +41,7 @@ It's a personal side project. Ever since university I've wanted game AI that loo
 
 The core idea is simple. An agent's behaviors do not decide where to go. Instead, each one places attracting and repelling force fields in the world, and those fields affect only that agent. The agent is pushed and pulled by the sum of all its fields, and that sum is its movement.
 
-The result is combined behavior that looks natural and adapts to a changing world. In my demos it is also cheap to run and easy to build: each behavior can be developed and tested on its own, and can be written in whatever way suits it best.
+In my two demos, the result is combined behavior that looks natural and adapts to a changing world. It was also cheap to run and easy to build: each behavior can be developed and tested on its own, and can be written in whatever way suits it best.
 
 {% include clips.html clips=page.dead_again_clips %}
 
@@ -69,7 +69,7 @@ The common approaches in game AI mostly choose rather than blend:
 
 - **State machines and behavior trees** pick one active behavior at a time. The agent patrols _or_ flees _or_ eats. Transitions tend to be abrupt, and every new behavior adds more transitions to manage.
 - **Utility AI** scores the options and picks the best one. It is better at weighing needs, but the output is still a single choice.
-- **Steering behaviors** do blend, by adding up desired velocities. They work well for local movement, but are usually limited to a fixed set of hand-written forces.
+- **Steering behaviors** do blend, by adding up desired velocities. They work well for local movement, but each behavior returns a single vector for where the agent is right now, and weighted vectors can cancel each other out.
 
 Chosen one at a time, behaviors look mechanical. Blended badly, they fight each other and the agent jitters or freezes. In practice, games often pair a behavior tree or utility AI, which decides what to do, with steering underneath for the movement. FFCAI is aimed at that movement layer, not at replacing the part that decides what to do.
 
@@ -164,15 +164,20 @@ Click a robot to see its current fields and steering point. You can also play wi
 
 [Run it in the browser](https://onelifeleft.itch.io/ffcai) on itch.io (desktop only).
 
-## Strengths
+## Strengths So Far
+
+What I have seen in my two demos:
 
 - **Natural, layered behavior.** Many motives act at once and blend smoothly, which gives rich behavior in a dynamic world without a large web of transitions.
-- **Cheap per agent.** Each agent only sums its own fields, which costs little, so the blending itself runs comfortably in real time.
+- **Cheap per agent.** Each agent only sums its own fields, which costs little. In both demos the blending runs comfortably in real time.
 - **Modular.** Each behavior can be developed and tested on its own. This is one of the most practical benefits: a new behavior does not need to know about the others.
 - **Fast to tune.** During development, behaviors can be switched on and off while the agent runs. The agent just feels a different set of fields, and you see its behavior change immediately. This helps a lot when understanding and tuning an agent.
-- **Open to any implementation.** Because the only interface is "place force fields", a behavior can be hand-written code, a state machine, a trained neural network or anything else.
-- **Not tied to 2D.** The math is the same in 3D, although both my demos move on a flat plane.
-- **Readable.** The force fields can be drawn on screen, so a designer can see why an agent moves the way it does. In my simulator you can click a robot to see its current fields.
+- **Readable.** The force fields can be drawn on screen, so you can see why an agent moves the way it does. In my simulator you can click a robot to see its current fields.
+
+What I expect, but have not tested:
+
+- **Open to any implementation.** Because the only interface is "place force fields", a behavior could be hand-written code, a state machine, a trained neural network or anything else.
+- **Not tied to 2D.** The math is the same in 3D, but both my demos move on a flat plane.
 
 ## Getting Stuck
 
@@ -185,9 +190,17 @@ FFCAI deals with this in two ways:
 
 ## Related Ideas
 
-As far as I remember, I had never heard of field-based steering when I had the "dead rat" moment. I knew Boids, but only as summing steering vectors from nearby flockmates, not as force fields. The idea came from the rat, not from other work. Only in 2026 did I find out that FFCAI belongs to a family of older field-based ideas: potential fields in robotics and, in games, context steering and influence maps.
+As far as I remember, I had never heard of field-based steering when I had the "dead rat" moment. I knew Boids, but only as summing steering vectors from nearby flockmates, not as force fields. The idea came from the rat, not from other work. And since I have not worked in game AI, the newer techniques had passed me by too.
 
-Few of these parts are new on their own. What FFCAI adds is the combination, built around force fields as the only interface between behaviors. The aim is to turn a method known mainly for obstacle avoidance into a more general way of building and blending behavior, especially in games.
+While writing this article, I learned that FFCAI belongs to a family of related ideas:
+
+- **Potential fields** in robotics, where obstacles repel the robot and goals attract it.
+- **Motor schemas**, from Ronald Arkin's robotics work in the late 1980s. Separate behaviors each produce a pull, the pulls are added up, and internal values can change how strongly each behavior pulls. That is close to FFCAI's behaviors and hormones.
+- **Potential fields in RTS bots**, used for example to keep units at the edge of their weapon range, much like the zombie example above.
+- **Steering behaviors** (Craig Reynolds) and **look-ahead points** in path following, which are close relatives of focus points.
+- **Context steering** and **influence maps** in games, which tackle the same problem of blending many wishes.
+
+Few of these parts are new on their own. What I have explored is the combination, with force fields as the only interface between behaviors, and I want to see how far it can go as a general way of building movement behavior in games.
 
 ### Force Fields in the Mind, Not in the World
 
@@ -251,7 +264,7 @@ The hormones probably need rules of their own too, such as danger overruling hun
 
 Longer term, I believe FFCAI could also be useful for robots, drones and the like. But the real world is harder than a game.
 
-The common view in robotics is that field methods are elegant but impractical. When I shared FFCAI with a robotics researcher, two concerns came up: getting stuck, and knowing where things are.
+A common criticism of field methods in robotics is that they are elegant but impractical. When I shared FFCAI with a robotics researcher, two concerns came up: getting stuck, and knowing where things are.
 
 Getting stuck is covered above, and I later found out that move-on fields are a known trick in robotics too. Knowing where things are is the harder one. In a game it is easy, because the simulation knows everything. A real robot has to rely on noisy sensors.
 
@@ -263,7 +276,7 @@ None of this is tested on physical robots or drones yet. The next step would be 
 
 FFCAI blends many behaviors into one movement by letting each behavior place force fields instead of choosing actions. Because behaviors only share fields, each can be built and tested on its own, and the agent's movement comes from their sum.
 
-What sets it apart from earlier field and steering methods is the combination: force fields that are private to each agent and last over time, focus points that let the agent look ahead, and hormones that shift its priorities smoothly. In my demos, they give movement that looks natural and is cheap to run.
+What I find interesting is the combination: force fields that are private to each agent and last over time, focus points that let the agent look ahead, and hormones that shift its priorities smoothly. In my demos, they give movement that looks natural and is cheap to run.
 
 It drives the Dead Again bot, which can clear a level on Hard difficulty on its own, and the robots in my Unity simulator.
 

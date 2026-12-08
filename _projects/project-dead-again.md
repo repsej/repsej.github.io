@@ -21,7 +21,7 @@ Later I used it as the testbed for [FFCAI](/projects/project-ffcai/), a side pro
 
 ## History
 
-- **Js13kGames 2022:** It started as our first ever entry for Js13kGames, a competition for games in 13 kB of JavaScript. It finished 12th overall of 167 entries, and 5th in the mobile category.
+- **Js13kGames 2022:** It started as our first-ever entry for Js13kGames, a competition for games in 13 kB of JavaScript. It finished 12th overall of 167 entries and 5th in the mobile category.
 - **Poki:** We reworked and improved it a lot, and it became a successful game on Poki (2M plays).
 - **Today:** You can play it on CrazyGames.
 

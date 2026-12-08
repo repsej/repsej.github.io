@@ -44,7 +44,7 @@ credits:
   - title: Unity Editor
     studio: Unity Technologies
     year: 2016-17
-    text: "Maintained and developed the Unity Editor. A huge codebase in C# and C++."
+    text: "Maintained and developed the Unity Editor: a huge codebase in C# and C++."
   - title: Raid Leader
     studio: Red Zebra Games
     year: 2011-12

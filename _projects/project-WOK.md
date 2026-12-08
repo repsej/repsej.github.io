@@ -1,5 +1,5 @@
 ---
-title: "WOK - The Wide OpenTV Kit"
+title: "WOK: The Wide OpenTV Kit"
 description: "A native PC runtime for OpenTV development."
 order: 4
 featured: true
@@ -7,7 +7,7 @@ role: "Creator and programmer"
 studio: "NDS Denmark"
 year: "2007"
 platforms: "OpenTV & PC"
-technology: "C++, C, Cygwin, SDL, GNU Tools"
+technology: "C++, C, Cygwin, SDL, GNU tools"
 screenshots:
   - file: /assets/images/wok-build-paths.png
     alt: The two build pipelines
@@ -19,7 +19,7 @@ screenshots:
 
 Developing games for the OpenTV platform at NDS Denmark was a rather tedious affair.
 
-We had old Unix build servers that compiled our games into OpenTV byte code and broadcast them onto our internal TV network (with MPEG magic). Each developer had an OpenTV developer box (and a TV) on their desk to see whether a change worked.
+We had old Unix build servers that compiled our games into OpenTV bytecode and broadcast them onto our internal TV network (with MPEG magic). Each developer had an OpenTV developer box (and a TV) on their desk to see whether a change worked.
 
 The whole process took approximately 10 minutes from making a change in the source code to seeing the result on screen.
 

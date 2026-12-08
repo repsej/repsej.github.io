@@ -6,7 +6,7 @@ featured: true
 role: "Unity Game Developer"
 studio: "TurnHero"
 year: "2020 to 2021"
-platforms: "Desktop and Mobile"
+platforms: "Desktop and mobile"
 technology: "Unity and C#"
 screenshots:
   - file: /assets/images/projects/TurnHero/Screen - example background 1.png
@@ -47,6 +47,6 @@ This separation allowed new games to be implemented independently of the Unity c
 
 ## Results
 
-We built a working vertical slice, with some fun playable board games.
+We built a working vertical slice with some fun, playable board games.
 
 [More info](https://github.com/TurnHero/th-collaboration/blob/main/TurnHero/About.md)

@@ -17,21 +17,21 @@ Each game was described in detail in the contract before development started.
 
 ## The Problem
 
-These written descriptions tended, especially towards the end of a project, to trigger nitpicking and arguments with customers.
+These written descriptions tended, especially toward the end of a project, to trigger nitpicking and arguments with customers.
 
 Somehow, the wording became more important than the games themselves.
 
-> *Customer: "The description says there should be 5 extra weapons"*
+> *Customer: "The description says there should be 5 extra weapons."*
 >
 > *Us: "The game works great with 4. We can make the whole game better by spending our time in other areas."*
 >
 > *Customer: "We want our promised extra weapons!"*
 >
-> *Us: "Yes yes."*
+> *Us: "Yes, yes."*
 
 ## The Idea
 
-I took the initiative to move the company away from written game descriptions and towards prototypes instead.
+I took the initiative to move the company away from written game descriptions and toward prototypes instead.
 
 We still had contracts, but they no longer contained a written description of the game. The prototype took its place.
 

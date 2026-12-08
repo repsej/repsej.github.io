@@ -26,7 +26,7 @@ FFCAI is my take on that movement layer. It can sit under a behavior tree or uti
 - **Behaviors place force fields.** A behavior never outputs a direction or an action. It places attracting and repelling fields in the world, and they affect only its own agent.
 - **Each force field has a position, a strength, a falloff and a lifetime.** Fields fade out unless renewed. The agent is moved by the sum of all its fields.
 - **Hormones affect the behaviors.** Internal values such as hunger and fear change them, for example by scaling their fields, so priorities shift smoothly with no hard switches.
-- **Focus points add foresight.** Fields act on a few points, each with its own job. The body follows a steering point that reacts to fields further ahead, so the agent curves around obstacles early instead of reacting at the last moment.
+- **Focus points add foresight.** Fields act on a few points, each with its own job. The body follows a steering point that reacts to fields farther ahead, so the agent curves around obstacles early instead of reacting at the last moment.
 
 No rule says "get ammo, but avoid the zombies on the way." The compromise comes out of the sum of the fields.
 

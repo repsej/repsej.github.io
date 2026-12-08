@@ -24,19 +24,14 @@ I also make small games and prototypes in my spare time.
 
 I've always preferred building a prototype to endless discussion.
 
----
-
-At NDS Denmark I became a big fan of GameMaker 8, and started making a lot of prototypes with it. I used it both for:
+At NDS Denmark I became a big fan of GameMaker 8 and started making a lot of prototypes with it. I used it for:
 
 - Prototyping games for clients before starting the real development process.
 - Trying out one-button games and other unusual designs.
 
 I also replaced written specs with [playable prototypes](/projects/project-prototypes/) for agreeing on games with clients.
 
----
-
 These days I use AI-assisted development for prototyping.
-
 
 ## Optimization: Algorithms and Low-Level Programming
 
@@ -47,7 +42,6 @@ Examples:
 - Minion Masters (BetaDwarf): Optimized core systems, focusing on garbage collection, memory usage and allocations.
 - WHAT THE GOLF? (Triband): Optimization and load times for the release.
 - NDS Denmark: Casual games in C, within the tight hardware limits of OpenTV boxes.
-
 
 ## Tools and Workflows
 

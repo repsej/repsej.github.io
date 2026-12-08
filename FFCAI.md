@@ -35,7 +35,7 @@ PDF of {{ site.url | remove: "https://" }}/ffcai/, made {{ site.time | date: "%-
 
 FFCAI (Force Field Control AI) is a method for blending many behaviors into one coherent movement, in real time, for game characters and, eventually, robots. It's a personal side project: an idea I've had since 2012 and thought about for years, first built as the player AI in Dead Again.
 
-The core idea is simple. Each behavior an agent has does not decide where to go. Instead, it places attracting and repelling force fields in the world, and those fields affect only that agent. The agent is pushed and pulled by the sum of all its fields, and that sum is its movement.
+The core idea is simple. An agent's behaviors do not decide where to go. Instead, each one places attracting and repelling force fields in the world, and those fields affect only that agent. The agent is pushed and pulled by the sum of all its fields, and that sum is its movement.
 
 The result is combined behavior that looks natural and adapts to a changing world. In my experience it is also robust, cheap to run and easy to build: each behavior can be developed and tested on its own, and can be written in whatever way suits it best.
 
@@ -114,14 +114,14 @@ Internal "hormones" affect the behaviors, for example by scaling the strength of
 
 This gives the agent moods and priorities that shift smoothly over time, with no hard switches between behaviors.
 
-### Focus Points Stop the Agent Being Short-Sighted
+### Focus Points Keep the Agent from Being Short-Sighted
 
 Early on I found that force fields acting only on the agent's body are not enough. The agent becomes short-sighted, like someone feeling their way in the dark. It reacts to what is right next to it but does not plan ahead.
 
 My solution is **focus points**: points that are moved by force fields, each with its own job. The Dead Again player AI uses three:
 
 - **Body point.** Sits on the agent's body and feels the push and pull of nearby fields.
-- **Steering point.** The agent always moves toward it, because the steering point pulls the body point along. It is affected by fields at a greater distance, and by other fields than the body point, so the agent turns before it reaches an obstacle.
+- **Steering point.** The agent always moves toward it, because the steering point pulls the body point along. It is affected by fields at a greater distance, and by different fields from the body point, so the agent turns before it reaches an obstacle.
 - **Aiming point.** Where the agent aims its weapon. The agent shoots whenever there is something to shoot at. This point is lighter, so it moves quickly, and it is attracted to nearby zombies, for example.
 
 Each focus point has its own force space. A behavior places its fields for a specific point, so the steering point can be pulled toward a distant key while the aiming point is pulled toward the nearest zombie.
@@ -178,7 +178,7 @@ This is the area that needs the most further work before FFCAI is used on physic
 
 ## Related Work and What Is New
 
-As far as I remember, I had never heard or read of field-based steering when I had the "dead rat" moment. I knew Boids, but only as summing steering vectors from nearby flockmates, not as force fields. I only found out in 2026 that FFCAI can be seen to belong to a family of ideas with a long history:
+As far as I remember, I had never heard of or read about field-based steering when I had the "dead rat" moment. I knew Boids, but only as summing steering vectors from nearby flockmates, not as force fields. I only found out in 2026 that FFCAI can be seen to belong to a family of ideas with a long history:
 
 - **Artificial potential fields** (Oussama Khatib, 1986) introduced attracting goals and repelling obstacles for robot arms and mobile robots.
 - **Motor schemas** (Ronald Arkin, late 1980s) let several behaviors each produce a force vector, and the vectors were added together to steer a robot. Arkin later (1992) added hormone-like signals, modeled on the endocrine system, that change a robot's behavior based on its internal state, such as low fuel. That is close to FFCAI's hormones.
@@ -187,7 +187,7 @@ As far as I remember, I had never heard or read of field-based steering when I h
 - **Influence maps** are a long-standing game AI technique that spreads values such as danger or control across a grid over the map, which units then read to choose where to go. They are usually shared by a whole side, while FFCAI's fields are private to one agent.
 - **The social force model** (Dirk Helbing and Péter Molnár, 1995) simulates pedestrians and crowds as if moved by attracting and repelling social forces from goals, walls and other people.
 - **Braitenberg vehicles** (Valentino Braitenberg, 1984) showed how simple wiring between sensors and motors can look like fear, aggression or love.
-- **Field theory in psychology** (Kurt Lewin, 1930s) described behavior as the result of forces in a person's "life space", where goals and things have a positive or negative valence. They are, quite literally, attractive or repulsive.
+- **Field theory in psychology** (Kurt Lewin, 1930s) described behavior as the result of forces in a person's "life space", where goals and things have a positive or negative valence. Such things are, quite literally, attractive or repulsive.
 - **Human steering** (Brett Fajen and William Warren, 2003) studied people walking to a goal around obstacles. A simple model, in which the goal attracts the walker's heading and obstacles repel it, reproduces their paths well, which suggests that people may not need to plan the route in advance.
 
 In robotics, field methods were largely set aside in favor of other behavior-based approaches, mostly because of local minima and the need to know where objects are. They are now often taught as an elegant introduction to robot navigation rather than used in practice.
@@ -236,7 +236,7 @@ Watch what it does: it first explores up the level to find the ammo, then starts
 
 ### Robot Simulator (Unity)
 
-A more physically accurate simulation. Several robots drive back and forth across a room, each heading for a point on a side wall and getting a new random goal on the opposite wall when it arrives. They avoid each other using only simple force fields computed locally by each robot, and each robot only knows about the robots inside its sensor range. The avoidance behavior places a field on each robot it sees, bigger the faster the two are closing in. While they are closing in, it adds two smaller fields in front of the other robot, reaching further ahead the faster it moves. Together they form a wedge, so a robot gets well out of the way of one coming toward it, but can still drive right behind one passing by.
+A more physically accurate simulation. Several robots drive back and forth across a room, each heading for a point on a side wall and getting a new random goal on the opposite wall when it arrives. They avoid each other using only simple force fields computed locally by each robot, and each robot only knows about the robots inside its sensor range. The avoidance behavior places a field on each robot it sees, and the faster the two are closing in, the bigger the field. While they are closing in, it adds two smaller fields in front of the other robot, reaching farther ahead the faster it moves. Together they form a wedge, so a robot gets well out of the way of one coming toward it, but can still drive right behind one passing by.
 
 Click a robot to see its current fields and steering point. You can also play with it while it runs: drag robots around, add obstacles and move them, pause, step or change the speed, and change almost any setting, such as the number of robots, how far they see, how strong the fields are, and the physics of the robots and their steering points.
 

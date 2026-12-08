@@ -10,7 +10,7 @@ lede: "Using force fields to blend the behaviors of game characters."
 dead_again_clips:
   - file: /assets/clips/dead-again-ai-pet-cemetery.mp4
     poster: /assets/clips/dead-again-ai-pet-cemetery.jpg
-    caption: "The FFCAI player AI clearing the Pet Cemetery level in Dead Again on Hard difficulty."
+    caption: "The FFCAI bot clearing the Pet Cemetery level in Dead Again on Hard difficulty."
 clips:
   - file: /assets/clips/unity-robot-obstacle-avoidance.mp4
     poster: /assets/clips/unity-robot-obstacle-avoidance.jpg
@@ -35,7 +35,7 @@ PDF of {{ site.url | remove: "https://" }}/ffcai/, made {{ site.time | date: "%-
 
 FFCAI (Force Field Control AI) is a method for blending many behaviors into one coherent movement, in real time, for game characters.
 
-It's a personal side project. Ever since university I've wanted game AI that looks more like living creatures and less like a state machine. The idea came to me in 2012, I tried it in the RTS I was working on at the time, and in 2023 it all came together as the player AI in Dead Again.
+It's a personal side project. Ever since university I've wanted game AI that looks more like living creatures and less like a state machine. The idea came to me in 2012, I tried it in the RTS I was working on at the time, and in 2023 it all came together as a bot that plays Dead Again.
 
 The core idea is simple. An agent's behaviors do not decide where to go. Instead, each one places attracting and repelling force fields in the world, and those fields affect only that agent. The agent is pushed and pulled by the sum of all its fields, and that sum is its movement.
 
@@ -57,7 +57,7 @@ The next day it struck me: dropped mittens do not push people away (and neither 
 
 That was the insight. Force fields can be the common language that lets very different motives blend into one smooth movement.
 
-I tried the idea in that RTS, and the first experiments were promising. But it only really came together in 2023, when I built the player AI for Dead Again.
+I tried the idea in that RTS, and the first experiments were promising. But it only really came together in 2023, when I built a bot that plays Dead Again.
 
 ## The Problem: Blending Behaviors
 
@@ -79,7 +79,7 @@ Each behavior places fields, hormones affect the behaviors, and the summed force
 
 <figure class="figure">
 {% include ffcai-diagram.svg %}
-<figcaption>FFCAI in the Dead Again player AI.</figcaption>
+<figcaption>FFCAI in the Dead Again bot.</figcaption>
 </figure>
 
 ### Behaviors Place Force Fields
@@ -114,7 +114,7 @@ This gives the agent moods and priorities that shift smoothly over time, with no
 
 Early on I found that force fields acting only on the agent's body are not enough. The agent becomes short-sighted, like someone feeling their way in the dark. It reacts to what is right next to it but does not plan ahead.
 
-My solution is **focus points**: points that are moved by force fields, each with its own job. The Dead Again player AI uses three:
+My solution is **focus points**: points that are moved by force fields, each with its own job. The Dead Again bot uses three:
 
 - **Body point.** Sits on the agent's body and feels the push and pull of nearby fields.
 - **Steering point.** The agent always moves toward it, because the steering point pulls the body point along. It is affected by fields at a greater distance, and by different fields from the body point, so the agent turns before it reaches an obstacle.
@@ -134,7 +134,7 @@ I have built two demos to test the method.
 
 ### Dead Again
 
-The FFCAI player AI plays [Dead Again](/projects/project-dead-again/), a 2D zombie shooter, on its own. I built the player AI from scratch in my spare time over one month in 2023, including the FFCAI code itself. It was my first full implementation of FFCAI.
+The FFCAI bot plays [Dead Again](/projects/project-dead-again/), a 2D zombie shooter, on its own. I built the bot from scratch in my spare time over one month in 2023, including the FFCAI code itself. It was my first full implementation of FFCAI.
 
 Several behaviors run at once: _explore_, _avoid zombies_, _get ammo_ and _get keys_.
 
@@ -148,7 +148,7 @@ Adding a new behavior, such as _stay near cover_, means writing one new module t
 
 In the clip at the top, it first explores up the level to find the ammo, then starts shooting and collecting. While it reloads the shotgun, it backs away from the zombies. Once it's loaded, it moves in close, where the shotgun works best.
 
-{% include video.html id="p1xg_6snZZw" title="Dead Again: the FFCAI player AI playing." %}
+{% include video.html id="p1xg_6snZZw" title="Dead Again: the FFCAI bot playing." %}
 
 ### Robot Simulator (Unity)
 
@@ -179,7 +179,7 @@ Force fields have one well-known weakness. They can cancel each other out at cer
 FFCAI deals with this in two ways:
 
 - **The world moves on.** In a dynamic environment the force landscape keeps changing. Often the agent only needs to wait a moment before the balance shifts and it can move again.
-- **Move-on fields.** The agent can regularly drop short-lived repelling fields where it is standing, so it is gently pushed away from places it has stayed too long. The Dead Again player AI uses this to get out of dead ends.
+- **Move-on fields.** The agent can regularly drop short-lived repelling fields where it is standing, so it is gently pushed away from places it has stayed too long. The Dead Again bot uses this to get out of dead ends.
 
 ## Related Ideas
 
@@ -263,7 +263,7 @@ FFCAI blends many behaviors into one movement by letting each behavior place for
 
 What sets it apart from earlier field and steering methods is the combination: force fields that are private to each agent and last over time, focus points that let the agent look ahead, and hormones that shift its priorities smoothly. In my demos, they give movement that looks natural and is cheap to run.
 
-It drives the player AI in Dead Again, which can clear a level on Hard difficulty on its own, and the robots in my Unity simulator.
+It drives the Dead Again bot, which can clear a level on Hard difficulty on its own, and the robots in my Unity simulator.
 
 The main open questions are how to fit one-off decisions in, how to keep many behaviors from fighting over the agent and how hormones should work.
 

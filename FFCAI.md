@@ -186,7 +186,7 @@ Force fields can cancel each other out at certain spots, so the forces sum to ze
 FFCAI deals with this in two ways:
 
 - **The world moves on.** In a dynamic environment the force landscape keeps changing. Often the agent only needs to wait a moment before the balance shifts and it can move again.
-- **Move-on fields.** The agent can regularly drop short-lived repelling fields where it is standing, so it is gently pushed away from places it has stayed too long. The Dead Again player AI uses this to get out of dead ends. Adding repulsion where an agent has stalled is also a known way out of local minima in robotics.
+- **Move-on fields.** The agent can regularly drop short-lived repelling fields where it is standing, so it is gently pushed away from places it has stayed too long. The Dead Again player AI uses this to get out of dead ends. I later found out that adding repulsion where an agent has stalled is also a known way out of local minima in robotics.
 
 ### Knowing Where Things Are
 
@@ -198,7 +198,7 @@ This is the area that needs the most further work before FFCAI is used on physic
 
 ## Related Ideas
 
-As far as I remember, I had never heard of field-based steering when I had the "dead rat" moment. I knew Boids, but only as summing steering vectors from nearby flockmates, not as force fields. I only found out in 2026 that FFCAI belongs to a family of ideas with a long history: potential fields in robotics, Craig Reynolds' steering behaviors, and, in games, context steering and influence maps. Even psychology has it: in the 1930s Kurt Lewin described people as moved by goals and things that are, quite literally, attractive or repulsive.
+As far as I remember, I had never heard of field-based steering when I had the "dead rat" moment. I knew Boids, but only as summing steering vectors from nearby flockmates, not as force fields. The idea came from the rat, not from other work. Only in 2026 did I find out that FFCAI belongs to a family of older field-based ideas: potential fields in robotics and, in games, context steering and influence maps.
 
 Few of these parts are new on their own. What FFCAI adds is the combination, built around force fields as the only interface between behaviors. The aim is to turn a method known mainly for obstacle avoidance into a more general way of building and blending behavior, especially in games, where the main weaknesses of field methods matter least.
 
@@ -206,7 +206,7 @@ Few of these parts are new on their own. What FFCAI adds is the combination, bui
 
 Most field methods describe the environment as it is: obstacles repel because they are obstacles, and goals attract because they are goals. My starting point was different. The dead rat was a field in my own head: private, driven by a motive, and simply wrong.
 
-So in FFCAI the force fields describe the agent's mind, not the world. They are private, built from what the agent believes, and shaped by its moods. In that sense FFCAI is closer to Lewin's psychology than to the engineering origins of potential fields.
+So in FFCAI the force fields describe the agent's mind, not the world. They are private, built from what the agent believes, and shaped by its moods. In that sense FFCAI is closer to biology, as I felt it with the rat, than to potential fields.
 
 ### Force Fields, Not Vectors
 

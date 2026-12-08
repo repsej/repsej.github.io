@@ -5,8 +5,8 @@ nav_order: 5
 permalink: /ffcai/
 numbered: true
 paper: true
-description: "FFCAI (Force Field Control AI): using force fields to blend the behaviors of game characters, and one day robots. By Jesper Rasmussen."
-lede: "Using force fields to blend the behaviors of game characters, and one day robots."
+description: "FFCAI (Force Field Control AI): using force fields to blend the behaviors of game characters. By Jesper Rasmussen."
+lede: "Using force fields to blend the behaviors of game characters."
 dead_again_clips:
   - file: /assets/clips/dead-again-ai-pet-cemetery.mp4
     poster: /assets/clips/dead-again-ai-pet-cemetery.jpg
@@ -33,7 +33,7 @@ PDF of {{ site.url | remove: "https://" }}/ffcai/, made {{ site.time | date: "%-
 
 ## Overview
 
-FFCAI (Force Field Control AI) is a method for blending many behaviors into one coherent movement, in real time, for game characters and, eventually, robots.
+FFCAI (Force Field Control AI) is a method for blending many behaviors into one coherent movement, in real time, for game characters.
 
 It's a personal side project. Ever since university I've wanted game AI that looks more like living creatures and less like a state machine. The idea came to me in 2012, I tried it in the RTS I was working on at the time, and in 2023 it all came together as the player AI in Dead Again.
 
@@ -92,7 +92,7 @@ A behavior is a small module that draws on the agent's perceived world and place
 
 The fields are private. Another agent standing in the same spot feels nothing from them, because each agent sees the world through its own motives.
 
-Behaviors do not observe the world directly. Each behavior can access the agent's perceived world, and uses only the parts it cares about. That perceived world comes from the agent's perception and can be wrong or incomplete: an enemy may be hidden behind a wall, or a sensor may misread a shadow. To a behavior, a wrongly perceived danger is as real as a correct one, just as the "dead rat" on the pavement was to me.
+Behaviors do not observe the world directly. Each behavior can access the agent's perceived world, and uses only the parts it cares about. That perceived world comes from the agent's perception and can be wrong or incomplete: an enemy may be hidden behind a wall, or the agent may mistake a shadow for an enemy. To a behavior, a wrongly perceived danger is as real as a correct one, just as the "dead rat" on the pavement was to me.
 
 ### Each Force Field Has a Position, a Strength, a Falloff and a Lifetime
 
@@ -165,7 +165,6 @@ Click a robot to see its current fields and steering point. You can also play wi
 ## Strengths
 
 - **Natural, layered behavior.** Many motives act at once and blend smoothly, which gives rich behavior in a dynamic world without a large web of transitions.
-- **Robust, in principle.** Noisy input should average out instead of causing abrupt changes of plan. I have not yet tested this with real sensor noise.
 - **Cheap per agent.** Each agent only sums its own fields, which costs little, so the blending itself runs comfortably in real time.
 - **Modular.** Each behavior can be developed and tested on its own. This is one of the most practical benefits: a new behavior does not need to know about the others.
 - **Fast to tune.** During development, behaviors can be switched on and off while the agent runs. The agent just feels a different set of fields, and you see its behavior change immediately. This helps a lot when understanding and tuning an agent.
@@ -173,32 +172,20 @@ Click a robot to see its current fields and steering point. You can also play wi
 - **Not tied to 2D.** The math is the same in 3D, although both my demos move on a flat plane.
 - **Readable.** The force fields can be drawn on screen, so a designer can see why an agent moves the way it does. In my simulator you can click a robot to see its current fields.
 
-## Known Challenges and How FFCAI Handles Them
+## Getting Stuck
 
-Potential field methods have two well-known weaknesses in robotics. FFCAI has an answer to each.
-
-### Getting Stuck
-
-Force fields can cancel each other out at certain spots, so the forces sum to zero and the agent gets stuck (robotics calls these spots _local minima_). A classic case is a dead end, where the goal pulls the agent in and the walls hold it there.
+Force fields have one well-known weakness. They can cancel each other out at certain spots, so the forces sum to zero and the agent gets stuck (these spots are often called _local minima_). A classic case is a dead end, where the goal pulls the agent in and the walls hold it there.
 
 FFCAI deals with this in two ways:
 
 - **The world moves on.** In a dynamic environment the force landscape keeps changing. Often the agent only needs to wait a moment before the balance shifts and it can move again.
-- **Move-on fields.** The agent can regularly drop short-lived repelling fields where it is standing, so it is gently pushed away from places it has stayed too long. The Dead Again player AI uses this to get out of dead ends. I later found out that adding repulsion where an agent has stalled is also a known way to get unstuck in robotics.
-
-### Knowing Where Things Are
-
-Field methods assume the agent knows where the relevant objects are. In a game that is easy, because the simulation knows everything. A real robot has to rely on noisy sensors.
-
-Part of FFCAI's answer is the field lifetime. When the robot senses something, it turns the reading into a field with a short lifetime. Each new reading that confirms it renews the field. If no new readings come, the field fades out quickly. A false reading just gives a brief swerve, like being startled by a shadow, while a real obstacle keeps being confirmed and keeps its field. This is exactly what happened with the mitten: a strong field from a mistaken reading, gone once the truth was clear. Summing many fields and moving physical focus points also smooth out noise.
-
-This is the area that needs the most further work before FFCAI is used on physical robots.
+- **Move-on fields.** The agent can regularly drop short-lived repelling fields where it is standing, so it is gently pushed away from places it has stayed too long. The Dead Again player AI uses this to get out of dead ends.
 
 ## Related Ideas
 
 As far as I remember, I had never heard of field-based steering when I had the "dead rat" moment. I knew Boids, but only as summing steering vectors from nearby flockmates, not as force fields. The idea came from the rat, not from other work. Only in 2026 did I find out that FFCAI belongs to a family of older field-based ideas: potential fields in robotics and, in games, context steering and influence maps.
 
-Few of these parts are new on their own. What FFCAI adds is the combination, built around force fields as the only interface between behaviors. The aim is to turn a method known mainly for obstacle avoidance into a more general way of building and blending behavior, especially in games, where the main weaknesses of field methods matter least.
+Few of these parts are new on their own. What FFCAI adds is the combination, built around force fields as the only interface between behaviors. The aim is to turn a method known mainly for obstacle avoidance into a more general way of building and blending behavior, especially in games.
 
 ### Force Fields in the Mind, Not in the World
 
@@ -220,14 +207,12 @@ Fields can still balance out in a few places, which the move-on fields described
 
 ## Applications and Next Steps
 
-FFCAI is strongest where the world is simulated and the agent can know where things are. That makes games the natural first home:
+FFCAI is made for games:
 
 - **Enemies and companions** in action, shooter and stealth games, with layered motives instead of rigid states.
 - **Crowds, flocks and wildlife** that move believably and react to the player.
 - **Strategy and simulation games** with many units that need cheap, robust local behavior.
 - **Designer tools**, since force fields can be visualized and tuned directly in the editor.
-
-Longer term, I believe the method is also useful for robots, drones and the like.
 
 Next steps I would like to take:
 
@@ -235,7 +220,6 @@ Next steps I would like to take:
 - Rebuild the Dead Again setup in the Unity robot simulator, so the game AI runs in a more physically accurate world.
 - Build a predator and prey setup, with flocks of predators hunting flocks of prey animals.
 - Build an AI for a football (soccer) game, where positioning advice such as "mark your opponent" and "find space" becomes force fields, and the score and time left become hormones.
-- Extend the robot simulator toward realistic sensing and test how well FFCAI handles noise.
 
 ## Open Questions
 
@@ -261,11 +245,17 @@ Hormones can scale the strength of a behavior's fields, which is what I do today
 
 The hormones probably need rules of their own too, such as danger overruling hunger. Only experiments will show what works.
 
-### Is FFCAI Useful for Robots and Drones?
+## Beyond Games: Robots and Drones
 
-The common view in robotics is that field methods are elegant but impractical. When I shared FFCAI with a robotics researcher, the two concerns that came up were exactly the ones under _Known Challenges_: getting stuck and knowing where things are.
+Longer term, I believe FFCAI could also be useful for robots, drones and the like. But the real world is harder than a game.
 
-My answers to both, move-on fields and short field lifetimes, are tested in simulated worlds, but not yet on physical robots or drones. I believe FFCAI can work well there, and my more physically accurate robot simulator in Unity is a step toward finding out. Whether FFCAI as a whole can handle the noise of the real world is the main open question.
+The common view in robotics is that field methods are elegant but impractical. When I shared FFCAI with a robotics researcher, two concerns came up: getting stuck, and knowing where things are.
+
+Getting stuck is covered above, and I later found out that move-on fields are a known trick in robotics too. Knowing where things are is the harder one. In a game it is easy, because the simulation knows everything. A real robot has to rely on noisy sensors.
+
+Part of FFCAI's answer is the field lifetime. When the robot senses something, it turns the reading into a field with a short lifetime. Each new reading that confirms it renews the field. If no new readings come, the field fades out quickly. A false reading just gives a brief swerve, like being startled by a shadow, while a real obstacle keeps being confirmed and keeps its field. This is exactly what happened with the mitten: a strong field from a mistaken reading, gone once the truth was clear. Summing many fields and moving physical focus points should also smooth out noise.
+
+None of this is tested on physical robots or drones yet. The next step would be to extend my robot simulator toward realistic sensing and see how well FFCAI handles the noise.
 
 ## Conclusion
 
@@ -275,6 +265,6 @@ What sets it apart from earlier field and steering methods is the combination: f
 
 It drives the player AI in Dead Again, which can clear a level on Hard difficulty on its own, and the robots in my Unity simulator.
 
-The main open questions are how to fit one-off decisions in, how to keep many behaviors from fighting over the agent, how hormones should work, and whether FFCAI as a whole can handle the noise of the real world, on robots.
+The main open questions are how to fit one-off decisions in, how to keep many behaviors from fighting over the agent and how hormones should work.
 
 I suspect something like this is, at least partly, how we and other animals navigate. It may help explain how a bird, with its small brain, can fly through a complex 3D world. And it even shows in our language: we call people, places and ideas _attractive_ or _repulsive_.

@@ -25,12 +25,8 @@ proof:
       - Minion Masters (Steam)
       - GoldDigger (3.5M monthly users)
   - "**Worked at Unity:** Editor developer. C#, C++, huge codebase."
-  - label: "AI:"
-    items:
-      - Generative AI
-      - "My own AI method, [FFCAI](/projects/project-ffcai/)"
-      - MSc thesis in evolutionary robotics
   - "**Js13kGames:** Two top-5 finishes (2024, 2025)."
+  - "**Side project:** [FFCAI](/projects/project-ffcai/), a force-field method for blending movement behaviors."
   - "**Remote:** Working remotely since 2012, every role remote since 2019."
 credits:
   - title: Minion Masters
@@ -81,18 +77,6 @@ outside_code: painting, guitar, electronic music, table tennis.
 
 [All experience](/experience/) / [Projects](/projects/)
 
-## AI
-
-### Generative AI
-
-Fully on board, but wary of the pitfalls, especially code maintainability. I use generative AI for prototypes, hobby games, my next Js13kGames entry and this portfolio. Decades of game development, now with modern AI tools.
-
-### FFCAI (Force Field Control AI)
-
-I've invented and over many years refined a method for blending behaviors into natural movement for autonomous agents. Each behavior places attracting and repelling force fields for its agent, and the agent moves by their sum. Internal "hormones" such as hunger and fear affect the behaviors, so priorities shift smoothly instead of switching between states.
-
-[Short description](/projects/project-ffcai/)
-
 ## What People Say About Me
 
 {% include testimonials.html testimonials=page.testimonials %}
@@ -104,6 +88,10 @@ Games in 13 kB of JavaScript, made in a month.
 - [Black Cat Squadron](https://onelifeleft.itch.io/black-cat-squadron-directors-cut): 5th of 176 (2025)
 - [The Way of the Dodo](https://onelifeleft.itch.io/the-way-of-the-dodo): 5th of 188 (2024)
 - [Dead Again](/projects/project-dead-again/), with Jonas Olmstead: 12th of 167, 5th in mobile (2022). Later reworked into a successful game on Poki.
+
+## Side Project: FFCAI
+
+An idea I've had since 2012: blending an agent's behaviors by letting each one place attracting and repelling force fields. Dead Again gave me the perfect game to try it out. [Read more](/projects/project-ffcai/)
 
 ## Contact
 

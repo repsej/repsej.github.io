@@ -3,7 +3,7 @@ title: "Raid Leader"
 description: "A casual take on World of Warcraft boss raiding."
 order: 1
 featured: true
-role: "Programmer"
+role: "Sole programmer"
 studio: "Red Zebra Games"
 year: "2012"
 platforms: "iPhone/iPad"
@@ -25,13 +25,18 @@ After NDS Denmark closed, three former colleagues and I set out to make a casual
 
 I was the sole programmer.
 
-It was my first Unity project and also my first 3D game.
+It was my first Unity and C# project and also my first 3D game.
 
 Besides the programming, I contributed gameplay ideas and was mainly responsible for making the game feel right.
 
-## Technical Challenges
+## What I Built
 
-Mostly learning Unity, C# and iOS.
+- Nice touch controls for the heroes
+- Hero abilities and combat
+- Boss fights and boss behavior
+- UI and menus
+- Game feel and tuning
+- iOS builds and performance
 
 ## Results
 

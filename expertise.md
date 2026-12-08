@@ -16,7 +16,7 @@ skills:
 
 ## Gameplay Programming
 
-I made about 15 casual games for OpenTV at NDS Denmark. I was the sole programmer on [Raid Leader](/projects/project-raidleader/) and I've also worked on gameplay for Minion Masters, WHAT THE GOLF?, and GoldDigger.
+I've been programming games since 2002: about 15 casual games for OpenTV at NDS Denmark, a casual RTS in Unity, the mobile game GoKitty!, and [Raid Leader](/projects/project-raidleader/) as the sole programmer. I've also worked on gameplay for Minion Masters, WHAT THE GOLF? and GoldDigger.
 
 I also make small games and prototypes in my spare time.
 

@@ -1,7 +1,8 @@
 ---
 title: "FFCAI"
 description: "FFCAI (Force Field Control AI), a personal side project: my own take on force-field steering, for blending many behaviors into one natural movement."
-order: 6
+order: 2
+side_project: true
 role: "Creator"
 studio: "Own project"
 year: "2012 to 2026"

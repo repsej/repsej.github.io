@@ -1,7 +1,8 @@
 ---
 title: "Dead Again"
 description: "A 2D zombie shooter, made with Jonas Olmstead for Js13kGames 2022."
-order: 2
+order: 1
+side_project: true
 role: "Co-creator"
 studio: "Own project, with Jonas Olmstead"
 year: "2022"

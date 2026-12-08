@@ -1,4 +1,14 @@
+{%- comment -%}
+Lists projects by their `order`, lowest first. Projects marked
+`side_project: true` are left out, unless side=true, which lists only them.
+Usage: {% include project-list.html %} or {% include project-list.html side=true %}
+{%- endcomment -%}
 {%- assign projects = site.projects | sort: "order" -%}
+{%- if include.side -%}
+{%- assign projects = projects | where: "side_project", true -%}
+{%- else -%}
+{%- assign projects = projects | where_exp: "p", "p.side_project != true" -%}
+{%- endif -%}
 {%- if include.featured -%}{%- assign projects = projects | where: "featured", true -%}{%- endif -%}
 <div class="project-list">
 {%- for project in projects %}

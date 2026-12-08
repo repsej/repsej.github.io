@@ -1,7 +1,7 @@
 ---
 title: "TurnHero"
 description: "The Unity client for a generic board game platform."
-order: 3
+order: 1
 featured: true
 role: "Unity Game Developer"
 studio: "TurnHero"

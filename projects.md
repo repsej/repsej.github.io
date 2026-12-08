@@ -8,3 +8,7 @@ lede: "Games, tools and prototypes."
 ---
 
 {% include project-list.html %}
+
+## Side Quests
+
+{% include project-list.html side=true %}

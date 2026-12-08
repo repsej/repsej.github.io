@@ -1,7 +1,7 @@
 ---
 title: "Raid Leader"
 description: "A casual take on World of Warcraft boss raiding."
-order: 1
+order: 2
 featured: true
 role: "Sole programmer"
 studio: "Red Zebra Games"

@@ -2,11 +2,11 @@
 layout: home
 headline: Jesper Rasmussen
 role: Senior Game Programmer
-lede: AI, tools, optimization, prototypes and gameplay.
+lede: Gameplay and game programming since 2002. Unity, C#, C/C++, JavaScript.
 # Homepage only, under the lede.
 intro: "Worked at Unity (on the Editor). MSc in Computer Science. Working remotely since 2012, based in Copenhagen."
 portrait: /assets/images/about/meVacation-small.jpg
-description: "Jesper Rasmussen, Senior Game Programmer: AI, tools, optimization, prototypes and gameplay. Shipped on WHAT THE GOLF?, Minion Masters and GoldDigger."
+description: "Jesper Rasmussen, Senior Game Programmer since 2002: gameplay, Unity, tools and optimization. Shipped on WHAT THE GOLF?, Minion Masters and GoldDigger."
 actions:
   - label: Download CV (PDF)
     url: /assets/jesper-rasmussen-cv.pdf

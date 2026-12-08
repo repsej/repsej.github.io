@@ -17,7 +17,9 @@ clips:
 
 ## The Problem
 
-An agent worth watching wants several things at once: follow its patrol, avoid enemies, find food. State machines, behavior trees and utility AI pick one behavior at a time, so the agent can look mechanical. When behaviors are blended badly, they fight each other and the agent jitters or freezes.
+An agent worth watching wants several things at once: follow its patrol, avoid enemies, find food. Behavior trees and utility AI are good at deciding what to do, but they pick one thing at a time. Blending several wants into one movement is usually left to steering underneath, and when behaviors are blended badly, they fight each other and the agent jitters or freezes.
+
+FFCAI is my take on that movement layer. It can sit under a behavior tree or utility AI, not instead of one.
 
 ## How It Works
 
@@ -40,7 +42,7 @@ No rule says "get ammo, but avoid the zombies on the way." The compromise comes 
 
 ## Demo 1: [Dead Again](/projects/project-dead-again/)
 
-A 2D zombie shooter where the AI plays like a skilled human. The game was made with Jonas Olmstead and started as our Js13kGames 2022 entry (12th of 167, 5th in mobile). The AI player is all mine.
+A 2D zombie shooter where the AI clears a level on Hard difficulty on its own. A colleague who watched it said it "just looks like a pro player". The game was made with Jonas Olmstead and started as our Js13kGames 2022 entry (12th of 167, 5th in mobile). The AI player is all mine.
 
 Watch what it does: it first explores up the level to find the ammo, then starts shooting and collecting. While it reloads the shotgun, it backs away from the zombies. Once it's loaded, it moves in close, where the shotgun works best.
 
@@ -59,3 +61,5 @@ Several robots drive back and forth across a room in Unity, avoiding each other 
 ## Read More
 
 [The full write-up](/ffcai/): where the idea came from, a worked example, known challenges, related work and next steps.
+
+I'd enjoy developing FFCAI further, in a game or at a studio.

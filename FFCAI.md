@@ -43,13 +43,15 @@ The result is combined behavior that looks natural and adapts to a changing worl
 
 Any agent worth watching wants several things at once. A guard should follow its patrol, avoid the player's line of fire, stay near cover, keep out of its teammates' way and go for a health pack when it is hurt. The hard part is not writing each of these. The hard part is combining them.
 
-The common approaches in game AI choose rather than blend:
+The common approaches in game AI mostly choose rather than blend:
 
 - **State machines and behavior trees** pick one active behavior at a time. The agent patrols _or_ flees _or_ eats. Transitions tend to be abrupt, and every new behavior adds more transitions to manage.
 - **Utility AI** scores the options and picks the best one. It is better at weighing needs, but the output is still a single choice.
 - **Steering behaviors** do blend, by adding up desired velocities. They work well for local movement, but are usually limited to a fixed set of hand-written forces.
 
 When behaviors are chosen one at a time, the agent can look mechanical. When they are blended badly, behaviors fight each other and the agent jitters or freezes.
+
+In practice, games often combine these: a behavior tree or utility AI decides what to do, and steering handles the movement underneath. FFCAI is aimed at that movement layer. It does not replace action selection. It can sit under a behavior tree or utility AI and blend the many things the agent wants into one movement.
 
 ## Origin: The Dead Rat
 
@@ -64,6 +66,8 @@ As I passed it, I looked back and saw that it was not a rat at all. It was a chi
 The next day it struck me: a mitten does not push people away (and neither do dead rats). But my brain had placed a strong repelling field on the object because it thought it was something very unpleasant. My walking was still guided by my goal of getting home, but that field bent my path around the object without any conscious decision.
 
 That was the insight. Force fields can be the common language that lets very different motives blend into one smooth movement.
+
+The idea was shaped by what I learned at university, where I studied computer science, AI and robotics, with a minor in biology.
 
 I suspect this is (partly) how animals navigate.
 
@@ -143,12 +147,12 @@ Adding a new behavior, such as _stay near cover_, means writing one new module t
 ## Strengths
 
 - **Natural, layered behavior.** Many motives act at once and blend smoothly, which gives rich behavior in a dynamic world without a large web of transitions.
-- **Robust.** Noisy input averages out instead of causing abrupt changes of plan.
+- **Robust, in principle.** Noisy input should average out instead of causing abrupt changes of plan. I have not yet tested this with real sensor noise.
 - **Cheap per agent.** Each agent only sums its own fields, which costs little, so the blending itself runs comfortably in real time.
 - **Modular.** Each behavior can be developed and tested on its own. This is one of the most practical benefits: a new behavior does not need to know about the others.
 - **Fast to tune.** During development, behaviors can be switched on and off while the agent runs. The agent just feels a different set of fields, and you see its behavior change immediately. This helps a lot when understanding and tuning an agent.
 - **Open to any implementation.** Because the only interface is "place force fields", a behavior can be hand-written code, a state machine, a trained neural network or anything else.
-- **Works in 2D and 3D.** The math is the same in any number of dimensions.
+- **Not tied to 2D.** The math is the same in any number of dimensions, although both my demos move on a flat plane.
 - **Readable.** The force fields can be drawn on screen, so a designer can see why an agent moves the way it does. In my simulator you can click a robot to see its current fields.
 
 ## Known Challenges and How FFCAI Handles Them
@@ -162,7 +166,7 @@ Force fields can cancel each other out at certain spots, so the forces sum to ze
 FFCAI deals with this in two ways:
 
 - **The world moves on.** In a dynamic environment the force landscape keeps changing. Often the agent only needs to wait a moment before the balance shifts and it can move again.
-- **Move-on fields.** The agent can regularly drop short-lived repelling fields where it is standing, so it is gently pushed away from places it has stayed too long. The Dead Again player AI uses this to get out of dead ends.
+- **Move-on fields.** The agent can regularly drop short-lived repelling fields where it is standing, so it is gently pushed away from places it has stayed too long. The Dead Again player AI uses this to get out of dead ends. Adding repulsion where an agent has stalled is also a known way out of local minima in robotics.
 
 ### Knowing Where Things Are
 
@@ -177,9 +181,11 @@ This is the area that needs the most further work before FFCAI is used on physic
 As far as I remember, I had never heard or read of field-based steering when I had the "dead rat" moment. I knew Boids, but only as summing steering vectors from nearby flockmates, not as force fields. I only found out in 2026 that FFCAI can be seen to belong to a family of ideas with a long history:
 
 - **Artificial potential fields** (Oussama Khatib, 1986) introduced attracting goals and repelling obstacles for robot arms and mobile robots.
-- **Motor schemas** (Ronald Arkin, late 1980s) let several behaviors each produce a force vector, which were then added together to steer a robot.
-- **Boids and steering behaviors** (Craig Reynolds, 1987 and 1999) produced flocking and character movement by combining simple local forces. I see FFCAI as a generalization of Boids.
+- **Motor schemas** (Ronald Arkin, late 1980s) let several behaviors each produce a force vector, and the vectors were added together to steer a robot. Arkin later (1992) added hormone-like signals, modeled on the endocrine system, that change a robot's behavior based on its internal state, such as low fuel. That is close to FFCAI's hormones.
+- **Boids and steering behaviors** (Craig Reynolds, 1987 and 1999) produced flocking and character movement by combining simple local forces. FFCAI builds on the same idea. Reynolds' path following also steers from a predicted future position, which is related to FFCAI's focus points.
 - **Context steering** (Andrew Fray, 2015) is a game AI technique where behaviors write interest and danger values into a shared map of directions.
+- **Influence maps** are a long-standing game AI technique that spreads values such as danger or control across a grid over the map, which units then read to choose where to go. They are usually shared by a whole side, while FFCAI's fields are private to one agent.
+- **The social force model** (Dirk Helbing and Péter Molnár, 1995) simulates pedestrians and crowds as if moved by attracting and repelling social forces from goals, walls and other people.
 - **Braitenberg vehicles** (Valentino Braitenberg, 1984) showed how simple wiring between sensors and motors can look like fear, aggression or love.
 - **Field theory in psychology** (Kurt Lewin, 1930s) described behavior as the result of forces in a person's "life space", where goals and things have a positive or negative valence. They are, quite literally, attractive or repulsive.
 - **Human steering** (Brett Fajen and William Warren, 2003) studied people walking to a goal around obstacles. A simple model, in which the goal attracts the walker's heading and obstacles repel it, reproduces their paths well, which suggests that people may not need to plan the route in advance.
@@ -188,13 +194,13 @@ In robotics, field methods were largely set aside in favor of other behavior-bas
 
 ### Force Fields in the Mind, Not in the World
 
-Most field methods describe the environment: an obstacle repels anything that comes near it, and every agent feels the same field. My starting point was different. The dead rat was a field in my own head: private, driven by a motive, and simply wrong.
+Most field methods describe the environment as it is: obstacles repel because they are obstacles, and goals attract because they are goals. My starting point was different. The dead rat was a field in my own head: private, driven by a motive, and simply wrong.
 
 So in FFCAI the force fields describe the agent's mind, not the world. They are private, built from what the agent believes, and shaped by its moods. In that sense FFCAI is closer to Lewin's psychology and to studies of human steering than to the engineering origins of potential fields.
 
 ### Force Fields, Not Vectors
 
-In motor schemas and steering behaviors, each behavior returns a finished direction vector, and the vectors are added together. In FFCAI, behaviors never return a direction. They place force fields in the world. This matters for three reasons.
+In motor schemas and steering behaviors, each behavior computes a vector for the agent's current position, every update, and the vectors are added together. In FFCAI, behaviors never return a direction. They place force fields that stay in the world between updates. This matters for three reasons.
 
 **A field lasts; a vector does not.** A vector is only true for one position at one moment. A field is true everywhere, for as long as what it represents is still there. So a behavior can place its fields once, and the agent can react to them every frame as it moves, while the behavior itself only runs when its knowledge changes. Expensive behaviors, such as a neural network or a pathfinder, do not need to run at frame rate, and the movement stays smooth between their updates. For moving things, the behavior moves the field with the object.
 
@@ -204,7 +210,7 @@ In motor schemas and steering behaviors, each behavior returns a finished direct
 
 Fields can still balance out in a few places, which the move-on fields described under _Local Minima_ deal with.
 
-What FFCAI adds is an architecture built around force fields as the single interface between behaviors:
+Few of these parts are new on their own. What FFCAI adds is the combination: an architecture built around force fields as the single interface between behaviors:
 
 - Force fields are placed in the world by behaviors, are private to each agent, and each has its own falloff and lifetime.
 - Hormones affect whole behaviors, giving smooth shifts in priority over time.

@@ -60,6 +60,6 @@ Several robots drive back and forth across a room in Unity, avoiding each other 
 
 ## Read More
 
-[The full write-up](/ffcai/): where the idea came from, a worked example, known challenges, related work and next steps.
+[The full write-up](/ffcai/): where the idea came from, how the Dead Again AI works step by step, known challenges, related ideas and next steps.
 
 I'd enjoy developing FFCAI further, in a game or at a studio.

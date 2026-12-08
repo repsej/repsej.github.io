@@ -4,6 +4,7 @@ description: "FFCAI (Force Field Control AI), a personal side project: my own ta
 order: 6
 role: "Creator"
 studio: "Own project"
+year: "2012 to 2026"
 technology: "JavaScript and LittleJS (Dead Again), Unity and C# (robot simulator)"
 dead_again_clips:
   - file: /assets/clips/dead-again-ai-pet-cemetery.mp4

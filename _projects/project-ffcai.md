@@ -36,6 +36,6 @@ Focus points let the agent look ahead, so it curves around obstacles early inste
 
 ## Read More
 
-[The full write-up](/ffcai/).
+[The full write-up](/ffcai/) (also as a [PDF](/assets/ffcai.pdf){: download="Jesper Rasmussen - FFCAI.pdf"}).
 
 I think FFCAI has a lot of potential, and I'd enjoy developing it further in a game or at a studio.

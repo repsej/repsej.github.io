@@ -1,8 +1,10 @@
 ---
 title: "FFCAI: Force Field Control AI"
-nav_title: FFCAI
-nav_order: 5
+# Unlisted on purpose: not in the nav, the sitemap or search engines.
+# The only way in is the FFCAI project page (/projects/project-ffcai/).
 permalink: /ffcai/
+sitemap: false
+noindex: true
 numbered: true
 paper: true
 description: "FFCAI (Force Field Control AI): using force fields to blend the behaviors of game characters. By Jesper Rasmussen."

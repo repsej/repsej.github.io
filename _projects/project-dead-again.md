@@ -17,7 +17,7 @@ It's a simple but deep game.
 
 [Play it](https://www.crazygames.com/game/dead-again-dtq) on CrazyGames.
 
-It is also the demo game for [FFCAI](/projects/project-ffcai/), my AI method.
+Later I used it as the testbed for [FFCAI](/projects/project-ffcai/), a side project of mine.
 
 ## History
 

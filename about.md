@@ -1,6 +1,6 @@
 ---
 title: About
-nav_order: 5
+nav_order: 4
 permalink: /about/
 description: About Jesper Rasmussen, Senior Game Programmer.
 lede: Senior Game Programmer, based in Copenhagen.

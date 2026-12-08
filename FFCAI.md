@@ -1,7 +1,7 @@
 ---
 title: "FFCAI: Force Field Control AI"
 nav_title: FFCAI
-nav_order: 4
+nav_order: 5
 permalink: /ffcai/
 numbered: true
 paper: true
@@ -33,7 +33,7 @@ PDF of {{ site.url | remove: "https://" }}/ffcai/, made {{ site.time | date: "%-
 
 ## Overview
 
-FFCAI (Force Field Control AI) is a method for blending many behaviors into one coherent movement, in real time, for game characters and, eventually, robots. I have developed it over many years, alongside a career as a game programmer.
+FFCAI (Force Field Control AI) is a method for blending many behaviors into one coherent movement, in real time, for game characters and, eventually, robots. It's a personal side project: an idea I've had since 2012 and thought about for years, first built as the player AI in Dead Again.
 
 The core idea is simple. Each behavior an agent has does not decide where to go. Instead, it places attracting and repelling force fields in the world, and those fields affect only that agent. The agent is pushed and pulled by the sum of all its fields, and that sum is its movement.
 

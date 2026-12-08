@@ -14,12 +14,6 @@ skills:
     value: Web (HTML5), mobile, OpenTV
 ---
 
-## Game AI
-
-I developed my own AI method, [FFCAI](/projects/project-ffcai/) (Force Field Control AI), for blending many behaviors into one natural movement. Each behavior places attracting and repelling force fields for its agent, and the agent moves by their sum. Internal "hormones" such as hunger and fear scale the fields, so priorities shift smoothly instead of switching between states.
-
-Its roots are in my MSc thesis in evolutionary robotics.
-
 ## Gameplay Programming
 
 I made about 15 casual games for OpenTV at NDS Denmark. I was the sole programmer on [Raid Leader](/projects/project-raidleader/) and I've also worked on gameplay for Minion Masters, WHAT THE GOLF?, and GoldDigger.
@@ -66,6 +60,10 @@ At NDS Denmark I made [WOK](/projects/project-wok/), a PC runtime for OpenTV gam
 I also made and maintained many other tools and libraries for our OpenTV development.
 
 I maintained and developed the Unity Editor at Unity Technologies, and worked on internal libraries and tools at FRVR.
+
+## Side Project: FFCAI
+
+[FFCAI](/projects/project-ffcai/) (Force Field Control AI) is my own take on force-field steering: each behavior places attracting and repelling force fields, and the agent moves by their sum. It draws on what I learned about AI and robotics at university, and on my interest in biology.
 
 ## Languages
 

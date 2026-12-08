@@ -1,7 +1,7 @@
 ---
 title: "Prototypes Instead of Written Specs"
 description: "Agreeing on games with clients through playable prototypes, not written specifications."
-order: 6
+order: 5
 role: "Initiator and prototyper"
 studio: "NDS Denmark"
 year: "2009 to 2011"

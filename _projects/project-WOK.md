@@ -1,7 +1,7 @@
 ---
 title: "WOK - The Wide OpenTV Kit"
 description: "A native PC runtime for OpenTV development."
-order: 5
+order: 4
 featured: true
 role: "Creator and programmer"
 studio: "NDS Denmark"

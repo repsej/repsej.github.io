@@ -6,8 +6,9 @@ lede: Tools, optimization, prototypes and gameplay.
 # Homepage only, under the lede, one paragraph per line.
 # _layouts/home.html adds a last line from remote and location (below).
 intro:
+  - "Worked at Unity Technologies on the Editor."
   - "Shipped on WHAT THE GOLF?, Minion Masters and GoldDigger."
-  - "Former Unity Editor developer. Unity · C# · C/C++ · JavaScript."
+  - "Unity · C# · C/C++ · JavaScript."
 portrait: /assets/images/about/meVacation-small.jpg
 description: "Jesper Rasmussen, Senior Game Programmer: tools, optimization, prototypes and gameplay. Shipped on WHAT THE GOLF?, Minion Masters and GoldDigger."
 actions:

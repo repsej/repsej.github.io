@@ -83,18 +83,21 @@ outside_code: painting, guitar, electronic music, table tennis.
 
 ## AI-Assisted Development
 
-Claude Code is part of every project I work on today.
-
-In my experience, it's a formidable tool, but only on a tight leash. Without constant attention to the software design, the code quickly becomes unmaintainable, and without the same care for the design of the product, it loses its edge.
+Claude Code is part of all my projects today.
 
 - Fast prototypes: ideas become playable in hours, not days.
-- The heavy lifting: refactoring, tooling, tests and boilerplate.
-- Senior judgment on top: I own the architecture and review every change, so the code stays clean and maintainable.
+- Speeds up grunt work: refactoring, tooling, tests and boilerplate.
+- Quick experiments: does this gameplay change feel better?  Will this algorithm improve the fps?
 
-Recent AI-assisted projects:
-- This website
+In my experience, it's a formidable tool ... when kept on a tight leash.
+
+Without constant attention to the software design, the code quickly becomes unmaintainable, and without the same care for the design and feel of the product, it loses its edge.
+
+### Recent AI-assisted projects
+
+- This website.
 - Ported my old children's math game "Zombie School Attack" from Unity to web. (unreleased)
-- Made a complete Js13kGames game, from first sketch to finished entry in two weeks. (Coming to next year's competition.)
+- Made a complete Js13kGames game, from first sketch to finished entry in two weeks. (coming soon)
 
 ## What People Say About Me
 

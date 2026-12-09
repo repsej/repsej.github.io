@@ -3,7 +3,7 @@ title: Contact
 nav_order: 6
 permalink: /contact/
 description: Contact Jesper Rasmussen, Senior Game Programmer.
-lede: "First remote role in 2012, fully remote since 2019. Based in Copenhagen (CET)."
+lede: "Working remotely since 2012, fully remote since 2019. Based in Copenhagen (CET)."
 facts:
   - label: Email
     value: "[jespersepost@outlook.dk](mailto:jespersepost@outlook.dk)"

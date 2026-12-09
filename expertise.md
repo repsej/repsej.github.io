@@ -4,7 +4,7 @@ nav_title: Expertise
 nav_order: 3
 permalink: /expertise/
 description: Technical expertise of Jesper Rasmussen.
-lede: Gameplay, prototypes, optimization and tools.
+lede: Tools, optimization, prototypes and gameplay.
 sections: true
 # Also shown on the CV (/cv/).
 skills:

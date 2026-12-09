@@ -2,11 +2,14 @@
 layout: home
 headline: Jesper Rasmussen
 role: Senior Game Programmer
-lede: Gameplay and game programming since 2002. Unity, C#, C/C++, JavaScript.
-# Homepage only, under the lede.
-intro: "Worked at Unity (on the Editor). MSc in Computer Science. First remote role in 2012, fully remote since 2019. Based in Copenhagen."
+lede: Tools, optimization, prototypes and gameplay.
+# Homepage only, under the lede, one paragraph per line.
+# _layouts/home.html adds a last line from remote and location (below).
+intro:
+  - "Shipped on WHAT THE GOLF?, Minion Masters and GoldDigger."
+  - "Former Unity Editor developer. Unity · C# · C/C++ · JavaScript."
 portrait: /assets/images/about/meVacation-small.jpg
-description: "Jesper Rasmussen, Senior Game Programmer since 2002: gameplay, Unity, tools and optimization. Shipped on WHAT THE GOLF?, Minion Masters and GoldDigger."
+description: "Jesper Rasmussen, Senior Game Programmer: tools, optimization, prototypes and gameplay. Shipped on WHAT THE GOLF?, Minion Masters and GoldDigger."
 actions:
   - label: Download CV (PDF)
     url: /assets/jesper-rasmussen-cv.pdf
@@ -27,7 +30,7 @@ proof:
   - "**Worked at Unity:** Editor developer. C#, C++, huge codebase."
   - "**Js13kGames:** Two top-5 finishes (2024, 2025), plus 2nd in the mobile category (2024)."
   - "**Side project:** [FFCAI](/projects/project-ffcai/), a force-field method for blending movement behaviors."
-  - "**Remote:** First remote role in 2012, fully remote since 2019."
+  - "**Remote:** Working remotely since 2012, fully remote since 2019."
 credits:
   - title: Minion Masters
     studio: BetaDwarf
@@ -67,7 +70,7 @@ testimonials:
     role: Lead Programmer, BetaDwarf
 # Also used on the CV (/cv/).
 location: Based in Copenhagen (CET).
-remote: First remote role in 2012, fully remote since 2019.
+remote: Working remotely since 2012, fully remote since 2019.
 outside_code: painting, guitar, electronic music, table tennis.
 ---
 

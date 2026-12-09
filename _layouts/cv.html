@@ -48,7 +48,7 @@ every build (see scripts/build-pdfs.sh). CSS is inline so the page is self-conta
 {%- if email %}<a href="{{ email.url }}">{{ email.url | remove: "mailto:" }}</a> | {% endif -%}
 {%- if linkedin %}<a href="{{ linkedin.url }}">{{ linkedin.url | remove: "https://www." | remove: "https://" }}</a> | {% endif -%}
 <a href="{{ site.url }}">{{ site.url | remove: "https://" }}</a><br>
-{{ home.location }} {{ home.remote }}
+{{ home.remote }} {{ home.location }}
 </p>
 
 <h2>Highlights</h2>

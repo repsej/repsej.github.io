@@ -8,7 +8,7 @@ lede: Tools, optimization, prototypes and gameplay.
 intro:
   - "Worked at Unity Technologies on the Editor."
   - "Shipped on WHAT THE GOLF?, Minion Masters and GoldDigger."
-  - "Unity · C# · C/C++ · JavaScript."
+  - "Unity · C# · C/C++ · JavaScript · Claude Code"
 portrait: /assets/images/about/meVacation-small.jpg
 description: "Jesper Rasmussen, Senior Game Programmer: tools, optimization, prototypes and gameplay. Shipped on WHAT THE GOLF?, Minion Masters and GoldDigger."
 actions:
@@ -80,6 +80,21 @@ outside_code: painting, guitar, electronic music, table tennis.
 {% include cards.html cards=page.credits %}
 
 [All experience](/experience/) / [Projects](/projects/)
+
+## AI-Assisted Development
+
+Claude Code is part of every project I work on today.
+
+In my experience, it's a formidable tool, but only on a tight leash. Without constant attention to the software design, the code quickly becomes unmaintainable, and without the same care for the design of the product, it loses its edge.
+
+- Fast prototypes: ideas become playable in hours, not days.
+- The heavy lifting: refactoring, tooling, tests and boilerplate.
+- Senior judgment on top: I own the architecture and review every change, so the code stays clean and maintainable.
+
+Recent AI-assisted projects:
+- This website
+- Ported my old children's math game "Zombie School Attack" from Unity to web. (unreleased)
+- Made a complete Js13kGames game, from first sketch to finished entry in two weeks. (Coming to next year's competition.)
 
 ## What People Say About Me
 

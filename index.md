@@ -87,7 +87,7 @@ Claude Code is part of all my projects today.
 
 - Fast prototypes: ideas become playable in hours, not days.
 - Speeds up grunt work: refactoring, tooling, tests and boilerplate.
-- Quick experiments: does this gameplay change feel better?  Will this algorithm improve the fps?
+- Quick experiments: does this gameplay change feel better? Will this algorithm improve the fps?
 
 In my experience, it's a formidable tool ... when kept on a tight leash.
 

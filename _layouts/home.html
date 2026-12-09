@@ -10,7 +10,7 @@ layout: default
 {%- for line in page.intro %}
 <p class="hero-intro">{% include value.html value=line %}</p>
 {%- endfor %}
-{% if page.remote %}<p class="hero-intro">{{ page.remote }} {{ page.location }}</p>{% endif %}
+{% if page.remote %}<p class="hero-intro hero-remote">{{ page.remote }} {{ page.location }}</p>{% endif %}
 {% if page.actions %}{% include actions.html actions=page.actions %}{% endif %}
 </div>
 {% if page.portrait %}<img class="portrait" src="{{ page.portrait | relative_url }}" alt="Photo of {{ site.author.name }}" width="160" height="160">{% endif %}

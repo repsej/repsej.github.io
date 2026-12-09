@@ -257,6 +257,7 @@ mark {
 }
 
 .hero-intro + .hero-intro { margin-top: 0; }
+.hero-intro + .hero-remote { margin-top: 0.5rem; }
 
 /* ==========================================================================
    Facts (label and value pairs)

@@ -127,7 +127,7 @@ Without constant attention to the software design, the code quickly becomes unma
 
 - This website.
 - Ported my old children's math game "Zombie School Attack" from Unity to web. (unreleased)
-- Made a complete Js13kGames game, from first sketch to finished entry in two weeks. (coming soon)
+- [Jotun Sword](/projects/project-jotun-sword/): a complete action RPG in 13 kB, made in two weeks.
 
 ## Contact
 

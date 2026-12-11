@@ -1,0 +1,9 @@
+{%- comment -%}
+A row of game pictures, each linking to its project page or store page. Each
+shot has a file, alt, title and url.
+{%- endcomment -%}
+<ul class="shots">
+{%- for shot in include.shots %}
+<li><a href="{{ shot.url | relative_url }}"><img src="{{ shot.file | relative_url }}" alt="{{ shot.alt | escape }}"><span>{{ shot.title }}</span></a></li>
+{%- endfor %}
+</ul>

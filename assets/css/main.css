@@ -249,6 +249,17 @@ mark {
 .button-primary:hover { background: var(--text); border-color: var(--text); color: var(--bg); }
 .hero a.button::after { display: none; }
 
+.hero-pitch {
+  max-width: 40rem;
+  text-wrap: balance;
+  margin: 1.5rem 0 0;
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.hero .testimonials { max-width: 40rem; margin: 2rem 0 0; }
+
 /* Key facts under the lede */
 .hero-intro {
   max-width: 40rem;
@@ -256,7 +267,7 @@ mark {
   line-height: 1.5;
 }
 
-.hero-intro + .hero-intro { margin-top: 0; }
+.hero-intro + .hero-intro { margin-top: 0.25rem; }
 .hero-intro + .hero-remote { margin-top: 0.5rem; }
 
 /* ==========================================================================
@@ -630,6 +641,28 @@ html:has(.viewer[open]) { overflow: hidden; }
    Homepage: credit cards, testimonials, videos and clips
    ========================================================================== */
 
+/* Pictures under the hero */
+.shots {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.shots a { display: block; color: var(--muted); font-size: 0.875rem; text-decoration: none; }
+.shots a:hover { color: var(--accent); }
+.shots img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: bottom;
+  margin-bottom: 0.4rem;
+  border: 1px solid var(--line);
+}
+.shots a:hover img { border-color: var(--accent); }
+
 .prose > .cards, .prose > .testimonials, .prose > .clips { max-width: none; }
 
 .cards {
@@ -800,6 +833,9 @@ main a.video-link[href^="http"]::after {
 
   .hero { flex-direction: column-reverse; align-items: stretch; gap: 1.5rem; }
   .portrait { align-self: flex-start; width: 6rem; height: 6rem; }
+
+  .shots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .shots li:nth-child(3):last-child { grid-column: 1 / -1; }
 
   .experience-entry { grid-template-columns: minmax(0, 1fr); row-gap: 0.75rem; }
 }

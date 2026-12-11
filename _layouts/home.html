@@ -7,14 +7,17 @@ layout: default
 <h1>{{ page.headline }}</h1>
 {% if page.role %}<p class="hero-role">{{ page.role }}</p>{% endif %}
 {% if page.lede %}<p class="lede">{{ page.lede }}</p>{% endif %}
+{% if page.pitch %}<p class="hero-pitch">{{ page.pitch }}</p>{% endif %}
 {%- for line in page.intro %}
 <p class="hero-intro">{% include value.html value=line %}</p>
 {%- endfor %}
 {% if page.remote %}<p class="hero-intro hero-remote">{{ page.remote }} {{ page.location }}</p>{% endif %}
 {% if page.actions %}{% include actions.html actions=page.actions %}{% endif %}
+{% if page.hero_quote %}{% include testimonials.html testimonials=page.hero_quote %}{% endif %}
 </div>
 {% if page.portrait %}<img class="portrait" src="{{ page.portrait | relative_url }}" alt="Photo of {{ site.author.name }}" width="160" height="160">{% endif %}
 </header>
+{% if page.shots %}{% include shots.html shots=page.shots %}{% endif %}
 <div class="prose sections">
 {{ content }}
 </div>

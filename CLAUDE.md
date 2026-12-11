@@ -10,10 +10,12 @@ No nonsense - short and to the point.
 
 ## Workflow
 
+- DO NOT INVENT ANYTHING YOURSELF !! - or guess at explanations - ask me if you have an idea or suggestion.
 - Don't commit or push unless asked.
 - Questions and "maybe…" suggestions are for discussion. Answer them; don't edit files until told to.
 
 ## Rules for this portfolio (do not break without asking Jesper)
+
 - Title: Senior Game Programmer
 - Tagline: Tools, optimization, prototypes and gameplay.
 - Never mention years of experience or a start year (no "since 2002",

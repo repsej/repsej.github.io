@@ -42,12 +42,12 @@ It follows all the rules of Js13kGames, a competition for games in 13 kB of Java
 
 - **The island is one function.** The same height function draws the terrain and decides which monsters live where. The whole island takes about 1 kB.
 
-- **2-bit graphics with palettes.** All graphics are drawn in 2-bit, i.e. three colors and transparent. By changing the palette the same sprite can be a brown bear and a polar bear. And the white flash when a monster or the player takes damage is just briefly changing to an all white palette.
+- **2-bit graphics with palettes.** All graphics are drawn in 2-bit, i.e. three colors and transparent. By changing the palette the same sprite can be a brown bear and a polar bear. And the white flash when a monster or the player takes damage is just briefly changing to an all-white palette.
 - **The monsters dance.** Each monster is just one single hand-drawn sprite. But they are drawn so that flipping them from side to side makes them animate. E.g. if one foot is up and one is down, flipping it makes them stomp.
 - **Scaling the sprites.** Each sprite is just 15x15 pixels, but by scaling the same sprite can be a little fish you meet in the beginning and the giant "deep one" you meet at the end of the game.
 - **The sprites are text.** Stored as plain digits they pack better than a PNG, which saved 668 bytes.
 
-- **All sounds are synthesized.** I'm using a slightly simplified version of ZzFX, the amazing & versatile simple software synth made by Frank Force. The whole synth compresses to about 1k. [Check it out](https://github.com/KilledByAPixel/ZzFX).
+- **All sounds are synthesized.** I'm using a slightly simplified version of ZzFX, the amazing & versatile simple software synth made by Frank Force. The whole synth compresses to about 1 kB. [Check it out](https://github.com/KilledByAPixel/ZzFX).
 - **The music is generated.** Each realm gets its own tune, built from one random motif. Generator and player take about 620 bytes.
 - **37 voices from 7 sounds.** Each monster gets its own pitch, length and slide. Bigger monsters sound deeper.
 

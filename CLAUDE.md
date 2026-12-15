@@ -14,6 +14,16 @@ No nonsense - short and to the point.
 - Don't commit or push unless asked.
 - Questions and "maybe…" suggestions are for discussion. Answer them; don't edit files until told to.
 
+## Local server
+
+Needs Ruby 3.4 from Homebrew. The shell defaults to rvm's Ruby 2.7.2, which fails with a "Could not find 'bundler'" error. Run from the project root, in the background:
+
+```
+PATH="/opt/homebrew/opt/ruby@3.4/bin:$PATH" bundle exec jekyll serve --livereload
+```
+
+The site runs at http://localhost:4000. Check first whether it is already running.
+
 ## Rules for this portfolio (do not break without asking Jesper)
 
 - Title: Senior Game Programmer

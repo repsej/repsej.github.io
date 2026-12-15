@@ -53,7 +53,7 @@ It follows all the rules of Js13kGames, a competition for games in 13 kB of Java
 
 - **Inlining consts.** A small script puts the numeric constants directly into the code before it's packed. A few lines of script saved about 380 bytes.
 - **Reduced sound details.** All the many parameters to describe the sounds were originally very precise. But I couldn't hear any difference after reducing them to just 2 significant digits.
-- **Reduced color details.** The game has 17 unique palettes of three colors each (light, mid and dark). I store those as one simple text string with hex color values. Only one hex digit per channel, and by using a reduced set of hex values (013579bdf) it compresses much better. E.g. the player's palette is `#fdb`{: style="background:#fdb;color:#333"} `#f3d`{: style="background:#f3d;color:#333"} `#517`{: style="background:#517;color:#888"}.
+- **Reduced color details.** The game has 17 unique palettes of three colors each (light, mid and dark). I store those as one simple text string with hex color values. Only one hex digit per channel, and by using a reduced set of hex values (013579bdf) it compresses better. E.g. the player's palette is `#fdb`{: style="background:#fdb;color:#333"} `#f3d`{: style="background:#f3d;color:#333"} `#517`{: style="background:#517;color:#888"}.
 
 ## A Bot That Plays the Game
 

@@ -63,6 +63,8 @@ A link to an image file in any page's text also opens in the viewer, one image a
 
 Short looping MP4 clips go in `assets/clips/` and are listed under `clips:` in a project page's front matter, each with `file`, `caption` and optional `poster`. YouTube videos use `{% include video.html id="..." title="..." %}`, which loads the player only on click.
 
+A web game in the site (like `jotun-sword/`, a plain folder Jekyll copies unchanged) can play in its project page: set `game:` in the front matter with `title`, `url`, `poster` and optional `actions` (button links), and put `{% include game.html game=page.game %}` in the text. The game loads only on click; on touch screens the poster links to the game's own page instead.
+
 `order` sets the position in project lists, lowest first; the main list is sorted newest first by starting year. `side_project: true` moves a project to the separate "Side Quests" list at the bottom of `/projects/`. `featured: true` also shows the project on the homepage. Fields you leave out are hidden, except that lists expect `studio` and `year`. Write the case study below the front matter.
 
 ## Add an employer

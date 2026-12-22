@@ -9,14 +9,25 @@ year: "2026"
 platforms: "Web (keyboard, mouse or touch)"
 technology: "JavaScript, Claude Code"
 screenshots:
-  - file: /assets/images/projects/JotunSword/jotun-sword-title.png
-    alt: The title screen, with the Jotun Sword logo and a sword as the letter T
+  - file: /assets/images/projects/JotunSword/gameplay.gif
+    thumb: /assets/images/projects/JotunSword/gameplay-still.png
+    alt: The hero fights an ogre and skeletons in a lair, clears it and walks back out onto the island
   - file: /assets/images/projects/JotunSword/realm.png
     alt: A realm of the island, with the hero's house on a green coast and skull signs marking the lairs
   - file: /assets/images/projects/JotunSword/lair-beach.png
     alt: The hero fights two large purple birds on a beach, with two smaller monsters by a pond
   - file: /assets/images/projects/JotunSword/lair-sea.png
     alt: The pink hero fights crabs and a blue fish in shallow water, and a hit shows 10 damage
+game:
+  title: Jotun Sword
+  url: /jotun-sword/
+  poster: /assets/images/projects/JotunSword/jotun-sword-title.png
+  actions:
+    - label: Play full screen
+      url: /jotun-sword/
+    - label: Download the 13 kB zip
+      url: /jotun-sword/jotun-sword-13k.zip
+      download: jotun-sword-13k.zip
 ---
 
 ## Overview
@@ -24,6 +35,8 @@ screenshots:
 Jotun Sword is a complete action RPG in a 13 kB zip file. That's smaller than any of the screenshots on this page.
 
 It's my tribute to "Ginormo Sword" by Babarageo, a Flash game from 2008 and still one of the very best games I've ever played. Mine is much shorter: about an hour the first time, and then it's made for speedrunning.
+
+{% include game.html game=page.game %}
 
 [Play it](https://onelifeleft.itch.io/jotunsword) on itch.io.
 

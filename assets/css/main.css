@@ -754,6 +754,11 @@ main a.video-link[href^="http"]::after {
   background: #fff;
 }
 .video iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; }
+/* A game in the page (_includes/game.html), with the same play icon. */
+.game { margin: 0.5rem 0 0; }
+.game-link { aspect-ratio: 5 / 3; }
+.game iframe { display: block; width: 100%; aspect-ratio: 5 / 3; border: 1px solid var(--line); background: #000; }
+.prose .game + .actions { margin: 0.75rem 0 1.25rem; }
 .video figcaption, .clip figcaption { margin-top: 0.4rem; color: var(--muted); font-size: 0.875rem; }
 
 .clips {
@@ -894,6 +899,8 @@ main a.video-link[href^="http"]::after {
   .clip .clip-poster { display: block; width: 100%; border: 1px solid var(--line); }
   /* YouTube videos only show a thumbnail and a play button, so they are left out. */
   .video { display: none; }
+  /* The game's poster is the same image as the first screenshot. */
+  .game { display: none; }
   figure, .diagram { break-inside: avoid; }
 
   .site-header { border: 0; }

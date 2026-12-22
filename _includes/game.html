@@ -1,0 +1,16 @@
+{%- comment -%}
+A web game that plays in the page. Shows only a poster image until it's
+clicked, so the game doesn't load for everyone who opens the page. On touch
+screens, and without JavaScript, the poster is a plain link to the game's
+own page. Below it, an optional row of button links (see actions.html).
+Usage: {% include game.html game=page.game %}
+with game: url, title, poster and optionally actions in the front matter.
+{%- endcomment -%}
+<figure class="game">
+<a class="video-link game-link" href="{{ include.game.url | relative_url }}" data-game aria-label="Play {{ include.game.title | escape }}">
+<img src="{{ include.game.poster | relative_url }}" alt="" loading="lazy">
+</a>
+</figure>
+{%- if include.game.actions %}
+{% include actions.html actions=include.game.actions %}
+{%- endif %}

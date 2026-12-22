@@ -16,6 +16,36 @@
   });
 })();
 
+// Swaps a game's poster for the game itself when it's clicked. On touch
+// screens the poster stays a link to the game's own page, because a game in
+// the page would stop the page from scrolling under your finger.
+(function () {
+  var touch = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+  if (touch) return;
+  Array.prototype.forEach.call(document.querySelectorAll(".game-link[data-game]"), function (link) {
+    link.addEventListener("click", function (event) {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      var frame = document.createElement("iframe");
+      frame.src = link.getAttribute("href");
+      frame.title = link.getAttribute("aria-label").replace(/^Play /, "");
+      frame.allow = "autoplay; fullscreen";
+      frame.allowFullscreen = true;
+      // Focus the game, so the keyboard works without clicking it first, and
+      // stop arrow keys and space from also scrolling this page.
+      frame.addEventListener("load", function () {
+        var game = frame.contentWindow;
+        game.addEventListener("keydown", function (event) {
+          if (/^(Arrow|Page)|^( |Home|End)$/.test(event.key)) event.preventDefault();
+        });
+        game.focus();
+      });
+      link.replaceWith(frame);
+      frame.focus();
+    });
+  });
+})();
+
 // Short looping clips: click (or Enter/Space) pauses and resumes. Visitors who
 // prefer reduced motion get the clips paused on their poster. Without this
 // script the clips just autoplay.

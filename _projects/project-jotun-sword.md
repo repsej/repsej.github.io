@@ -84,4 +84,6 @@ I think it's a great example of what a level 25 game programmer can do together 
 
 ## What's Next
 
-I plan to develop and tweak it some more. I have, at the time of writing this, a whole 58 bytes left :)
+27/12-2026
+- The game is done now - save for any bug fixes.
+

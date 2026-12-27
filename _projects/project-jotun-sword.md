@@ -1,6 +1,6 @@
 ---
 title: "Jotun Sword"
-description: "An action RPG in 13 kB, made in two weeks with the help of Claude Code."
+description: "An action RPG in 13 kB, made in about a month with the help of Claude Code."
 order: 0
 side_project: true
 role: "Creator"
@@ -34,11 +34,13 @@ game:
 
 Jotun Sword is a complete action RPG in a 13 kB zip file. That's smaller than any of the screenshots on this page.
 
-It's my tribute to "Ginormo Sword" by Babarageo, a Flash game from 2008 and still one of the very best games I've ever played. Mine is much shorter: about an hour the first time, and then it's made for speedrunning.
+It's my tribute to "Ginormo Sword" by Babarageo, a Flash game from 2008 and still one of the very best games I've ever played. Mine is much shorter: about two hours the first time, and then it's made for speedrunning.
 
 {% include game.html game=page.game %}
 
 [Play it](https://onelifeleft.itch.io/jotunsword) on itch.io.
+
+[Source code](https://github.com/repsej/JotunSword13k) on GitHub.
 
 It follows all the rules of Js13kGames, a competition for games in 13 kB of JavaScript, but it isn't an entry. I just love the format.
 
@@ -60,13 +62,13 @@ It follows all the rules of Js13kGames, a competition for games in 13 kB of Java
 - **Scaling the sprites.** Each sprite is just 15x15 pixels, but by scaling the same sprite can be a little fish you meet in the beginning and the giant "deep one" you meet at the end of the game.
 - **The sprites are text.** Stored as plain digits they pack better than a PNG, which saved 668 bytes.
 
-- **All sounds are synthesized.** I'm using a slightly simplified version of ZzFX, the amazing & versatile simple software synth made by Frank Force. The whole synth compresses to about 1 kB. [Check it out](https://github.com/KilledByAPixel/ZzFX).
+- **All sounds are synthesized.** I'm using a slightly simplified version of ZzFX, the amazing & versatile simple software synth made by Frank Force. The whole synth compresses to about 435 bytes. [Check it out](https://github.com/KilledByAPixel/ZzFX).
 - **The music is generated.** Each realm gets its own tune, built from one random motif. Generator and player take about 620 bytes.
 - **37 voices from 7 sounds.** Each monster gets its own pitch, length and slide. Bigger monsters sound deeper.
 
 - **Inlining consts.** A small script puts the numeric constants directly into the code before it's packed. A few lines of script saved about 380 bytes.
 - **Reduced sound details.** All the many parameters to describe the sounds were originally very precise. But I couldn't hear any difference after reducing them to just 2 significant digits.
-- **Reduced color details.** The game has 17 unique palettes of three colors each (light, mid and dark). I store those as one simple text string with hex color values. Only one hex digit per channel, and by using a reduced set of hex values (013579bdf) it compresses better. E.g. the player's palette is `#fdb`{: style="background:#fdb;color:#333"} `#f3d`{: style="background:#f3d;color:#333"} `#517`{: style="background:#517;color:#888"}.
+- **Reduced color details.** The game has 19 unique palettes of three colors each (light, mid and dark). I store those as one simple text string with hex color values. Only one hex digit per channel, and by using a reduced set of hex values (013579bdf) it compresses better. E.g. the player's palette is `#fdb`{: style="background:#fdb;color:#333"} `#f3d`{: style="background:#f3d;color:#333"} `#517`{: style="background:#517;color:#888"}.
 
 ## A Bot That Plays the Game
 
@@ -76,10 +78,10 @@ So I have a bot that does it: all nine realms and 35 lairs in about 35 seconds. 
 
 ## Made with Claude Code
 
-I made the game in only two weeks. Claude Code helped me try out gameplay and optimization ideas much faster than I could have done alone.
+I made the game in about a month. Claude Code helped me try out gameplay and optimization ideas much faster than I could have done alone.
 
 I think it's a great example of what a level 25 game programmer can do together with Claude.
 
 ## What's Next
 
-I plan to develop and tweak it some more. I have, at the time of writing this, a whole 160 bytes left :)
+I plan to develop and tweak it some more. I have, at the time of writing this, a whole 58 bytes left :)

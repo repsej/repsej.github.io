@@ -127,7 +127,7 @@ Without constant attention to the software design, the code quickly becomes unma
 
 - This website.
 - Ported my old children's math game "Zombie School Attack" from Unity to web. (unreleased)
-- [Jotun Sword](/projects/project-jotun-sword/): a complete action RPG in 13 kB, made in two weeks.
+- [Jotun Sword](/projects/project-jotun-sword/): a complete action RPG in 13 kB, made in about a month.
 
 ## Contact
 
